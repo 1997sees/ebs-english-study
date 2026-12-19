@@ -10,9 +10,11 @@
   (`https://script.google.com/macros/s/AKfycbxx1xJg_FyvXzkHnH-qvCybiAtoEk--bDwgi4i7PKMk_5ZMxT1bUvsANe9OWky55rLF/exec`)
   — 이 페이지의 `google.script.run` 어댑터가 POST `text/plain` JSON으로 `getData` · `saveProgress` ·
   `saveDaily` · `addLearner` · `addWord` · `addPrayer`를 호출합니다. 기존 구글 웹앱 주소도 그대로 동작합니다.
-- **아이콘**: `apple-touch-icon.png`(180) · `icon-192.png` · `icon-512.png` · `favicon.png`
-  (무테 크레파스 성경책+연필 아이콘)
+- **아이콘**: `apple-touch-icon.png`(180) · `icon-192.png` · `icon-512.png` · `favicon.png`(64)
+  (무테 크레파스 EBS 성경책 아이콘 — 2026-12-20 연필을 빼고 책만 아이콘에 꽉 차게 확대,
+  위아래 여백 5.5% · 좌우 13%)
 - **홈 화면에 추가**: 아이폰 사파리에서 주소를 열고 공유 → `홈 화면에 추가` → 이름 `EBS`.
+  이미 추가해 둔 아이콘은 예전 모양이 캐시될 수 있으니 지우고 다시 추가하면 새 아이콘으로 바뀝니다.
 
 ## 화면
 
