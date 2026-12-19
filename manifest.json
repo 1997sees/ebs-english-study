@@ -1,0 +1,17 @@
+{
+  "name": "EBS · 영어 말씀·단어 공부",
+  "short_name": "EBS",
+  "description": "영어 말씀과 단어로 영어 기도·신언을 연습하는 공부 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDF7F4",
+  "theme_color": "#FDF7F4",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
