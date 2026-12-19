@@ -1366,6 +1366,90 @@ body{
   main{padding-top:18px}
 }
 
+/* ════════════════════════════════════════════════════════════════
+   v2 — Lura · Millie 레퍼런스 반영
+   다정한 인사 + 파스텔 퀵 메뉴 타일 + 파스텔 면 분할 카드 + 손그림 아이콘
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 인사 + 손그림 해/구름 ── */
+.ebs-greet{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 12px}
+.ebs-greet > div:first-child{min-width:0}
+.ebs-hi{font-family:var(--font-hand);font-size:23px;line-height:1.22;color:var(--ink);letter-spacing:.2px}
+.ebs-hi b{font-weight:400;color:var(--accent)}
+.ebs-hello-t{font-size:12px;color:var(--ink2);font-weight:700;margin-top:5px;letter-spacing:-.1px}
+.ebs-sun{width:86px;height:72px;flex:0 0 86px;opacity:.98}
+.ebs-sun svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* ── 파스텔 퀵 메뉴 타일 (세이지 · 핑크 · 라벤더 · 버터 · 민트) ── */
+.ebs-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 14px}
+.ebs-tile{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:11px 2px 9px;border-radius:22px;border:0;min-width:0;
+  box-shadow:0 6px 14px -10px rgba(160,120,100,.45);
+  transition:transform .08s ease, box-shadow .15s ease;
+}
+.ebs-tile:active{transform:scale(.96)}
+.ebs-ti{width:30px;height:30px;display:grid;place-items:center}
+.ebs-ti svg{width:28px;height:28px;display:block;fill:none;stroke:#6B5C55;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ebs-tl{font-size:10px;font-weight:800;color:#5C4E47;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ebs-tile.t-sage{background:#DDEBD7}
+.ebs-tile.t-pink{background:#F9D9DE}
+.ebs-tile.t-lav{background:#E6DDF5}
+.ebs-tile.t-butter{background:#FBEBC0}
+.ebs-tile.t-mint{background:#D7EAE2}
+
+/* ── 히어로 배너: 부드러운 파스텔 블롭 ── */
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:'';position:absolute;left:-46px;bottom:-64px;width:190px;height:150px;border-radius:50% 50% 0 0;
+  background:radial-gradient(circle at 50% 30%,#CFE2C8 0,rgba(207,226,200,0) 72%);opacity:.85;pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;right:-36px;top:-54px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(255,253,251,.85) 0,rgba(255,253,251,0) 70%);pointer-events:none;
+}
+.hero > *{position:relative;z-index:1}
+
+/* ── 오늘의 카드 4종: 파스텔 면 분할 헤더 ── */
+#today-verse-card{background:linear-gradient(180deg,#E8F3E4 0,#FFFDFB 112px)}
+#today-ministry-card{background:linear-gradient(180deg,#E7EEF9 0,#FFFDFB 112px)}
+#today-prayer-card{background:linear-gradient(180deg,#FBE6E9 0,#FFFDFB 112px)}
+#today-grammar-card{background:linear-gradient(180deg,#FBF0D2 0,#FFFDFB 112px)}
+#today-verse-card .section h3,
+#today-ministry-card h3,
+#today-prayer-card h3,
+#today-grammar-card h3{color:var(--ink)}
+
+/* ── 오늘 할 일: 알록달록 파스텔 줄 ── */
+.section > .trow:nth-of-type(1){background:#E9F2E4}
+.section > .trow:nth-of-type(2){background:#FBE7E9}
+.section > .trow:nth-of-type(3){background:#EBE5F7}
+.section > .trow:nth-of-type(4){background:#FCF0D4}
+.section > .trow:nth-of-type(5){background:#E0EFE9}
+.section > .trow.done{background:var(--green2)}
+.section > .trow:nth-of-type(1) .ti-ico{color:#6E9A66;background:#FFFDFB}
+.section > .trow:nth-of-type(2) .ti-ico{color:#D96A73;background:#FFFDFB}
+.section > .trow:nth-of-type(3) .ti-ico{color:#8B6EC2;background:#FFFDFB}
+.section > .trow:nth-of-type(4) .ti-ico{color:#C2892B;background:#FFFDFB}
+.section > .trow:nth-of-type(5) .ti-ico{color:#4E9A8E;background:#FFFDFB}
+.ti-ico{border-radius:16px;box-shadow:0 3px 8px -5px rgba(150,110,95,.4)}
+.ti-chk{border-radius:999px;padding:9px 13px;font-weight:800}
+
+/* ── 통계 타일·KPI 파스텔 면 분할 ── */
+.tiles .tile:nth-child(1){background:#E9F2E4}
+.tiles .tile:nth-child(2){background:#FBE7E9}
+.tiles .tile:nth-child(3){background:#FCF0D4}
+.tiles .tile:nth-child(4){background:#EBE5F7}
+.kpis .kpi:nth-child(1){background:#E9F2E4}
+.kpis .kpi:nth-child(2){background:#FBE7E9}
+.kpis .kpi:nth-child(3){background:#FCF0D4}
+
+/* ── 하단 탭바: 손그림 아이콘 색 ── */
+#tabbar .tabbtn svg{width:23px;height:23px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tabbar .tabbtn{font-weight:800;letter-spacing:-.3px}
+#tabbar .tabbtn.on{color:#4E403A}
+#tabbar .tabbtn.on::after{width:6px;height:6px;background:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -1476,13 +1560,13 @@ body{
 </main>
 
 <nav id="tabbar" aria-label="탭">
-  <button class="tabbtn on" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/></svg><span>오늘</span></button>
-  <button class="tabbtn" data-tab="study"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="13" height="15" rx="2.5"/><path d="M7.5 3h10a2.5 2.5 0 0 1 2.5 2.5V17"/><path d="M7 10.5h6M7 14h6M7 17.5h3.5"/></svg><span>단어</span></button>
-  <button class="tabbtn" data-tab="passages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.3 5.1 7.7 4.6 4 4.9v13c3.7-.3 6.3.2 8 1.7 1.7-1.5 4.3-2 8-1.7v-13c-3.7-.3-6.3.2-8 1.7z"/><path d="M12 6.6v13"/></svg><span>말씀</span></button>
-  <button class="tabbtn" data-tab="pray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C8.4 17.7 4.5 14.5 4.5 10.4A4.1 4.1 0 0 1 12 7.9a4.1 4.1 0 0 1 7.5 2.5c0 4.1-3.9 7.3-7.5 9.9z"/></svg><span>기도·찬송</span></button>
-  <button class="tabbtn" data-tab="grammar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8.2 18.8z"/><path d="M14.5 6.5l3 3"/></svg><span>문법</span></button>
-  <button class="tabbtn" data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg><span>단어장</span></button>
-  <button class="tabbtn" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3.2" height="6" rx="1"/><rect x="10.4" y="8" width="3.2" height="10" rx="1"/><rect x="15.3" y="4" width="3.2" height="14" rx="1"/></svg><span>진도</span></button>
+  <button class="tabbtn on" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4" fill="#FBE3A9"/><path d="M12 2.9v2M12 19.1v2M2.9 12h2M19.1 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4L17.2 6.8M6.8 17.2l-1.4 1.4"/><circle cx="10" cy="11.5" r=".80" fill="currentColor" stroke="none"/><circle cx="14" cy="11.5" r=".80" fill="currentColor" stroke="none"/><path d="M10.2 13.8c.9 1 2.7 1 3.6 0"/></svg><span>오늘</span></button>
+  <button class="tabbtn" data-tab="study"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.8" width="16.8" height="15.4" rx="4.2" fill="#E6F0E1"/><path d="M8 9.4h8M8 12.8h6M8 16.2h4"/><path d="M15.6 4.8v5.2l-1.7-1.3-1.7 1.3V4.8" fill="#F5C3C8"/></svg><span>단어</span></button>
+  <button class="tabbtn" data-tab="passages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.4C10.4 6 8 5.5 4.4 5.8v12.2c3.6-.3 6 .2 7.6 1.6 1.6-1.4 4-1.9 7.6-1.6V5.8C16 5.5 13.6 6 12 7.4z" fill="#FBEDCB"/><path d="M12 7.4v12.2"/><path d="M7.2 9.9c1.2-.1 2.2.1 3 .4M7.2 12.9c1.2-.1 2.2.1 3 .4"/></svg><span>말씀</span></button>
+  <button class="tabbtn" data-tab="pray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6C8.6 17.1 5 14.2 5 10.6A3.8 3.8 0 0 1 12 8.5a3.8 3.8 0 0 1 7 2.1c0 3.6-3.6 6.5-7 9z" fill="#F8D5DA"/><path d="M8.6 10.2c.2-.9.9-1.5 1.8-1.6"/></svg><span>기도·찬송</span></button>
+  <button class="tabbtn" data-tab="grammar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-3.8L16.2 5a1.9 1.9 0 0 1 2.7 0l.1.1A1.9 1.9 0 0 1 19 7.8L8.8 18z" fill="#FBE3A0"/><path d="M14.6 6.6l2.8 2.8"/><path d="M5 19l3.7-.9"/><path d="M16.2 5l1.7-1.7a1.9 1.9 0 0 1 2.7 2.7L19 7.8" fill="#F5B0B7"/></svg><span>문법</span></button>
+  <button class="tabbtn" data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.2" width="15" height="15.3" rx="4.2" fill="#EDE6F8"/><path d="M8.5 3.4h7v3.4h-7z" fill="#FBE3A0"/><path d="M8.5 10.8h7M8.5 13.8h7M8.5 16.8h4"/></svg><span>단어장</span></button>
+  <button class="tabbtn" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" y="12.4" width="4.2" height="7.2" rx="2.1" fill="#DDEBD7"/><rect x="9.9" y="8.4" width="4.2" height="11.2" rx="2.1" fill="#F8D5DA"/><rect x="15.4" y="4.8" width="4.2" height="14.8" rx="2.1" fill="#FBE3A0"/></svg><span>진도</span></button>
 </nav>
 
 <div id="wordSheet" class="overlay" hidden>
@@ -4003,6 +4087,39 @@ body{
       '</article>';
   }
 
+
+  /* ── EBS: 다정한 인사 + 알록달록 파스텔 퀵 메뉴 타일 (Lura·Millie 레퍼런스) ── */
+  function ebsGreetSvg(name) {
+    var g = {
+      study: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="4" fill="#FFF7E3"/><path d="M8 9h8M8 12.5h6M8 16h4"/><path d="M15.5 4.5v5l-1.6-1.2-1.6 1.2v-5" fill="#A9C7A0"/></svg>',
+      passages: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.4 5.8 8 5.3 4.5 5.6v12.1c3.5-.3 5.9.2 7.5 1.6 1.6-1.4 4-1.9 7.5-1.6V5.6c-3.5-.3-5.9.2-7.5 1.6z" fill="#FFF9EC"/><path d="M12 7.2v12.1"/><path d="M7.2 9.6c1.2-.1 2.2.1 3 .4M7.2 12.6c1.2-.1 2.2.1 3 .4"/></svg>',
+      pray: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6C8.6 17.1 5 14.1 5 10.5A3.8 3.8 0 0 1 12 8.4a3.8 3.8 0 0 1 7 2.1c0 3.6-3.6 6.6-7 9.1z" fill="#FFFDFB"/><path d="M8.6 10.1c.2-.9.9-1.5 1.8-1.6"/></svg>',
+      grammar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-3.8L16.2 5a1.9 1.9 0 0 1 2.7 0l.1.1A1.9 1.9 0 0 1 19 7.8L8.8 18z" fill="#FFF6DD"/><path d="M14.6 6.6l2.8 2.8"/><path d="M5 19l3.7-.9"/><path d="M16.2 5l1.7-1.7a1.9 1.9 0 0 1 2.7 2.7L19 7.8" fill="#F5B0B7"/></svg>',
+      book: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="15" height="15.5" rx="4" fill="#FFF7E3"/><path d="M8.5 3.5h7v3.2h-7z" fill="#C9B8E8"/><path d="M8.5 10.5h7M8.5 13.5h7M8.5 16.5h4"/></svg>'
+    };
+    return g[name] || '';
+  }
+  function ebsGreetHtml() {
+    var hr = new Date().getHours();
+    var en = hr < 5 ? 'Good evening' : (hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening'));
+    var ko = hr < 5 ? '늦은 밤에도 말씀 곁에 있어요' : (hr < 12 ? '오늘도 말씀이랑 영어로 한 걸음' : (hr < 18 ? '따뜻한 오후, 한 걸음 더' : '오늘 하루도 참 수고했어요'));
+    var nm = S.learner ? esc(S.learner) : '';
+    var sun = '<svg viewBox="0 0 90 76" aria-hidden="true"><circle cx="54" cy="33" r="18" fill="#FBDD94"/><path d="M54 7v5M80 19l-4 3M77 51l-4-3M28 26l4 3" stroke="#F2BE63" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="33" r="2.4" fill="#6B5A52"/><circle cx="60" cy="33" r="2.4" fill="#6B5A52"/><path d="M50 39c2.6 2.2 6 2.2 8.6 0" fill="none" stroke="#6B5A52" stroke-width="2.2" stroke-linecap="round"/><path d="M12 60c3-12 12-18 24-17 5-6 13-8 20-5 8-2 15 3 17 10 7 1 11 6 11 12H12z" fill="#F9DDE0"/><path d="M30 45c1.8-3 5-4.6 8-4" fill="none" stroke="#FFFDFB" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg>';
+    var tiles = [
+      ['study', '단어', 't-sage'],
+      ['passages', '말씀', 't-pink'],
+      ['pray', '기도·찬송', 't-lav'],
+      ['grammar', '문법', 't-butter'],
+      ['book', '단어장', 't-mint']
+    ];
+    var h = '<div class="ebs-greet"><div><div class="ebs-hi">' + en + ', <b>' + nm + '</b></div><div class="ebs-hello-t">' + ko + ' 🌱</div></div><div class="ebs-sun" aria-hidden="true">' + sun + '</div></div>';
+    h += '<div class="ebs-quick">' + tiles.map(function (t) {
+      return '<button type="button" class="ebs-tile ' + t[2] + '" data-act="goto-tab" data-tab="' + t[0] + '"><span class="ebs-ti">' + ebsGreetSvg(t[0]) + '</span><span class="ebs-tl">' + t[1] + '</span></button>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+
   function renderToday() {
     var box = $('todayBody'); if (!box) return;
     if (!S.ready) return;
@@ -4016,7 +4133,7 @@ body{
     var verses = versesForDay(pick), mini = ministryForDay(pick), pray = prayerForDay(pick), gr = grammarForDay(pick), sh = shadowSetForDay(pick);
     var dow = ['일', '월', '화', '수', '목', '금', '토'][new Date(dateStr + 'T00:00:00Z').getUTCDay()];
     var note = doneN >= PLAN_KEYS.length ? '오늘 다섯 가지를 다 마쳤어요' : (doneN === 0 ? '첫 체크를 해 보세요' : (PLAN_KEYS.length - doneN) + '개 남았어요');
-    var h = '<section class="hero">' +
+    var h = ebsGreetHtml() + '<section class="hero">' +
       '<div class="hero-top"><div><div class="hero-dow">' + esc(dateStr.slice(0, 4)) + '년 ' + esc(fmtDateKo(dateStr)) + ' · ' + dow + '요일 · ' + esc(S.learner) + '</div>' +
       '<div class="hero-date">' + esc(fmtDateKo(dateStr)) + '</div></div>' +
       '<div class="streak">' + ic('flame') + '<b>' + streak + '</b><span>일 연속</span></div></div>' +
