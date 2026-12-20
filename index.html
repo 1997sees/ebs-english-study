@@ -496,6 +496,22 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 }
 .fveil button{font-size:16px;font-weight:800;color:var(--accent);letter-spacing:-.2px}
 .fveil small{font-size:11.5px;color:var(--ink2);font-weight:600}
+/* 뜻 보기 전에 먼저 고르는 헷갈림 / 외웠음 */
+.jrate{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.jrate button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:15px 6px 13px;border-radius:20px;border:0;font-size:18px;font-weight:800;letter-spacing:-.3px;
+  box-shadow:0 5px 0 var(--sh);transition:transform .08s, box-shadow .08s;
+}
+.jrate .jr small{font-size:10.5px;font-weight:700;opacity:.8;letter-spacing:-.2px}
+.jrate .jr-conf{background:var(--amber2);color:var(--amber);--sh:var(--amber-sh)}
+.jrate .jr-known{background:var(--green2);color:var(--green);--sh:var(--green-sh)}
+.jrate button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.fpeek{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:8px;padding:10px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.fpeek .ic{width:15px;height:15px}
+.fpeek:active{background:var(--paper2)}
+.fnextbig{width:100%;margin-top:12px;padding:14px 12px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:-.2px}
+.card-nextnote{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink2);text-align:center;line-height:1.5}
 .fmeaning{font-family:var(--font-ko);font-size:21px;font-weight:800;line-height:1.45;margin:16px 4px 4px;text-align:center;letter-spacing:-.4px;overflow-wrap:anywhere}
 .fex{text-align:left;background:var(--paper2);border-radius:14px;padding:12px 14px;margin-top:12px;border-left:0}
 .fex .en{font-family:var(--font-serif);font-size:15px;line-height:1.62;letter-spacing:-.1px}
@@ -1505,6 +1521,7 @@ body{
         </select>
       </div>
       <button class="linkbtn" id="studyRevLink" data-act="go-review">복습 모드 — 전체 단어를 무작위로 계속 보기 →</button>
+      <button class="linkbtn" id="studyKnownLink" data-act="go-known-manage">외운 단어 관리 →</button>
     </div>
     <div id="studyBody"></div>
   </section>
@@ -1648,7 +1665,7 @@ body{
     learner: '', today: '', now: '', ready: false,
     tab: 'today',
     studyMode: 'card', studyFilter: 'all', studySource: 'all', studyFilterOpen: false,
-    studyList: [], studyIdx: 0, studyRevealed: false, shuffle: false,
+    studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, shuffle: false,
     todayDone: false, todayWrongOnly: false,
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
@@ -1662,7 +1679,7 @@ body{
     grammar: [], gOpen: {}, gAns: {}, gOrder: {},
     phrasals: [], gramSub: 'topic', pvFilter: 'all', pvQuiz: null, pgOpen: {},
     top300: null, todayIdSet: null,
-    rev: { active: false, done: false, source: 'all', includeKnown: true, queue: [], round: 0, roundTotal: 0, roundShown: 0, wrongIds: {}, revealed: false },
+    rev: { active: false, done: false, source: 'all', queue: [], round: 0, roundTotal: 0, roundShown: 0, wrongIds: {}, revealed: false, pending: null },
     player: { open: false, ids: [], idx: 0, mode: 'seq', playing: false, timer: null, hideEn: false, title: '' }
   };
 
@@ -1939,7 +1956,8 @@ body{
       '<div class="th-meta"><span class="th-it">🔥 <b>' + streak + '</b>일 연속</span><span class="th-it">오늘 목표 <b>' + pct + '%</b> <small>' + doneN + '/' + PLAN_KEYS.length + '</small></span><span class="th-it">⭐ <b>' + xp + '</b> XP</span></div>';
   }
 
-  /* SRS — 1일 → 3일 → 7일 간격 반복 */
+  /* SRS — 1일 → 3일 → 7일 간격 반복.
+     'known'(외웠음)은 마스터(영구 제외) — 간격 복습을 남기지 않고 학습·퀴즈·복습에서 다시 나오지 않는다. */
   function srsOf(wid) { var p = pget(wid); if (!p) return { iv: 0, next: '', wc: 0 }; return { iv: Number(p.interval_days) || 0, next: p.next_review_at || '', wc: Number(p.wrong_count) || 0 }; }
   function dateAddDays(ds, days) { var t = Date.parse(String(ds) + 'T00:00:00Z'); if (isNaN(t)) return ''; return new Date(t + days * 86400000).toISOString().slice(0, 10); }
   function srsNextPatch(wid, st) {
@@ -1949,14 +1967,11 @@ body{
       iv = iv >= 7 ? 7 : (iv >= 3 ? 7 : (iv >= 1 ? 3 : 1));
       next = dateAddDays(S.today, iv);
     } else if (st === 'known') {
-      if (iv > 0) {
-        if (iv < 3) iv = 3; else if (iv < 7) iv = 7; else { iv = 0; }
-        next = iv > 0 ? dateAddDays(S.today, iv) : '';
-      } else { next = ''; }
+      iv = 0; next = '';
     }
     return { interval_days: String(iv), next_review_at: next || '', wrong_count: String(wc) };
   }
-  function isDueWord(w) { if (!w) return false; var p = pget(w.id); if (!p) return false; var nx = p.next_review_at || ''; return !!nx && nx <= (S.today || ''); }
+  function isDueWord(w) { if (!w) return false; if (statusOf(w.id) === 'known') return false; var p = pget(w.id); if (!p) return false; var nx = p.next_review_at || ''; return !!nx && nx <= (S.today || ''); }
   function dueWords() {
     return S.words.filter(isDueWord).sort(function (a, b) {
       var pa = pget(a.id) || {}, pb = pget(b.id) || {};
@@ -2265,7 +2280,8 @@ body{
     S.shadowDone = shDoneLoad(v);
     S.pr = { open: {}, done: {} };
     S.enjChk = null;
-    S.rev.active = false; S.rev.done = false; S.rev.queue = [];
+    S.todayIdSet = null; resetCardState();
+    S.rev.active = false; S.rev.done = false; S.rev.queue = []; S.rev.revealed = false; S.rev.pending = null;
     renderLearnerSelect();
     renderAll();
     toast(v + ' 님의 진도로 전환했어요');
@@ -2325,10 +2341,12 @@ body{
   function renderStudyChips() {
     var tw = todayPlanWords();
     var dueN = dueWords().length;
-    var defs = [['all', '전체'], ['today', '오늘의 단어 (' + tw.length + ')' + (S.todayDone ? ' ✓' : '')], ['due', '오늘 복습' + (dueN ? ' (' + dueN + ')' : '')], ['un', '미암기'], ['conf', '헷갈림'], ['fav', '즐겨찾기']];
+    var defs = [['all', '학습 전체'], ['today', '오늘의 단어 (' + tw.length + ')' + (S.todayDone ? ' ✓' : '')], ['due', '오늘 복습' + (dueN ? ' (' + dueN + ')' : '')], ['un', '미학습'], ['conf', '헷갈림'], ['fav', '즐겨찾기']];
     $('studyChips').innerHTML = defs.map(function (d) {
       return '<button class="chip' + (S.studyFilter === d[0] ? ' on' : '') + '" data-act="study-filter" data-f="' + d[0] + '">' + d[1] + '</button>';
     }).join('');
+    var kl = $('studyKnownLink');
+    if (kl) { var kn = 0; S.words.forEach(function (w) { if (statusOf(w.id) === 'known') kn++; }); kl.textContent = '외운 단어 관리 (' + kn + '개) →'; }
     renderStudyTierChips();
     var ss = $('studySort'); if (ss) ss.value = S.studySort;
   }
@@ -2360,13 +2378,14 @@ body{
     if (S.studyMode === 'card') {
       pool = pool.filter(function (w) {
         var st = statusOf(w.id), fv = isFav(w.id);
+        if (st === 'known') return false;   // 외웠음(마스터) 단어는 다시 안 나온다
         if (S.studyFilter === 'due') return isDueWord(w);
         if (S.studyFilter === 'today') {
           if (!isTodayWord(w)) return false;
-          if (S.todayWrongOnly) { var stw = statusOf(w.id); return stw === 'unknown' || stw === 'confused'; }
+          if (S.todayWrongOnly) return st === 'unknown' || st === 'confused';
           return true;
         }
-        if (S.studyFilter === 'un') return st !== 'known';
+        if (S.studyFilter === 'un') return st === '';
         if (S.studyFilter === 'conf') return st === 'confused';
         if (S.studyFilter === 'fav') return fv;
         return true;
@@ -2409,11 +2428,28 @@ body{
     return '<span class="st-cur st-' + st + '">' + STATUS_LABEL[st] + '</span>';
   }
 
+  function resetCardState() { S.studyRevealed = false; S.cardRated = null; }
+  /* 헷갈림으로 뜻을 펼쳤을 때 ‘뜻 확인했어요 · 다음 단어’ 버튼이 하단 탭바에 가리지 않게 살짝 올려 준다 */
+  function ensureNextBtnVisible() {
+    var els = document.querySelectorAll('#studyBody .fnextbig, #studyBody .card-nextnote'); if (!els.length) return;
+    try {
+      var bottom = 0;
+      for (var i = 0; i < els.length; i++) bottom = Math.max(bottom, els[i].getBoundingClientRect().bottom);
+      var tb = document.getElementById('tabbar');
+      var lim = (tb ? tb.getBoundingClientRect().top : window.innerHeight) - 12;
+      if (bottom > lim) window.scrollBy({ top: bottom - lim, behavior: 'smooth' });
+    } catch (e) {}
+  }
+
   function renderCard() {
     var box = $('studyBody');
     if (S.studyMode === 'card' && S.studyFilter === 'today' && S.todayDone) { renderTodayDone(box); return; }
     if (!S.studyList.length) {
-      box.innerHTML = '<div class="card empty">이 조건에 맞는 단어가 없어요.<br>필터를 바꿔 보세요.</div>';
+      var emptyMsg = '이 조건에 맞는 단어가 없어요.<br>필터를 바꿔 보세요.';
+      if (S.studyFilter === 'all' || S.studyFilter === 'un' || S.studyFilter === 'today' || S.studyFilter === 'fav') {
+        emptyMsg = '학습할 단어가 없어요.<br>외웠음으로 표시한 단어는 다시 나오지 않아요.<br>‘단어장 → 외움’에서 다시 볼 수 있어요.';
+      }
+      box.innerHTML = '<div class="card empty">' + emptyMsg + '</div>';
       return;
     }
     var w = S.studyList[S.studyIdx];
@@ -2431,8 +2467,14 @@ body{
       '<div class="fpos">' + esc(w.pos || '') + '<span class="fmeta">' + (freqOf(w) ? ' · 빈도 ' + freqOf(w) + '회' : '') + srcLine + '</span></div>' +
       '<div class="spk-row" style="display:flex;justify-content:center;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="spk big" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '단어 듣기</button>' + speakCheckHtml(w.word, 'w:' + w.id, '단어 따라 말하기') + '</div>' + rateChipsHtml();
     if (!S.studyRevealed) {
-      html += '<button class="fveil" data-act="reveal"><span class="fveil-t">뜻 보기</span><small>눌러서 뜻과 예문 확인</small></button>';
+      // 뜻을 가린 첫 화면 — 헷갈림 / 외웠음을 먼저 고른다
+      html += '<div class="jrate">' +
+        '<button class="jr jr-conf" data-act="judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
+        '<button class="jr jr-known" data-act="judge" data-st="known" data-id="' + esc(w.id) + '">외웠음<small>이제 다시 안 나와요</small></button>' +
+        '</div>' +
+        '<button class="fpeek" data-act="reveal">' + ic('eye') + '뜻만 살짝 보기</button>';
     } else {
+      var ratedConf = !!(S.cardRated && S.cardRated.id === w.id && S.cardRated.st === 'confused');
       html += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
         (w.example_en ? '<div class="fex"><div class="fex-top"><div class="en">' + esc(w.example_en) + '</div>' +
           '<button class="spk sq" data-act="speak-plain" data-t="' + esc(w.example_en) + '" aria-label="예문 듣기">' + ic('speaker') + '</button></div>' +
@@ -2441,8 +2483,9 @@ body{
         '<div class="frate">' +
         '<button class="r0' + (statusOf(w.id) === 'unknown' ? ' cur' : '') + '" data-act="rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
         '<button class="r1' + (statusOf(w.id) === 'confused' ? ' cur' : '') + '" data-act="rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
-        '<button class="r2' + (statusOf(w.id) === 'known' ? ' cur' : '') + '" data-act="rate" data-st="known" data-id="' + esc(w.id) + '">외움</button>' +
-        '</div>';
+        '<button class="r2' + (statusOf(w.id) === 'known' ? ' cur' : '') + '" data-act="rate" data-st="known" data-id="' + esc(w.id) + '">외웠음</button>' +
+        '</div>' +
+        (ratedConf ? '<button class="primary fnextbig" data-act="next">뜻 확인했어요 · 다음 단어 →</button><div class="card-nextnote">헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요</div>' : '');
     }
     var nextLab = (S.studyFilter === 'today' && S.studyIdx >= total - 1) ? ('학습 끝내기 ' + ic('check')) : ('다음 ' + ic('chevR'));
     html += '<div class="fnav"><button data-act="prev">' + ic('chevL') + ' 이전</button><div class="fbar" style="flex:1;margin:0 10px"><i style="width:' + pct + '%"></i></div><button data-act="next">' + nextLab + '</button></div></div>';
@@ -2452,7 +2495,7 @@ body{
   function advanceAfterRate(wid) {
     var oldIds = S.studyList.map(function (w) { return w.id; });
     var pos = oldIds.indexOf(wid);
-    S.studyRevealed = false;
+    resetCardState();
     if (S.studyMode === 'card' && S.studyFilter === 'today' && pos >= oldIds.length - 1) { finishTodayCards(); return; }
     rebuildStudyList();
     var newIds = S.studyList.map(function (w) { return w.id; });
@@ -2467,14 +2510,14 @@ body{
 
   function jumpCard(delta) {
     if (!S.studyList.length) return;
+    resetCardState();
     if (S.studyMode === 'card' && S.studyFilter === 'today') {
       var ni = S.studyIdx + delta;
       if (ni >= S.studyList.length) { finishTodayCards(); return; }
       if (ni < 0) return;
-      S.studyIdx = ni; S.studyRevealed = false; renderCard(); return;
+      S.studyIdx = ni; renderCard(); return;
     }
     S.studyIdx = (S.studyIdx + delta + S.studyList.length) % S.studyList.length;
-    S.studyRevealed = false;
     renderCard();
   }
 
@@ -2505,7 +2548,7 @@ body{
     if (dateStr && !planDone(dateStr, 'words')) queueProgress(planId(dateStr, 'words'), { status: 'known' }, true);
     renderToday(); renderStats(); renderChipsSafe(); renderCard();
     awardXp(before); sfx('done');
-    toast('🎉 오늘의 단어 ' + S.dailyCount + '개 학습 끝!');
+    toast('🎉 오늘의 단어 ' + (todayPlanWords().length || S.dailyCount) + '개 학습 끝!');
   }
   function renderChipsSafe() { try { renderStudyChips(); } catch (e) {} }
   function renderTodayDone(box) {
@@ -2563,9 +2606,15 @@ body{
   }
 
   function quizPool() {
-    var pool = S.words.filter(function (w) { return S.studySource === 'all' || srcGroup(w.source) === S.studySource; });
+    var pool = S.words.filter(function (w) {
+      if (statusOf(w.id) === 'known') return false;   // 외웠음(마스터) 단어는 퀴즈에도 다시 안 나온다
+      return S.studySource === 'all' || srcGroup(w.source) === S.studySource;
+    });
     if (S.studyFilter === 'today') pool = pool.filter(isTodayWord);
     if (S.studyFilter === 'due') pool = pool.filter(isDueWord);
+    if (S.studyFilter === 'conf') pool = pool.filter(function (w) { return statusOf(w.id) === 'confused'; });
+    if (S.studyFilter === 'un') pool = pool.filter(function (w) { return statusOf(w.id) === ''; });
+    if (S.studyFilter === 'fav') pool = pool.filter(function (w) { return isFav(w.id); });
     return pool;
   }
 
@@ -3302,8 +3351,9 @@ body{
   function renderBook() {
     var list = bookFiltered();
     $('bookCount').textContent = list.length + '개 단어';
-    if (!list.length) { $('bookList').innerHTML = '<div class="card empty">단어가 없어요.</div>'; return; }
-    $('bookList').innerHTML = list.map(function (w) {
+    var bhint = S.bookFilter === 'known' ? '<div class="tip" style="margin:2px 0 10px">‘외웠음’으로 표시한 단어는 학습·퀴즈·복습에 다시 나오지 않아요.<br>다시 학습하려면 단어를 눌러 ‘모름’이나 ‘헷갈림’을 선택하세요.</div>' : '';
+    if (!list.length) { $('bookList').innerHTML = bhint + '<div class="card empty">단어가 없어요.</div>'; return; }
+    $('bookList').innerHTML = bhint + list.map(function (w) {
       var st = statusOf(w.id), fav = isFav(w.id), open = !!S.bookOpen[w.id];
       var stCls = st ? 'st-' + st : 'st-none';
       var stTxt = st ? STATUS_LABEL[st] : '미학습';
@@ -3467,7 +3517,33 @@ body{
     for (var i = 0; i < count; i++) out.push(pool[(start + i) % pool.length]);
     return out;
   }
-  function todayPlanWords() { return planWordsForDay(planDayIndex(S.today) + (S.planSeed || 0), S.dailyCount); }
+  /* 오늘의 단어는 하루 동안 고정된 명단(ew_today_plan_v1)으로 뽑는다.
+     뽑을 때 이미 '외웠음'인 단어는 빼고, 그날 외운 단어는 학습 목록에서만 빠지며
+     명단 총계(예: 60개)는 그대로 유지된다. 다음 날이 되면 남은 단어에서 새로 뽑는다. */
+  var TODAY_PLAN_KEY = 'ew_today_plan_v1';
+  function todayPlanKey() { return [S.today || '', S.learner || '', S.dailyCount, S.planSeed || 0].join('|'); }
+  function todayPlanStoreLoad() {
+    try { var o = JSON.parse(localStorage.getItem(TODAY_PLAN_KEY) || 'null'); return (o && o.key && o.ids && o.ids.length) ? o : null; } catch (e) { return null; }
+  }
+  function drawTodayPlanIds() {
+    var base = planWordsPool().filter(function (w) { return statusOf(w.id) !== 'known'; });
+    if (!base.length) return [];
+    var dayIdx = planDayIndex(S.today) + (S.planSeed || 0);
+    var count = Math.min(S.dailyCount, base.length);
+    var start = ((dayIdx * S.dailyCount) % base.length + base.length) % base.length;
+    var ids = [];
+    for (var i = 0; i < count; i++) ids.push(base[(start + i) % base.length].id);
+    return ids;
+  }
+  function todayPlanIds() {
+    var key = todayPlanKey();
+    var saved = todayPlanStoreLoad();
+    if (saved && saved.key === key) return saved.ids;
+    var ids = drawTodayPlanIds();
+    try { localStorage.setItem(TODAY_PLAN_KEY, JSON.stringify({ key: key, ids: ids })); } catch (e) {}
+    return ids;
+  }
+  function todayPlanWords() { return todayPlanIds().map(wordById).filter(Boolean); }
   function rvVerses() {
     return S.passages.filter(function (p) { return /^성경\s/.test(p.source) || /^회복역/.test(p.source); }).sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
   }
@@ -4121,8 +4197,9 @@ body{
     var d0 = planDayIndex(S.today), dateStr = S.today || planDateStr(0);
     var doneN = todayDoneCount(dateStr), pct = Math.round(doneN / PLAN_KEYS.length * 100);
     var streak = streakDays(), overdue = overdueDays();
-    var pick = d0 + (S.planSeed || 0);   // 새로 뽑기 → 오늘 분량만 다른 날짜 세트에서 가져온다
-    var words = planWordsForDay(pick, S.dailyCount);
+    var pick = d0 + (S.planSeed || 0);   // 날짜별 말씀·사역·기도·문법 세트
+    var words = todayPlanWords();
+    var planWordN = words.length || S.dailyCount;
     var wordsDone = 0;
     words.forEach(function (w) { var p = pget(w.id); if (p && String(p.last_reviewed || '').indexOf(dateStr) === 0) wordsDone++; });
     var verses = versesForDay(pick), mini = ministryForDay(pick), pray = prayerForDay(pick), gr = grammarForDay(pick), sh = shadowSetForDay(pick);
@@ -4135,7 +4212,7 @@ body{
       '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="' + doneN + '"><i style="width:' + pct + '%"></i></div>' +
       '<div class="hero-meta"><span>오늘 <b>' + doneN + '</b> / ' + PLAN_KEYS.length + ' 완료</span><span>' + esc(note) + (overdue.length ? ' · 밀린 날 ' + overdue.length + '일' : '') + '</span></div>' +
       '<div class="slots">' +
-        slotHtml('words', '단어', S.dailyCount + '개', dateStr) +
+        slotHtml('words', '단어', planWordN + '개', dateStr) +
         slotHtml('verses', '말씀', '1구절', dateStr) +
         slotHtml('ministry', '사역', '1편', dateStr) +
         slotHtml('prayer', '기도', '1편', dateStr) +
@@ -4151,7 +4228,7 @@ body{
     if (dueNToday) h += '<div class="section duebanner"><button class="duego" data-act="go-due">' + ic('repeat') + '오늘 복습할 단어 <b>' + dueNToday + '개</b> — 지금 복습하기 →</button></div>';
 
     h += '<div class="section"><h3>오늘 할 일</h3>';
-    h += planRowHtml('words', 'cards', '단어 ' + S.dailyCount + '개', '1순위 빈도순 · ' + (S.dailyCount / 10) + '세트 · 오늘 ' + wordsDone + '/' + words.length + '개 학습', dateStr,
+    h += planRowHtml('words', 'cards', '단어 ' + planWordN + '개', '1순위 빈도순 · ' + Math.ceil(planWordN / 10) + '세트 · 오늘 ' + wordsDone + '/' + planWordN + '개 학습', dateStr,
       '<button class="ti-go" data-act="go-today-words">학습 →</button>');
     h += planRowHtml('verses', 'book', '말씀 기도로 먹기 (1구절)', verses.map(function (v) { return String(v.title).split(' — ')[0]; }).join(' · '), dateStr, '');
     h += planRowHtml('ministry', 'filetext', '사역 말씀 발췌 1', mini ? mini.title : '', dateStr, '');
@@ -4292,8 +4369,8 @@ body{
   }
   function revPool() {
     return S.words.filter(function (w) {
+      if (statusOf(w.id) === 'known') return false;   // 외웠음(마스터) 단어는 복습에서도 제외
       if (S.rev.source !== 'all' && srcGroup(w.source) !== S.rev.source) return false;
-      if (!S.rev.includeKnown && statusOf(w.id) === 'known') return false;
       return true;
     });
   }
@@ -4308,7 +4385,7 @@ body{
     S.rev.active = true; S.rev.done = false;
     S.rev.queue = shuffleCopy(pool.map(function (w) { return w.id; }));
     S.rev.round = 1; S.rev.roundTotal = S.rev.queue.length; S.rev.roundShown = 0;
-    S.rev.wrongIds = {}; S.rev.revealed = false;
+    S.rev.wrongIds = {}; S.rev.revealed = false; S.rev.pending = null;
     renderReview();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -4317,38 +4394,68 @@ body{
     S.rev.round++;
     S.rev.queue = shuffleCopy(ids);
     S.rev.roundTotal = S.rev.queue.length;
-    S.rev.roundShown = 0; S.rev.wrongIds = {}; S.rev.revealed = false;
+    S.rev.roundShown = 0; S.rev.wrongIds = {}; S.rev.revealed = false; S.rev.pending = null;
     if (!S.rev.queue.length) { S.rev.active = false; S.rev.done = true; }
   }
-  function revRate(wid, st) {
-    if (!S.rev.active || S.rev.queue[0] !== wid) return;
-    var before = xpNow();
+  function revRecord(wid, st, reviewed) {
     var sp = srsNextPatch(wid, st);
-    actAdd('cards', 1);
-    queueProgress(wid, { status: st, interval_days: sp.interval_days, next_review_at: sp.next_review_at, wrong_count: sp.wrong_count }, true);
+    if (reviewed) actAdd('cards', 1);
+    queueProgress(wid, { status: st, interval_days: sp.interval_days, next_review_at: sp.next_review_at, wrong_count: sp.wrong_count }, !!reviewed);
     sfx(st === 'known' ? 'correct' : 'wrong');
+  }
+  function revAdvance(wid, st) {
     S.rev.queue.shift();
     if (st === 'unknown' || st === 'confused') { S.rev.wrongIds[wid] = st; S.rev.queue.push(wid); }
     else { delete S.rev.wrongIds[wid]; }
     S.rev.roundShown++;
-    S.rev.revealed = false;
+    S.rev.revealed = false; S.rev.pending = null;
     if (S.rev.roundShown >= S.rev.roundTotal) {
       revNextRound();
       if (S.rev.active) toast('바퀴 완료! 다시 볼 단어 ' + S.rev.queue.length + '개로 새 바퀴를 시작해요');
     }
     renderReview();
     renderStats();
+  }
+  function revJudge(wid, st) {   // 복습 카드 첫 화면 — 뜻 보기 전에 헷갈림 / 외웠음
+    if (!S.rev.active || S.rev.queue[0] !== wid) return;
+    var before = xpNow();
+    revRecord(wid, st, true);
+    if (st === 'confused') {
+      S.rev.revealed = true; S.rev.pending = 'confused';
+      renderReview(); renderStats(); ensureNextBtnVisible(); awardXp(before);
+      return;
+    }
+    revAdvance(wid, st);
     awardXp(before);
+    if (st === 'known') toast('외웠어요! 이 단어는 다시 안 나와요');
+  }
+  function revRate(wid, st) {
+    if (!S.rev.active || S.rev.queue[0] !== wid) return;
+    var before = xpNow();
+    if (S.rev.pending) {
+      if (S.rev.pending === st) { revAdvance(wid, st); return; }
+      var spc = srsNextPatch(wid, st);
+      queueProgress(wid, { status: st, interval_days: spc.interval_days, next_review_at: spc.next_review_at, wrong_count: spc.wrong_count }, false);
+      revAdvance(wid, st);
+      return;
+    }
+    revRecord(wid, st, true);
+    revAdvance(wid, st);
+    awardXp(before);
+  }
+  function revRevealNext() {
+    if (!S.rev.active || !S.rev.pending) return;
+    revAdvance(S.rev.queue[0], S.rev.pending);
   }
   function revShuffle() {
     if (!S.rev.active || !S.rev.queue.length) return;
     S.rev.queue = shuffleCopy(S.rev.queue);
-    S.rev.round++; S.rev.roundTotal = S.rev.queue.length; S.rev.roundShown = 0; S.rev.wrongIds = {}; S.rev.revealed = false;
+    S.rev.round++; S.rev.roundTotal = S.rev.queue.length; S.rev.roundShown = 0; S.rev.wrongIds = {}; S.rev.revealed = false; S.rev.pending = null;
     renderReview();
     toast('남은 카드 ' + S.rev.queue.length + '장을 다시 섞었어요');
   }
   function revStop() {
-    S.rev.active = false; S.rev.done = false; S.rev.queue = []; S.rev.revealed = false; S.rev.wrongIds = {};
+    S.rev.active = false; S.rev.done = false; S.rev.queue = []; S.rev.revealed = false; S.rev.wrongIds = {}; S.rev.pending = null;
     renderReview();
   }
   function renderReview() {
@@ -4359,14 +4466,14 @@ body{
   }
   function renderReviewStart(box) {
     var pool = revPool();
-    var counts = { known: 0, confused: 0, unknown: 0, none: 0 };
-    pool.forEach(function (w) { var st = statusOf(w.id); if (st) counts[st] = (counts[st] || 0) + 1; else counts.none++; });
+    var counts = { confused: 0, unknown: 0, none: 0 };
+    pool.forEach(function (w) { var st = statusOf(w.id); if (st === 'confused' || st === 'unknown') counts[st]++; else if (!st) counts.none++; });
+    var knownN = 0; S.words.forEach(function (w) { if (statusOf(w.id) === 'known') knownN++; });
     box.innerHTML = '<div class="section rev-setup">' +
       '<h3>' + ic('repeat') + '복습 모드</h3>' +
-      '<div class="rdesc">전체 단어를 <b>무작위로 섞어</b> 계속 보여 줍니다. <b>모름·헷갈림</b>으로 표시한 단어는 대기줄 맨 뒤로 돌아가 끝없이 반복되고, 한 바퀴를 다 돌면 다시 섞어 새 바퀴를 시작해요. <b>외움</b>도 기본 포함이라 상태와 상관없이 계속 나옵니다.</div>' +
+      '<div class="rdesc">전체 단어를 <b>무작위로 섞어</b> 계속 보여 줍니다. <b>외웠음</b>으로 표시한 단어는 다시 나오지 않고, <b>모름·헷갈림</b>으로 표시한 단어는 대기줄 맨 뒤로 돌아가 끝없이 반복돼요. 한 바퀴를 다 돌면 다시 섞어 새 바퀴를 시작해요.</div>' +
       '<div class="field" style="margin-top:12px"><label>출처 필터</label><select id="revSource" class="sel" style="width:100%">' + revSourceOptions() + '</select></div>' +
-      '<label class="rev-toggle"><input type="checkbox" id="revIncludeKnown"' + (S.rev.includeKnown ? ' checked' : '') + '><span><b>외운 단어도 포함</b><small>‘외움’으로 저장한 단어까지 전부 무작위로 다시 봅니다 (기본 켜짐)</small></span></label>' +
-      '<div class="rev-poolinfo">복습 대상 <b>' + pool.length + '개</b><br>외움 ' + (counts.known || 0) + ' · 헷갈림 ' + (counts.confused || 0) + ' · 모름 ' + (counts.unknown || 0) + ' · 미학습 ' + counts.none + '</div>' +
+      '<div class="rev-poolinfo">복습 대상 <b>' + pool.length + '개</b><br>헷갈림 ' + counts.confused + ' · 모름 ' + counts.unknown + ' · 미학습 ' + counts.none + (knownN ? '<br>외운 단어 ' + knownN + '개는 제외했어요' : '') + '</div>' +
       '<button class="primary rev-startbtn" data-act="rev-start"' + (pool.length ? '' : ' disabled') + '>' + ic('repeat') + '복습 시작</button>' +
       '<div class="tip">문법 연습은 ‘문법’ 탭에서 따로 합니다 — 복습에는 단어만 나옵니다.</div>' +
       '</div>';
@@ -4374,7 +4481,7 @@ body{
   function renderReviewDone(box) {
     box.innerHTML = '<div class="card empty rev-done">' +
       '<div class="rev-done-ico">' + ic('check') + '</div>' +
-      '<p><b>이번 바퀴의 단어를 모두 ‘외움’으로 마쳤어요!</b><br>복습 기록은 시트에 저장돼 있어요.</p>' +
+      '<p><b>이번 바퀴의 단어를 모두 ‘외웠음’으로 마쳤어요!</b><br>복습 기록은 시트에 저장돼 있어요.</p>' +
       '<div class="rev-done-btns">' +
       '<button class="primary" data-act="rev-start">전체 다시 시작</button>' +
       '<button class="ghost" data-act="rev-stop">그만두기</button>' +
@@ -4406,15 +4513,21 @@ body{
       '<div class="fpos">' + esc(w.pos || '') + ' <span class="fmeta">· ' + tierOf(w) + '순위 · 빈도 ' + freqOf(w) + '회' + (isTopPriority(w) ? ' · 우선암기' : '') + '</span></div>' +
       '<div><button class="fspeak" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '발음 듣기</button></div>' + rateChipsHtml();
     if (!S.rev.revealed) {
-      h += '<div class="fveil" data-act="rev-reveal"><button data-act="rev-reveal">뜻 보기</button><small>카드를 눌러 뜻과 예문을 확인하세요</small></div>';
+      h += '<div class="jrate">' +
+        '<button class="jr jr-conf" data-act="rev-judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
+        '<button class="jr jr-known" data-act="rev-judge" data-st="known" data-id="' + esc(w.id) + '">외웠음<small>이제 다시 안 나와요</small></button>' +
+        '</div>' +
+        '<button class="fpeek" data-act="rev-reveal">' + ic('eye') + '뜻만 살짝 보기</button>';
     } else {
+      var ratedConf = S.rev.pending === 'confused';
       h += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
         (w.example_en ? '<div class="fex"><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</div>' : '') +
         '<div class="frate">' +
         '<button class="r0' + (st === 'unknown' ? ' cur' : '') + '" data-act="rev-rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
         '<button class="r1' + (st === 'confused' ? ' cur' : '') + '" data-act="rev-rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
-        '<button class="r2' + (st === 'known' ? ' cur' : '') + '" data-act="rev-rate" data-st="known" data-id="' + esc(w.id) + '">외움</button>' +
-        '</div>';
+        '<button class="r2' + (st === 'known' ? ' cur' : '') + '" data-act="rev-rate" data-st="known" data-id="' + esc(w.id) + '">외웠음</button>' +
+        '</div>' +
+        (ratedConf ? '<button class="primary fnextbig" data-act="rev-next">뜻 확인했어요 · 다음 단어 →</button><div class="card-nextnote">헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요</div>' : '');
     }
     h += '</div>';
     box.innerHTML = h;
@@ -4987,7 +5100,7 @@ body{
       var b = e.target.closest('button[data-mode]'); if (!b) return;
       S.studyMode = b.getAttribute('data-mode');
       var btns = this.querySelectorAll('button'); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i] === b);
-      S.studyRevealed = false;
+      resetCardState();
       if (S.studyMode === 'review') { renderStudy(); return; }
       rebuildStudyList();
       S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' };
@@ -5005,7 +5118,6 @@ body{
     document.addEventListener('change', function (e) {
       var t = e.target; if (!t || !t.id) return;
       if (t.id === 'revSource') { S.rev.source = t.value; renderReview(); }
-      else if (t.id === 'revIncludeKnown') { S.rev.includeKnown = !!t.checked; renderReview(); }
     });
 
     $('studySource').addEventListener('change', function () {
@@ -5059,12 +5171,44 @@ body{
   function prayById(id) { for (var i = 0; i < S.prayers.length; i++) if (S.prayers[i].id === id) return S.prayers[i]; return null; }
   function indexOfId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return -1; }
 
-  function rateWord(wid, st, context) {
-    var before = xpNow();
+  function recordCardRate(wid, st) {
     var sp = srsNextPatch(wid, st);
     actAdd('cards', 1);
     queueProgress(wid, { status: st, interval_days: sp.interval_days, next_review_at: sp.next_review_at, wrong_count: sp.wrong_count }, true);
     sfx(st === 'known' ? 'correct' : 'wrong');
+  }
+
+  /* 뜻을 가린 첫 화면에서 고른 헷갈림 / 외웠음 */
+  function judgeCard(wid, st) {
+    if (st !== 'known' && st !== 'confused') return;
+    var before = xpNow();
+    recordCardRate(wid, st);
+    if (st === 'confused') {
+      // 그 자리에서 뜻·예문을 펼치고 복습 대상에 남긴다
+      S.studyRevealed = true;
+      S.cardRated = { id: wid, st: 'confused' };
+      renderCard();
+      ensureNextBtnVisible();
+      awardXp(before);
+      return;
+    }
+    // 외웠음 → 마스터(영구 제외)하고 바로 다음 단어로
+    advanceAfterRate(wid);
+    renderCard();
+    awardXp(before);
+    toast('외웠어요! 이 단어는 다시 안 나와요');
+  }
+
+  function rateWord(wid, st, context) {
+    // 이미 이 카드에서 헷갈림으로 저장한 뒤 뜻을 보고 있는 상태
+    if (context === 'card' && S.cardRated && S.cardRated.id === wid) {
+      if (S.cardRated.st === st) { advanceAfterRate(wid); renderCard(); return; }  // 같은 걸 또 누르면 그냥 다음으로
+      var spc = srsNextPatch(wid, st);
+      queueProgress(wid, { status: st, interval_days: spc.interval_days, next_review_at: spc.next_review_at, wrong_count: spc.wrong_count }, false);
+      advanceAfterRate(wid); renderCard(); return;
+    }
+    var before = xpNow();
+    recordCardRate(wid, st);
     if (context === 'card') { advanceAfterRate(wid); renderCard(); }
     else if (context === 'book') { renderBook(); renderStats(); }
     else if (context === 'sheet') { renderWordPopup(); }
@@ -5084,7 +5228,7 @@ body{
 
     if (act === 'reload') { location.reload(); return; }
     if (act === 'sfx-toggle') { sfxToggle(); return; }
-    if (act === 'go-due') { S.studyMode = 'card'; var sbd = document.querySelectorAll('#studySeg button'); for (var sd = 0; sd < sbd.length; sd++) sbd[sd].classList.toggle('on', sbd[sd].getAttribute('data-mode') === 'card'); S.studyFilter = 'due'; S.todayWrongOnly = false; S.todayDone = false; S.studyTier = 'all'; S.studySource = 'all'; S.studyRevealed = false; S.studyList = []; S.studyIdx = 0; renderStudySourceSel(); renderStudyChips(); rebuildStudyList(); switchTab('study'); renderStudy(); return; }
+    if (act === 'go-due') { S.studyMode = 'card'; var sbd = document.querySelectorAll('#studySeg button'); for (var sd = 0; sd < sbd.length; sd++) sbd[sd].classList.toggle('on', sbd[sd].getAttribute('data-mode') === 'card'); S.studyFilter = 'due'; S.todayWrongOnly = false; S.todayDone = false; S.studyTier = 'all'; S.studySource = 'all'; resetCardState(); S.studyList = []; S.studyIdx = 0; renderStudySourceSel(); renderStudyChips(); rebuildStudyList(); switchTab('study'); renderStudy(); return; }
     if (act === 'speak-check') { openSpeakCheck(t.getAttribute('data-t') || '', t.getAttribute('data-key') || ''); return; }
     if (act === 'sr-close') { closeSr(); return; }
     if (act === 'sr-go') { srGo(t.getAttribute('data-t') || '', t.getAttribute('data-key') || ''); return; }
@@ -5124,9 +5268,10 @@ body{
     if (act === 'pv-quiz-close') { S.pvQuiz = null; renderGrammar(); return; }
 
     /* study */
-    if (act === 'study-filter') { S.studyFilter = t.getAttribute('data-f'); S.todayWrongOnly = false; S.todayDone = (S.studyFilter === 'today') ? todayDoneLoad() : false; renderStudyChips(); S.studyRevealed = false; S.studyList = []; S.studyIdx = 0; if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } rebuildStudyList(); renderStudy(); return; }
-    if (act === 'shuffle') { S.shuffle = !S.shuffle; $('shuffleBtn').classList.toggle('on', S.shuffle); $('shuffleBtn').innerHTML = ic('shuffle') + '<span>' + (S.shuffle ? '섞는 중' : '섞기') + '</span>'; S.studyIdx = 0; S.studyRevealed = false; S.studyList = []; rebuildStudyList(); renderStudy(); return; }
+    if (act === 'study-filter') { S.studyFilter = t.getAttribute('data-f'); S.todayWrongOnly = false; S.todayDone = (S.studyFilter === 'today') ? todayDoneLoad() : false; renderStudyChips(); resetCardState(); S.studyList = []; S.studyIdx = 0; if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } rebuildStudyList(); renderStudy(); return; }
+    if (act === 'shuffle') { S.shuffle = !S.shuffle; $('shuffleBtn').classList.toggle('on', S.shuffle); $('shuffleBtn').innerHTML = ic('shuffle') + '<span>' + (S.shuffle ? '섞는 중' : '섞기') + '</span>'; S.studyIdx = 0; resetCardState(); S.studyList = []; rebuildStudyList(); renderStudy(); return; }
     if (act === 'reveal') { S.studyRevealed = true; renderCard(); return; }
+    if (act === 'judge') { judgeCard(t.getAttribute('data-id'), t.getAttribute('data-st')); return; }
     if (act === 'prev') { jumpCard(-1); return; }
     if (act === 'next') { jumpCard(1); return; }
     if (act === 'rate') { var wid = t.getAttribute('data-id'); rateWord(wid, t.getAttribute('data-st'), (t.closest('#bookList') ? 'book' : 'card')); if (t.closest('#wordSheet')) return; if (S.tab === 'book') renderBook(); return; }
@@ -5143,7 +5288,7 @@ body{
     if (act === 'quiz-opt') { answerQuiz(parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'quiz-next') { if (S.studyFilter === 'today' && S.quiz.total >= S.dailyCount) { S.quiz.done = true; var qd = S.today || ''; if (qd && !planDone(qd, 'words')) queueProgress(planId(qd, 'words'), { status: 'known' }, true); renderToday(); renderStats(); renderChipsSafe(); renderQuiz(); toast('🎉 오늘의 단어 ' + S.dailyCount + '개 퀴즈 끝!'); return; } newQuizQuestion(); renderQuiz(); return; }
     if (act === 'quiz-restart') { resetQuiz(); renderQuiz(); return; }
-    if (act === 'today-cards') { S.studyMode = 'card'; var sbq = $('studySeg').querySelectorAll('button'); for (var sq = 0; sq < sbq.length; sq++) sbq[sq].classList.toggle('on', sbq[sq].getAttribute('data-mode') === 'card'); S.studyList = []; S.studyIdx = 0; S.studyRevealed = false; rebuildStudyList(); renderStudy(); return; }
+    if (act === 'today-cards') { S.studyMode = 'card'; var sbq = $('studySeg').querySelectorAll('button'); for (var sq = 0; sq < sbq.length; sq++) sbq[sq].classList.toggle('on', sbq[sq].getAttribute('data-mode') === 'card'); S.studyList = []; S.studyIdx = 0; resetCardState(); rebuildStudyList(); renderStudy(); return; }
 
     /* passages */
     if (act === 'pass-group') { S.passGroup = t.getAttribute('data-g'); S.passSource = 'all'; renderPassages(); return; }
@@ -5189,13 +5334,20 @@ body{
     /* v2 actions */
     if (act === 'go-review') { S.studyMode = 'review'; var sb = $('studySeg').querySelectorAll('button'); for (var si = 0; si < sb.length; si++) sb[si].classList.toggle('on', sb[si].getAttribute('data-mode') === 'review'); switchTab('study'); renderStudy(); return; }
     if (act === 'goto-tab') { switchTab(t.getAttribute('data-tab')); return; }
+    if (act === 'go-known-manage') {
+      S.bookFilter = 'known'; S.bookOpen = {}; S.bookSearch = '';
+      var bs = $('bookSearch'); if (bs) bs.value = '';
+      switchTab('book'); renderBookChips(); renderBook(); return;
+    }
     if (act === 'rev-start') { revStart(); return; }
     if (act === 'rev-reveal') { S.rev.revealed = true; renderReview(); return; }
+    if (act === 'rev-judge') { revJudge(t.getAttribute('data-id'), t.getAttribute('data-st')); return; }
+    if (act === 'rev-next') { revRevealNext(); return; }
     if (act === 'rev-rate') { revRate(t.getAttribute('data-id'), t.getAttribute('data-st')); return; }
     if (act === 'rev-star') { var rsid = t.getAttribute('data-id'); queueProgress(rsid, { favorite: !isFav(rsid) }, false); renderReview(); renderStats(); return; }
     if (act === 'rev-shuffle') { revShuffle(); return; }
     if (act === 'rev-stop') { revStop(); return; }
-    if (act === 'study-tier') { S.studyTier = t.getAttribute('data-t'); renderStudyTierChips(); S.studyRevealed = false; S.studyIdx = 0; S.studyList = []; if (S.studyMode === 'review') { renderStudy(); return; } rebuildStudyList(); if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } renderStudy(); return; }
+    if (act === 'study-tier') { S.studyTier = t.getAttribute('data-t'); renderStudyTierChips(); resetCardState(); S.studyIdx = 0; S.studyList = []; if (S.studyMode === 'review') { renderStudy(); return; } rebuildStudyList(); if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } renderStudy(); return; }
     if (act === 'plan-count') { var nn = parseInt(t.getAttribute('data-n'), 10); if (nn === 20 || nn === 40 || nn === 60) { S.dailyCount = nn; try { localStorage.setItem('ew_daily_count', String(nn)); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderStudy(); } return; }
     if (act === 'enjoy-save') { saveEnjoy(); return; }
     if (act === 'enj-apply') { enjApply(); return; }
@@ -5211,16 +5363,16 @@ body{
     if (act === 'plan-shuffle') {
       S.planSeed = Math.floor(Math.random() * 997) + 1;
       try { localStorage.setItem('ew_plan_seed', String(S.planSeed)); localStorage.setItem('ew_plan_seed_day', S.today || ''); } catch (e) {}
-      S.todayIdSet = null; S.studyRevealed = false; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyList = []; S.studyIdx = 0;
+      S.todayIdSet = null; resetCardState(); S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyList = []; S.studyIdx = 0;
       renderToday(); renderStudyChips(); rebuildStudyList(); renderStudy();
       toast('오늘 분량을 새로 뽑았어요');
       return;
     }
     if (act === 'plan-toggle') { planToggle(t.getAttribute('data-date'), t.getAttribute('data-key')); return; }
-    if (act === 'go-today-words') { S.studyMode = 'card'; var sb2 = document.querySelectorAll('#studySeg button'); for (var sj = 0; sj < sb2.length; sj++) sb2[sj].classList.toggle('on', sb2[sj].getAttribute('data-mode') === 'card'); S.studyFilter = 'today'; S.studyTier = 'all'; S.studySource = 'all'; S.todayWrongOnly = false; S.todayDone = todayDoneLoad(); S.studyRevealed = false; S.studyList = []; S.studyIdx = 0; renderStudySourceSel(); renderStudyChips(); rebuildStudyList(); switchTab('study'); renderStudy(); return; }
-    if (act === 'today-wrong') { S.todayDone = false; S.todayWrongOnly = true; S.studyRevealed = false; S.studyList = []; S.studyIdx = 0; rebuildStudyList(); if (!S.studyList.length) { S.todayWrongOnly = false; S.todayDone = true; } renderCard(); return; }
-    if (act === 'today-reset') { S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyRevealed = false; S.studyList = []; S.studyIdx = 0; rebuildStudyList(); renderCard(); return; }
-    if (act === 'today-more') { S.planSeed = Math.floor(Math.random() * 997) + 1; try { localStorage.setItem('ew_plan_seed', String(S.planSeed)); localStorage.setItem('ew_plan_seed_day', S.today || ''); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyRevealed = false; S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderCard(); toast('새 단어 ' + S.dailyCount + '개를 뽑았어요'); return; }
+    if (act === 'go-today-words') { S.studyMode = 'card'; var sb2 = document.querySelectorAll('#studySeg button'); for (var sj = 0; sj < sb2.length; sj++) sb2[sj].classList.toggle('on', sb2[sj].getAttribute('data-mode') === 'card'); S.studyFilter = 'today'; S.studyTier = 'all'; S.studySource = 'all'; S.todayWrongOnly = false; S.todayDone = todayDoneLoad(); resetCardState(); S.studyList = []; S.studyIdx = 0; renderStudySourceSel(); renderStudyChips(); rebuildStudyList(); switchTab('study'); renderStudy(); return; }
+    if (act === 'today-wrong') { S.todayDone = false; S.todayWrongOnly = true; resetCardState(); S.studyList = []; S.studyIdx = 0; rebuildStudyList(); if (!S.studyList.length) { S.todayWrongOnly = false; S.todayDone = true; } renderCard(); return; }
+    if (act === 'today-reset') { S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); resetCardState(); S.studyList = []; S.studyIdx = 0; rebuildStudyList(); renderCard(); return; }
+    if (act === 'today-more') { S.planSeed = Math.floor(Math.random() * 997) + 1; try { localStorage.setItem('ew_plan_seed', String(S.planSeed)); localStorage.setItem('ew_plan_seed_day', S.today || ''); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); resetCardState(); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderCard(); toast('새 단어 ' + S.dailyCount + '개를 뽑았어요'); return; }
     if (act === 'today-grammar-open') { var gid = t.getAttribute('data-id'); if (gid) { S.gOpen[gid] = true; if (!grammarStatus(gid)) queueProgress(gid, { status: 'seen' }, false); } switchTab('grammar'); renderGrammar(); if (gid) { var gel = document.getElementById('g-' + gid); if (gel) gel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     if (act === 'gram-open') { var gid2 = t.getAttribute('data-id'); S.gOpen[gid2] = !S.gOpen[gid2]; if (S.gOpen[gid2] && !grammarStatus(gid2)) queueProgress(gid2, { status: 'seen' }, false); renderGrammar(); return; }
     if (act === 'gram-opt') { gramAnswer(t.getAttribute('data-id'), parseInt(t.getAttribute('data-q'), 10), parseInt(t.getAttribute('data-i'), 10)); return; }
