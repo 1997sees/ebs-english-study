@@ -530,16 +530,6 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .fex .ko{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.6;font-weight:500}
 .fex-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .fex-top .en{flex:1;min-width:0}
-.frate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
-.frate button{
-  padding:13px 4px;border-radius:14px;font-size:14px;font-weight:800;border:0;letter-spacing:-.2px;
-  box-shadow:0 4px 0 var(--sh);transition:transform .08s, box-shadow .08s;
-}
-.frate .r0{background:var(--rose2);color:var(--rose);--sh:var(--rose-sh)}
-.frate .r1{background:var(--amber2);color:var(--amber);--sh:var(--amber-sh)}
-.frate .r2{background:var(--green2);color:var(--green);--sh:var(--green-sh)}
-.frate button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
-.frate .cur{box-shadow:0 0 0 2.5px currentColor inset !important;transform:none}
 .fnav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .fnav button{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:800;color:var(--ink2);padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .fnav button:active{transform:scale(.97)}
@@ -1282,10 +1272,6 @@ body{
 .st-none{background:var(--paper2)}
 .fword{font-family:var(--font-en);color:var(--ink)}
 .fex{background:var(--paper2);border-radius:18px}
-.frate button{border-radius:18px}
-.frate .r0{background:var(--rose2);color:var(--rose);--sh:var(--rose-sh)}
-.frate .r1{background:var(--amber2);color:var(--amber);--sh:var(--amber-sh)}
-.frate .r2{background:var(--green2);color:var(--green);--sh:var(--green-sh)}
 .fveil{border-radius:20px;background:rgba(253,247,244,.86)}
 .qopt,.gopt,.pvq-opt{
   border:0;background:var(--card);border-radius:18px;box-shadow:var(--shadow-sm);
@@ -2526,12 +2512,9 @@ body{
           '<button class="spk sq" data-act="speak-plain" data-t="' + esc(w.example_en) + '" aria-label="예문 듣기">' + ic('speaker') + '</button></div>' +
           (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') +
           '<div class="fex-say">' + speakCheckHtml(w.example_en, 'ex:' + w.id, '예문 따라 말하기') + '</div></details>' : '') +
-        '<div class="frate">' +
-        '<button class="r0' + (statusOf(w.id) === 'unknown' ? ' cur' : '') + '" data-act="rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
-        '<button class="r1' + (statusOf(w.id) === 'confused' ? ' cur' : '') + '" data-act="rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
-        '<button class="r2' + (statusOf(w.id) === 'known' ? ' cur' : '') + '" data-act="rate" data-st="known" data-id="' + esc(w.id) + '">외웠음</button>' +
-        '</div>' +
-        (ratedConf ? '<button class="primary fnextbig" data-act="next">뜻 확인했어요 · 다음 단어 →</button><div class="card-nextnote">헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요</div>' : '');
+        // 뜻이 펼쳐진 뒤에는 모름/헷갈림/외웠음 3버튼 줄 없이 ‘뜻 확인했어요 · 다음 단어’만 둔다
+        '<button class="primary fnextbig" data-act="next">뜻 확인했어요 · 다음 단어 →</button>' +
+        '<div class="card-nextnote">' + (ratedConf ? '헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요' : '아직 저장하지 않았어요 · 다음 단어로 넘어가요') + '</div>';
     }
     var nextLab = (S.studyFilter === 'today' && S.studyIdx >= total - 1) ? ('학습 끝내기 ' + ic('check')) : ('다음 ' + ic('chevR'));
     html += '<div class="fnav"><button data-act="prev">' + ic('chevL') + ' 이전</button><div class="fbar" style="flex:1;margin:0 10px"><i style="width:' + pct + '%"></i></div><button data-act="next">' + nextLab + '</button></div></div>';
@@ -4455,6 +4438,7 @@ body{
     clearRevFlash();
     S.rev.queue.shift();
     if (st === 'unknown' || st === 'confused') { S.rev.wrongIds[wid] = st; S.rev.queue.push(wid); }
+    else if (st === 'skip') { S.rev.queue.push(wid); }   // peek만 한 경우: 기록 없이 대기줄 뒤로
     else { delete S.rev.wrongIds[wid]; }
     S.rev.roundShown++;
     S.rev.revealed = false; S.rev.pending = null;
@@ -4509,8 +4493,8 @@ body{
     awardXp(before);
   }
   function revRevealNext() {
-    if (!S.rev.active || !S.rev.pending || S.rev.flash) return;
-    revAdvance(S.rev.queue[0], S.rev.pending);
+    if (!S.rev.active || S.rev.flash) return;
+    revAdvance(S.rev.queue[0], S.rev.pending || 'skip');
   }
   function revShuffle() {
     if (!S.rev.active || !S.rev.queue.length) return;
@@ -4595,12 +4579,8 @@ body{
       var ratedConf = S.rev.pending === 'confused';
       h += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
         (w.example_en ? '<details class="fex-det"><summary>예문 보기</summary><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</details>' : '') +
-        '<div class="frate">' +
-        '<button class="r0' + (st === 'unknown' ? ' cur' : '') + '" data-act="rev-rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
-        '<button class="r1' + (st === 'confused' ? ' cur' : '') + '" data-act="rev-rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
-        '<button class="r2' + (st === 'known' ? ' cur' : '') + '" data-act="rev-rate" data-st="known" data-id="' + esc(w.id) + '">외웠음</button>' +
-        '</div>' +
-        (ratedConf ? '<button class="primary fnextbig" data-act="rev-next">뜻 확인했어요 · 다음 단어 →</button><div class="card-nextnote">헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요</div>' : '');
+        '<button class="primary fnextbig" data-act="rev-next">뜻 확인했어요 · 다음 단어 →</button>' +
+        '<div class="card-nextnote">' + (ratedConf ? '헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요' : '아직 저장하지 않았어요 · 다음 카드로 넘어가요') + '</div>';
     }
     h += '</div>';
     box.innerHTML = h;
