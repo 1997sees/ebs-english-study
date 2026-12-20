@@ -513,6 +513,18 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .fnextbig{width:100%;margin-top:12px;padding:14px 12px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:-.2px}
 .card-nextnote{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink2);text-align:center;line-height:1.5}
 .fmeaning{font-family:var(--font-ko);font-size:21px;font-weight:800;line-height:1.45;margin:16px 4px 4px;text-align:center;letter-spacing:-.4px;overflow-wrap:anywhere}
+/* 외웠음 → 뜻만 잠깐 스쳐 보이고 다음 단어로 */
+.fmeaning.fflash{font-size:27px;line-height:1.35;margin:26px 4px 8px;animation:fflashIn 1.05s ease both}
+@keyframes fflashIn{0%{opacity:0;transform:translateY(6px) scale(.96)}16%{opacity:1;transform:none}78%{opacity:1}100%{opacity:.3;transform:none}}
+.fflash-note{text-align:center;font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:-.2px;margin:0 0 4px}
+/* 뜻 화면의 예문은 작은 접힘 토글로 */
+.fex-det{margin-top:12px;background:var(--paper2);border-radius:14px;padding:10px 14px;text-align:left}
+.fex-det summary{font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;list-style:none;letter-spacing:-.2px}
+.fex-det summary::-webkit-details-marker{display:none}
+.fex-det summary::before{content:'\25B8  '}
+.fex-det[open] summary::before{content:'\25BE  '}
+.fex-det .en{font-family:var(--font-serif);font-size:15px;line-height:1.62;letter-spacing:-.1px;margin-top:8px}
+.fex-det .ko{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.6;font-weight:500}
 .fex{text-align:left;background:var(--paper2);border-radius:14px;padding:12px 14px;margin-top:12px;border-left:0}
 .fex .en{font-family:var(--font-serif);font-size:15px;line-height:1.62;letter-spacing:-.1px}
 .fex .ko{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.6;font-weight:500}
@@ -1665,7 +1677,7 @@ body{
     learner: '', today: '', now: '', ready: false,
     tab: 'today',
     studyMode: 'card', studyFilter: 'all', studySource: 'all', studyFilterOpen: false,
-    studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, shuffle: false,
+    studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, cardFlash: null, flashSeq: 0, shuffle: false,
     todayDone: false, todayWrongOnly: false,
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
@@ -1679,7 +1691,7 @@ body{
     grammar: [], gOpen: {}, gAns: {}, gOrder: {},
     phrasals: [], gramSub: 'topic', pvFilter: 'all', pvQuiz: null, pgOpen: {},
     top300: null, todayIdSet: null,
-    rev: { active: false, done: false, source: 'all', queue: [], round: 0, roundTotal: 0, roundShown: 0, wrongIds: {}, revealed: false, pending: null },
+    rev: { active: false, done: false, source: 'all', queue: [], round: 0, roundTotal: 0, roundShown: 0, wrongIds: {}, revealed: false, pending: null, flash: null },
     player: { open: false, ids: [], idx: 0, mode: 'seq', playing: false, timer: null, hideEn: false, title: '' }
   };
 
@@ -2428,7 +2440,35 @@ body{
     return '<span class="st-cur st-' + st + '">' + STATUS_LABEL[st] + '</span>';
   }
 
-  function resetCardState() { S.studyRevealed = false; S.cardRated = null; }
+  /* ‘외웠음’ → 뜻을 잠깐 스쳐 보여 준 뒤 자동으로 다음 단어로 넘어가는 타이머 */
+  var CARD_FLASH_MS = 1050;
+  var cardFlashTimer = null, revFlashTimer = null;
+  function clearCardFlash() {
+    if (cardFlashTimer) { clearTimeout(cardFlashTimer); cardFlashTimer = null; }
+    S.cardFlash = null;
+  }
+  function clearRevFlash() {
+    if (revFlashTimer) { clearTimeout(revFlashTimer); revFlashTimer = null; }
+    if (S.rev) S.rev.flash = null;
+  }
+  function startCardFlash(wid) {
+    clearCardFlash();
+    var tok = ++S.flashSeq;
+    S.cardFlash = { id: wid, token: tok };
+    S.studyRevealed = false; S.cardRated = null;
+    renderCard();
+    cardFlashTimer = setTimeout(function () {
+      cardFlashTimer = null;
+      if (!S.cardFlash || S.cardFlash.token !== tok) return;
+      S.cardFlash = null;
+      if (S.studyMode !== 'card') return;
+      advanceAfterRate(wid);
+      if (S.tab === 'study') renderCard();
+      renderChipsSafe();
+      toast('외웠어요! 이 단어는 다시 안 나와요');
+    }, CARD_FLASH_MS);
+  }
+  function resetCardState() { clearCardFlash(); S.studyRevealed = false; S.cardRated = null; }
   /* 헷갈림으로 뜻을 펼쳤을 때 ‘뜻 확인했어요 · 다음 단어’ 버튼이 하단 탭바에 가리지 않게 살짝 올려 준다 */
   function ensureNextBtnVisible() {
     var els = document.querySelectorAll('#studyBody .fnextbig, #studyBody .card-nextnote'); if (!els.length) return;
@@ -2459,6 +2499,7 @@ body{
     var wl = String(w.word || '');
     var sizeCls = wl.length > 14 ? ' xlong' : (wl.length > 9 ? ' long' : '');
     var srcLine = (w.source && w.source !== w.category) ? ' · ' + esc(w.source) : '';
+    var flashing = !!(S.cardFlash && S.cardFlash.id === w.id);
     var html = '<div class="fcard">' +
       '<div class="card-top">' + tierBadgeHtml(w) + '<span class="src">' + esc(w.category || '단어') + '</span>' +
       '<span class="fcount">' + (S.studyIdx + 1) + ' / ' + total + '</span>' +
@@ -2466,7 +2507,11 @@ body{
       '<div class="fword' + sizeCls + '">' + esc(w.word) + '</div>' +
       '<div class="fpos">' + esc(w.pos || '') + '<span class="fmeta">' + (freqOf(w) ? ' · 빈도 ' + freqOf(w) + '회' : '') + srcLine + '</span></div>' +
       '<div class="spk-row" style="display:flex;justify-content:center;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="spk big" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '단어 듣기</button>' + speakCheckHtml(w.word, 'w:' + w.id, '단어 따라 말하기') + '</div>' + rateChipsHtml();
-    if (!S.studyRevealed) {
+    if (flashing) {
+      // 외웠음 → 한국어 뜻만 잠깐 스쳐 보여 주고 자동으로 다음 단어로
+      html += '<div class="fmeaning fflash" aria-live="polite">' + esc(w.meaning_ko) + '</div>' +
+        '<div class="fflash-note">외웠어요 · 다음 단어로 넘어가요</div>';
+    } else if (!S.studyRevealed) {
       // 뜻을 가린 첫 화면 — 헷갈림 / 외웠음을 먼저 고른다
       html += '<div class="jrate">' +
         '<button class="jr jr-conf" data-act="judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
@@ -2476,10 +2521,11 @@ body{
     } else {
       var ratedConf = !!(S.cardRated && S.cardRated.id === w.id && S.cardRated.st === 'confused');
       html += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
-        (w.example_en ? '<div class="fex"><div class="fex-top"><div class="en">' + esc(w.example_en) + '</div>' +
+        (w.example_en ? '<details class="fex-det"><summary>예문 보기</summary>' +
+          '<div class="fex-top"><div class="en">' + esc(w.example_en) + '</div>' +
           '<button class="spk sq" data-act="speak-plain" data-t="' + esc(w.example_en) + '" aria-label="예문 듣기">' + ic('speaker') + '</button></div>' +
           (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') +
-          '<div class="fex-say">' + speakCheckHtml(w.example_en, 'ex:' + w.id, '예문 따라 말하기') + '</div></div>' : '') +
+          '<div class="fex-say">' + speakCheckHtml(w.example_en, 'ex:' + w.id, '예문 따라 말하기') + '</div></details>' : '') +
         '<div class="frate">' +
         '<button class="r0' + (statusOf(w.id) === 'unknown' ? ' cur' : '') + '" data-act="rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
         '<button class="r1' + (statusOf(w.id) === 'confused' ? ' cur' : '') + '" data-act="rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
@@ -4382,6 +4428,7 @@ body{
   function revStart() {
     var pool = revPool();
     if (!pool.length) { toast('복습할 단어가 없어요. 출처나 옵션을 바꿔 보세요'); return; }
+    clearRevFlash();
     S.rev.active = true; S.rev.done = false;
     S.rev.queue = shuffleCopy(pool.map(function (w) { return w.id; }));
     S.rev.round = 1; S.rev.roundTotal = S.rev.queue.length; S.rev.roundShown = 0;
@@ -4391,6 +4438,7 @@ body{
   }
   function revNextRound() {
     var ids = Object.keys(S.rev.wrongIds);
+    clearRevFlash();
     S.rev.round++;
     S.rev.queue = shuffleCopy(ids);
     S.rev.roundTotal = S.rev.queue.length;
@@ -4404,6 +4452,7 @@ body{
     sfx(st === 'known' ? 'correct' : 'wrong');
   }
   function revAdvance(wid, st) {
+    clearRevFlash();
     S.rev.queue.shift();
     if (st === 'unknown' || st === 'confused') { S.rev.wrongIds[wid] = st; S.rev.queue.push(wid); }
     else { delete S.rev.wrongIds[wid]; }
@@ -4416,8 +4465,24 @@ body{
     renderReview();
     renderStats();
   }
+  function startRevFlash(wid) {   // 복습 카드 ‘외웠음’ → 뜻만 잠깐 스쳐 보이고 자동으로 다음 카드로
+    clearRevFlash();
+    var tok = ++S.flashSeq;
+    S.rev.flash = { id: wid, token: tok };
+    S.rev.revealed = false; S.rev.pending = null;
+    renderReview();
+    revFlashTimer = setTimeout(function () {
+      revFlashTimer = null;
+      if (!S.rev.flash || S.rev.flash.token !== tok) return;
+      S.rev.flash = null;
+      if (!S.rev.active || S.rev.queue[0] !== wid) return;
+      revAdvance(wid, 'known');
+      toast('외웠어요! 이 단어는 다시 안 나와요');
+    }, CARD_FLASH_MS);
+  }
   function revJudge(wid, st) {   // 복습 카드 첫 화면 — 뜻 보기 전에 헷갈림 / 외웠음
     if (!S.rev.active || S.rev.queue[0] !== wid) return;
+    if (S.rev.flash) return;   // 스쳐 보는 중에는 중복 탭을 무시한다
     var before = xpNow();
     revRecord(wid, st, true);
     if (st === 'confused') {
@@ -4425,12 +4490,12 @@ body{
       renderReview(); renderStats(); ensureNextBtnVisible(); awardXp(before);
       return;
     }
-    revAdvance(wid, st);
     awardXp(before);
-    if (st === 'known') toast('외웠어요! 이 단어는 다시 안 나와요');
+    if (st === 'known') startRevFlash(wid);
   }
   function revRate(wid, st) {
     if (!S.rev.active || S.rev.queue[0] !== wid) return;
+    if (S.rev.flash) return;
     var before = xpNow();
     if (S.rev.pending) {
       if (S.rev.pending === st) { revAdvance(wid, st); return; }
@@ -4444,17 +4509,19 @@ body{
     awardXp(before);
   }
   function revRevealNext() {
-    if (!S.rev.active || !S.rev.pending) return;
+    if (!S.rev.active || !S.rev.pending || S.rev.flash) return;
     revAdvance(S.rev.queue[0], S.rev.pending);
   }
   function revShuffle() {
     if (!S.rev.active || !S.rev.queue.length) return;
+    clearRevFlash();
     S.rev.queue = shuffleCopy(S.rev.queue);
     S.rev.round++; S.rev.roundTotal = S.rev.queue.length; S.rev.roundShown = 0; S.rev.wrongIds = {}; S.rev.revealed = false; S.rev.pending = null;
     renderReview();
     toast('남은 카드 ' + S.rev.queue.length + '장을 다시 섞었어요');
   }
   function revStop() {
+    clearRevFlash();
     S.rev.active = false; S.rev.done = false; S.rev.queue = []; S.rev.revealed = false; S.rev.wrongIds = {}; S.rev.pending = null;
     renderReview();
   }
@@ -4513,15 +4580,21 @@ body{
       '<div class="fpos">' + esc(w.pos || '') + ' <span class="fmeta">· ' + tierOf(w) + '순위 · 빈도 ' + freqOf(w) + '회' + (isTopPriority(w) ? ' · 우선암기' : '') + '</span></div>' +
       '<div><button class="fspeak" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '발음 듣기</button></div>' + rateChipsHtml();
     if (!S.rev.revealed) {
-      h += '<div class="jrate">' +
-        '<button class="jr jr-conf" data-act="rev-judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
-        '<button class="jr jr-known" data-act="rev-judge" data-st="known" data-id="' + esc(w.id) + '">외웠음<small>이제 다시 안 나와요</small></button>' +
-        '</div>' +
-        '<button class="fpeek" data-act="rev-reveal">' + ic('eye') + '뜻만 살짝 보기</button>';
+      if (S.rev.flash && S.rev.flash.id === w.id) {
+        // 외웠음 → 한국어 뜻만 잠깐 스쳐 보여 주고 자동으로 다음 카드로
+        h += '<div class="fmeaning fflash" aria-live="polite">' + esc(w.meaning_ko) + '</div>' +
+          '<div class="fflash-note">외웠어요 · 다음 단어로 넘어가요</div>';
+      } else {
+        h += '<div class="jrate">' +
+          '<button class="jr jr-conf" data-act="rev-judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
+          '<button class="jr jr-known" data-act="rev-judge" data-st="known" data-id="' + esc(w.id) + '">외웠음<small>이제 다시 안 나와요</small></button>' +
+          '</div>' +
+          '<button class="fpeek" data-act="rev-reveal">' + ic('eye') + '뜻만 살짝 보기</button>';
+      }
     } else {
       var ratedConf = S.rev.pending === 'confused';
       h += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
-        (w.example_en ? '<div class="fex"><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</div>' : '') +
+        (w.example_en ? '<details class="fex-det"><summary>예문 보기</summary><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</details>' : '') +
         '<div class="frate">' +
         '<button class="r0' + (st === 'unknown' ? ' cur' : '') + '" data-act="rev-rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
         '<button class="r1' + (st === 'confused' ? ' cur' : '') + '" data-act="rev-rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
@@ -5181,10 +5254,11 @@ body{
   /* 뜻을 가린 첫 화면에서 고른 헷갈림 / 외웠음 */
   function judgeCard(wid, st) {
     if (st !== 'known' && st !== 'confused') return;
+    if (S.cardFlash) return;   // 뜻 스쳐 보기 중에는 중복 탭을 무시한다
     var before = xpNow();
     recordCardRate(wid, st);
     if (st === 'confused') {
-      // 그 자리에서 뜻·예문을 펼치고 복습 대상에 남긴다
+      // 한국어 뜻만 깔끔하게 보여 주고 복습 대상에 남긴다
       S.studyRevealed = true;
       S.cardRated = { id: wid, st: 'confused' };
       renderCard();
@@ -5192,14 +5266,13 @@ body{
       awardXp(before);
       return;
     }
-    // 외웠음 → 마스터(영구 제외)하고 바로 다음 단어로
-    advanceAfterRate(wid);
-    renderCard();
+    // 외웠음 → 마스터(영구 제외)하고, 뜻을 잠깐 스쳐 보여 준 뒤 다음 단어로
     awardXp(before);
-    toast('외웠어요! 이 단어는 다시 안 나와요');
+    startCardFlash(wid);
   }
 
   function rateWord(wid, st, context) {
+    if (context === 'card' && S.cardFlash) return;   // 뜻 스쳐 보기 중에는 무시
     // 이미 이 카드에서 헷갈림으로 저장한 뒤 뜻을 보고 있는 상태
     if (context === 'card' && S.cardRated && S.cardRated.id === wid) {
       if (S.cardRated.st === st) { advanceAfterRate(wid); renderCard(); return; }  // 같은 걸 또 누르면 그냥 다음으로
