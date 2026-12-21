@@ -588,6 +588,24 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .pen{font-family:var(--font-serif);font-size:16.5px;line-height:1.72;margin:0 0 9px;letter-spacing:-.1px;color:var(--ink)}
 .pko{font-family:var(--font-ko);font-size:13.5px;line-height:1.7;color:var(--ink2);margin:0;font-weight:500}
 .pko.hidden-ko{filter:blur(4.5px);user-select:none;cursor:pointer}
+/* ───────── 2026 추수감사절 섞임집회 — 실제 음성 재생 ───────── */
+.audrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.audbtn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.audbtn:active{transform:scale(.96)}
+.audbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.audfull{padding:13px 15px;background:var(--accent-soft);border:1px solid var(--accent-soft-sh)}
+.audfull .audfull-t{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.audbar{position:fixed;left:8px;right:8px;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px);z-index:46;max-width:520px;margin:0 auto;background:var(--card);border:1.5px solid var(--accent-soft-sh);border-radius:18px;box-shadow:0 14px 34px -14px rgba(20,30,80,.5);padding:10px 12px 9px}
+.audbar-in{display:flex;flex-direction:column;gap:6px}
+.audbar-top{display:flex;align-items:flex-start;gap:8px}
+.audbar-title{flex:1;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:-.2px}
+.audbar-x{width:24px;height:24px;border-radius:50%;background:var(--paper2);color:var(--ink2);font-size:12px;font-weight:800;flex:none}
+.audbar-mid{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.audbar-toggle{flex:1;min-width:96px;padding:8px 10px;border-radius:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:800}
+.audbar-mini{padding:7px 9px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800}
+.audbar-time{font-size:11.5px;color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
+.audbar-prog{height:4px;border-radius:99px;background:var(--paper2);overflow:hidden}
+.audbar-prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
 .kw{border-bottom:2px dotted #FFB84D;cursor:pointer;padding-bottom:1px;font-weight:700}
 .kw:active{background:var(--gold2)}
 .kwrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
@@ -1594,6 +1612,7 @@ body{
   </div>
 </div>
 
+<div id="audBar" class="audbar" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <div id="xpFloat" class="xpfloat" hidden></div>
 <div id="srBox" class="srbox" hidden></div>
@@ -1603,7 +1622,7 @@ body{
   'use strict';
 
   var CATS = ['신학·경륜', '삼일신·그리스도', '교회·몸', '영적 생활', '믿음·구원', '성경 동사·표현', '사람·변화', '영단어 370', '빈출 기초', '직접 추가'];
-  var GROUP_ORDER = ['RV', 'FTT', 'HWMR', 'HWMR25', 'HV', 'ATWL', 'NGB', 'MS', '370', 'YT', 'Hymns', '빈출 기초', '직접 추가', '기타'];
+  var GROUP_ORDER = ['RV', 'FTT', 'HWMR', 'HWMR25', 'HV', 'ATWL', 'NGB', 'MS', 'TH26', '370', 'YT', 'Hymns', '빈출 기초', '직접 추가', '기타'];
   var GROUP_LABEL = { RV: '성경 구절', FTT: 'FTT', HWMR: 'HWMR (2026 가을)', HWMR25: 'HWMR 2025 여름', HV: '천상의 이상 3장', ATWL: 'A Time with the Lord', NGB: 'Unique Mind·Walk', MS: 'Ministry Samples', '370': '영단어 370', YT: '참고 영상', Hymns: '찬송', '빈출 기초': '빈출 기초 어휘', '직접 추가': '직접 추가', '기타': '기타' };
   var STATUS_LABEL = { known: '외움', confused: '헷갈림', unknown: '모름' };
   var TYPE_LABEL = { prayer: ['기도', 'g-rose'], prophesy: ['신언', 'g-blue'], hymn: ['찬송', 'g-green'] };
@@ -1699,6 +1718,7 @@ body{
     if (/^A Time with the Lord/.test(src)) return 'ATWL';
     if (/^The Unique Mind/.test(src)) return 'NGB';
     if (/^MS/.test(src) || /^사역 말씀/.test(src)) return 'MS';
+    if (/^2026 추수감사절/.test(src)) return 'TH26';
     if (/^영단어 370/.test(src)) return '370';
     if (/^YT/.test(src)) return 'YT';
     if (/^Hymns/.test(src)) return 'Hymns';
@@ -1846,6 +1866,216 @@ body{
     return '<div class="ratewrap"><div class="ratechips"><span>속도</span>' + [0.8, 0.95, 1.1].map(function (r) {
       return '<button class="rchip' + (Math.abs((S.listenRate || 0.95) - r) < 0.02 ? ' on' : '') + '" data-act="rate-set" data-r="' + r + '">' + r + 'x</button>';
     }).join('') + '</div></div>';
+  }
+
+  /* ═════════ 2026 추수감사절 섞임집회 — 실제 MP3 음성 재생 ═════════ */
+  var THANKS_AUDIO = null;      // thanks_2026_audio.json
+  var THANK_AUD = null;         // <audio>
+  var THANK_STATE = { on: false, id: '', lang: 'en', full: false, ep: 0, start: 0, end: 0, playing: false, title: '' };
+  var THANK_PENDING_SEEK = null;
+
+  function thanksAudioLoad() {
+    if (THANKS_AUDIO) return;
+    try {
+      fetch('./thanks_2026_audio.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.episodes) return;
+          THANKS_AUDIO = j;
+          if (S.tab === 'passages' && S.ready) renderPassages();
+        }).catch(function () {});
+    } catch (e) {}
+  }
+  function thankAudioFileUrl(epKey, lang) {
+    if (!THANKS_AUDIO) return '';
+    var ep = (THANKS_AUDIO.episodes || {})[String(epKey)]; if (!ep) return '';
+    var file = (lang === 'ko') ? ep.ko : ep.en;
+    if (!file) return '';
+    return (/^https?:/.test(file) ? file : ((THANKS_AUDIO.base || '') + file));
+  }
+  function thanksAudioEl() {
+    if (!THANK_AUD) {
+      THANK_AUD = new Audio();
+      THANK_AUD.preload = 'none';
+      THANK_AUD.setAttribute('playsinline', '');
+      THANK_AUD.addEventListener('loadedmetadata', function () {
+        if (THANK_PENDING_SEEK !== null) {
+          try { THANK_AUD.currentTime = THANK_PENDING_SEEK; } catch (e) {}
+          THANK_PENDING_SEEK = null;
+        }
+        thanksAudioSyncUi();
+      });
+      THANK_AUD.addEventListener('ended', function () { thankAudioFinish(); });
+      THANK_AUD.addEventListener('timeupdate', function () {
+        if (!THANK_STATE.on) return;
+        if (!THANK_STATE.full && THANK_AUD.currentTime >= THANK_STATE.end - 0.05) { thankAudioFinish(); return; }
+        thanksAudioBarTick();
+      });
+      THANK_AUD.addEventListener('error', function () {
+        if (!THANK_STATE.on) return;
+        toast('음성을 불러오지 못했어요. 연결을 확인해 주세요.');
+        thanksAudioClose();
+      });
+    }
+    return THANK_AUD;
+  }
+  function thankAudioFinish() {
+    try { if (THANK_AUD) THANK_AUD.pause(); } catch (e) {}
+    THANK_STATE.playing = false;
+    if (!THANK_STATE.full) {
+      THANK_STATE.on = false;
+      var bar = $('audBar'); if (bar) bar.hidden = true;
+    }
+    thanksAudioSyncUi();
+  }
+  function thanksAudioSyncUi() {
+    var btns = document.querySelectorAll('[data-act="aud-passage"], [data-act="aud-full"]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], a = b.getAttribute('data-act'), on = false;
+      if (THANK_STATE.playing) {
+        if (a === 'aud-passage') on = (!THANK_STATE.full && b.getAttribute('data-id') === THANK_STATE.id && (b.getAttribute('data-lang') || 'en') === THANK_STATE.lang);
+        else on = (THANK_STATE.full && String(THANK_STATE.ep) === b.getAttribute('data-ep') && (b.getAttribute('data-lang') || 'en') === THANK_STATE.lang);
+      }
+      if (on) b.classList.add('on'); else b.classList.remove('on');
+    }
+    thanksAudioBarTick();
+  }
+  function thanksAudioFmt(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function thanksAudioBarTick() {
+    var bar = $('audBar'); if (!bar) return;
+    if (!THANK_STATE.on) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var a = THANK_AUD; if (!a) return;
+    var cur = a.currentTime || 0;
+    var ep = (THANKS_AUDIO && THANKS_AUDIO.episodes ? (THANKS_AUDIO.episodes[String(THANK_STATE.ep)] || {}) : {});
+    var totFull = (a.duration && isFinite(a.duration)) ? a.duration : (Number(ep['dur_' + THANK_STATE.lang]) || 0);
+    var base = THANK_STATE.full ? 0 : THANK_STATE.start;
+    var tot = THANK_STATE.full ? totFull : THANK_STATE.end;
+    var tEl = document.getElementById('audBarTime');
+    if (tEl) tEl.textContent = thanksAudioFmt(Math.max(0, cur - base)) + ' / ' + thanksAudioFmt(Math.max(0, tot - base));
+    var pEl = document.getElementById('audBarFill');
+    if (pEl) pEl.style.width = (tot > base ? Math.min(100, Math.max(0, ((cur - base) / (tot - base)) * 100)) : 0) + '%';
+    var bEl = document.getElementById('audBarToggle');
+    if (bEl) bEl.textContent = THANK_STATE.playing ? '⏸ 일시정지' : '▶ 이어 듣기';
+  }
+  function thanksAudioBarHtml() {
+    return '<div class="audbar-in">' +
+      '<div class="audbar-top"><span class="audbar-title">' + esc(THANK_STATE.title) + '</span>' +
+      '<button class="audbar-x" data-act="aud-close" aria-label="음성 닫기">✕</button></div>' +
+      '<div class="audbar-mid">' +
+      '<button class="audbar-mini" data-act="aud-back">⏪ 10초</button>' +
+      '<button class="audbar-toggle" id="audBarToggle" data-act="aud-toggle">⏸ 일시정지</button>' +
+      '<button class="audbar-mini" data-act="aud-fwd">10초 ⏩</button>' +
+      '<span class="audbar-time" id="audBarTime">0:00 / 0:00</span></div>' +
+      '<div class="audbar-prog"><i id="audBarFill"></i></div></div>';
+  }
+  function thankAudioStart(url, start, st) {
+    if (!url) { toast('이 말씀의 음성 파일이 없어요'); return; }
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    var a = thanksAudioEl();
+    var curSrc = a.getAttribute('data-src') || '';
+    if (curSrc !== url) {
+      a.setAttribute('data-src', url);
+      THANK_PENDING_SEEK = start;
+      a.src = url;
+      a.preload = 'auto';
+    } else {
+      try { a.currentTime = start; } catch (e) {}
+      THANK_PENDING_SEEK = null;
+    }
+    THANK_STATE = st;
+    THANK_STATE.on = true;
+    THANK_STATE.playing = true;
+    var bar = $('audBar');
+    bar.innerHTML = thanksAudioBarHtml();
+    bar.hidden = false;
+    thanksAudioSyncUi();
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () {
+      THANK_STATE.playing = false;
+      thanksAudioSyncUi();
+      toast('재생을 시작하지 못했어요. 다시 한번 눌러 주세요.');
+    });
+  }
+  function thanksAudioResume() {
+    var a = thanksAudioEl();
+    if (!THANK_STATE.on) return;
+    THANK_STATE.playing = true;
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { THANK_STATE.playing = false; thanksAudioSyncUi(); });
+    thanksAudioSyncUi();
+  }
+  function thanksPlayPassage(id, lang) {
+    if (!THANKS_AUDIO) { toast('음성 정보를 아직 불러오지 못했어요'); return; }
+    lang = (lang === 'ko') ? 'ko' : 'en';
+    var m = (THANKS_AUDIO.passages || {})[id]; if (!m) return;
+    var rng = m[lang];
+    if (!rng || rng.length < 2) { toast('이 말씀의 음성 구간이 없어요'); return; }
+    if (THANK_STATE.on && !THANK_STATE.full && THANK_STATE.id === id && THANK_STATE.lang === lang) {
+      if (THANK_STATE.playing) { try { THANK_AUD.pause(); } catch (e) {} THANK_STATE.playing = false; thanksAudioSyncUi(); }
+      else thanksAudioResume();
+      return;
+    }
+    var ep = (THANKS_AUDIO.episodes || {})[String(m.ep)] || {};
+    var p = passageById(id);
+    var url = thankAudioFileUrl(m.ep, lang);
+    thankAudioStart(url, Number(rng[0]) || 0, { id: id, lang: lang, full: false, ep: m.ep, start: Number(rng[0]) || 0, end: Number(rng[1]) || 0,
+      title: (ep.source || '') + ' · ' + (lang === 'ko' ? '한국어 음성' : '원어민 음성(영어)') + (p ? ' — ' + p.title : '') });
+  }
+  function thanksPlayFull(epKey, lang) {
+    if (!THANKS_AUDIO) { toast('음성 정보를 아직 불러오지 못했어요'); return; }
+    lang = (lang === 'ko') ? 'ko' : 'en';
+    if (THANK_STATE.on && THANK_STATE.full && String(THANK_STATE.ep) === String(epKey) && THANK_STATE.lang === lang) {
+      if (THANK_STATE.playing) { try { THANK_AUD.pause(); } catch (e) {} THANK_STATE.playing = false; thanksAudioSyncUi(); }
+      else thanksAudioResume();
+      return;
+    }
+    var ep = (THANKS_AUDIO.episodes || {})[String(epKey)] || {};
+    var url = thankAudioFileUrl(epKey, lang);
+    thankAudioStart(url, 0, { id: '', lang: lang, full: true, ep: epKey, start: 0, end: 0,
+      title: (ep.source || '') + ' · ' + (lang === 'ko' ? '한국어 음성' : '원어민 음성(영어)') + ' 전체 말씀' });
+  }
+  function thanksAudioToggle() {
+    if (!THANK_STATE.on || !THANK_AUD) return;
+    if (THANK_STATE.playing) { try { THANK_AUD.pause(); } catch (e) {} THANK_STATE.playing = false; thanksAudioSyncUi(); }
+    else thanksAudioResume();
+  }
+  function thanksAudioSkip(sec) {
+    if (!THANK_STATE.on || !THANK_AUD) return;
+    var t = (THANK_AUD.currentTime || 0) + sec;
+    if (!THANK_STATE.full) t = Math.max(THANK_STATE.start, Math.min(THANK_STATE.end - 1, t));
+    else t = Math.max(0, t);
+    try { THANK_AUD.currentTime = t; } catch (e) {}
+    thanksAudioBarTick();
+  }
+  function thanksAudioClose() {
+    if (THANK_AUD) { try { THANK_AUD.pause(); } catch (e) {} }
+    THANK_STATE.on = false; THANK_STATE.playing = false;
+    var bar = $('audBar'); if (bar) bar.hidden = true;
+    thanksAudioSyncUi();
+  }
+  function thanksFullBarHtml() {
+    if (!THANKS_AUDIO || S.passSource === 'all') return '';
+    var eps = THANKS_AUDIO.episodes || {};
+    for (var k in eps) {
+      if (eps[k] && eps[k].source === S.passSource) {
+        return '<div class="card audfull"><div class="audfull-t">🎧 ' + esc(eps[k].source) + ' 전체 말씀</div>' +
+          '<div class="audrow">' +
+          '<button class="audbtn" data-act="aud-full" data-ep="' + esc(k) + '" data-lang="en">🎧 원어민 음성 전체 듣기</button>' +
+          '<button class="audbtn" data-act="aud-full" data-ep="' + esc(k) + '" data-lang="ko">🎧 한국어 음성 전체 듣기</button>' +
+          '</div></div>';
+      }
+    }
+    return '';
+  }
+  function thanksAudioRowHtml(p) {
+    if (!THANKS_AUDIO || !p || !p.id) return '';
+    var m = (THANKS_AUDIO.passages || {})[p.id]; if (!m) return '';
+    if (!(THANKS_AUDIO.episodes || {})[String(m.ep)]) return '';
+    return '<div class="audrow">' +
+      '<button class="audbtn" data-act="aud-passage" data-id="' + esc(p.id) + '" data-lang="en">🎧 원어민 음성(영어)</button>' +
+      '<button class="audbtn" data-act="aud-passage" data-id="' + esc(p.id) + '" data-lang="ko">🎧 한국어 음성</button>' +
+      '</div>';
   }
 
   var toastTimer = null;
@@ -2190,6 +2420,7 @@ body{
   function init() {
     bindEvents();
     refreshVoices();
+    thanksAudioLoad();
     try { if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
     var cached = readDataCache();
     if (cached) {
@@ -3190,7 +3421,7 @@ body{
   }
 
   /* ───────── 탭2: 말씀 대조 ───────── */
-  var PASS_GROUPS = [['all', '전체'], ['RV', '성경'], ['FTT', 'FTT'], ['HWMR', 'HWMR'], ['HWMR25', 'HWMR 2025'], ['HV', '천상의 이상 3장'], ['ATWL', 'A Time with the Lord'], ['NGB', 'Unique Mind·Walk'], ['MS', 'Ministry Samples'], ['YT', '참고 영상']];
+  var PASS_GROUPS = [['all', '전체'], ['RV', '성경'], ['FTT', 'FTT'], ['HWMR', 'HWMR'], ['HWMR25', 'HWMR 2025'], ['HV', '천상의 이상 3장'], ['ATWL', 'A Time with the Lord'], ['NGB', 'Unique Mind·Walk'], ['MS', 'Ministry Samples'], ['TH26', '추수감사절 2026'], ['YT', '참고 영상']];
 
   function renderPassages() {
     $('passGroup').innerHTML = PASS_GROUPS.map(function (g) {
@@ -3217,7 +3448,7 @@ body{
       return true;
     });
     if (!list.length) { $('passList').innerHTML = '<div class="card empty">이 출처의 말씀이 없어요.</div>'; return; }
-    $('passList').innerHTML = list.map(function (p) {
+    $('passList').innerHTML = thanksFullBarHtml() + list.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -3235,6 +3466,7 @@ body{
         (chips.length ? '<div class="kwrow">' + chips.map(function (k) {
           return '<button class="kwchip" data-act="word-open" data-w="' + esc(k.toLowerCase()) + '">' + esc(k) + '</button>';
         }).join('') + '</div>' : '') +
+        thanksAudioRowHtml(p) +
         (isRV ? '<div class="pr-row"><button class="pr-toggle' + (open ? ' on' : '') + '" data-act="pr-toggle" data-id="' + esc(p.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + ic('heart') + '기도로 읽기</button>' +
           '<button class="spk" data-act="pr-speak" data-id="' + esc(p.id) + '" data-i="-1" aria-label="듣기">' + ic('speaker') + '듣기</button></div>' +
           (open ? prPanelHtml(p) : '') : '') +
@@ -4595,7 +4827,7 @@ body{
   }
   function isMinistryPassage(p) {
     var g = srcGroup(p && p.source);
-    return g === 'FTT' || g === 'HWMR' || g === 'HWMR25' || g === 'HV' || g === 'ATWL' || g === 'NGB' || g === 'MS';
+    return g === 'FTT' || g === 'HWMR' || g === 'HWMR25' || g === 'HV' || g === 'ATWL' || g === 'NGB' || g === 'MS' || g === 'TH26';
   }
   function pgSentHtml(n) {
     var s = String(n.sent || ''), h = String(n.hl || '');
@@ -5350,6 +5582,13 @@ body{
     if (act === 'pr-speak') { prSpeakChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10), t); return; }
     if (act === 'ko-toggle') { S.hideKo = !S.hideKo; renderPassages(); return; }
     if (act === 'pass-ko-reveal') { t.classList.remove('hidden-ko'); return; }
+    /* 2026 추수감사절 — 실제 음성 재생 */
+    if (act === 'aud-passage') { thanksPlayPassage(t.getAttribute('data-id'), t.getAttribute('data-lang') || 'en'); return; }
+    if (act === 'aud-full') { thanksPlayFull(t.getAttribute('data-ep'), t.getAttribute('data-lang') || 'en'); return; }
+    if (act === 'aud-toggle') { thanksAudioToggle(); return; }
+    if (act === 'aud-close') { thanksAudioClose(); return; }
+    if (act === 'aud-back') { thanksAudioSkip(-10); return; }
+    if (act === 'aud-fwd') { thanksAudioSkip(10); return; }
     if (act === 'word-open') { openWordPopup(t.getAttribute('data-w')); return; }
     if (act === 'ws-close') { closeWordSheet(); return; }
     if (act === 'ws-star') { var w1 = t.getAttribute('data-id'); queueProgress(w1, { favorite: !isFav(w1) }, false); renderWordPopup(); if (S.tab === 'book') renderBook(); if (S.tab === 'study') renderStudy(); renderStats(); return; }
