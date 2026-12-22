@@ -243,20 +243,6 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .hero-meta b{color:#fff;font-weight:800}
 .bar{height:8px;border-radius:999px;background:var(--paper2);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}
-.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:13px}
-.slot{
-  position:relative;height:74px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.5);
-  background:rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  overflow:hidden;color:#fff;padding:0 2px;transition:transform .08s, background .18s;
-}
-.slot:active{transform:scale(.97)}
-.slot .s-k{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.86);letter-spacing:-.02em;line-height:1.25;text-align:center;white-space:nowrap}
-.slot .s-v{font-size:12px;font-weight:800;line-height:1.3;color:#fff;white-space:nowrap}
-.slot.done{background:#fff;border-style:solid;border-color:#fff;box-shadow:0 4px 0 rgba(20,25,60,.28)}
-.slot.done .s-k{color:var(--ink2)}
-.slot.done .s-v{color:var(--accent)}
-.seal{position:absolute;top:4px;right:4px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:10px;font-weight:800;line-height:1}
-
 .today-ctrls{display:flex;align-items:center;gap:8px;margin:0 0 14px}
 .today-ctrls .seg{flex:1}
 .dice{
@@ -345,9 +331,6 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .tsh-chk.on{background:var(--green2);color:var(--green);border-color:var(--green)}
 .tsh.done .tsh-en{color:var(--ink2)}
 .tsh-prog{color:var(--accent);font-weight:800}
-.odday{margin-top:10px}
-.oddate{font-size:11.5px;font-weight:800;color:var(--ink2);margin-bottom:4px}
-.odrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:5px 0;font-weight:600}
 
 /* ───────── 기도로 말씀 읽기 (Pray-reading) ───────── */
 .pr-guide{margin:2px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:0 12px}
@@ -394,44 +377,6 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .pr-pray-ko{font-size:11px;color:var(--ink2);margin-top:2px;font-weight:500;line-height:1.5}
 .pr-done{font-size:11.5px;font-weight:800;color:var(--green);margin-top:9px;text-align:center;background:var(--card);border:1.5px dashed var(--green);border-radius:12px;padding:8px 10px;line-height:1.45}
 .pr-row{display:flex;align-items:center;gap:6px;margin-top:11px;flex-wrap:wrap}
-
-/* ───────── 대결 ───────── */
-.duel{padding:14px 14px 8px}
-.duel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.duel-t{font-size:14px;font-weight:800;letter-spacing:-.2px;line-height:1.3;display:flex;align-items:center;gap:5px}
-.duel-t .ic{color:var(--accent);width:17px;height:17px}
-.duel-lead{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--gold2);color:var(--gold);white-space:nowrap}
-.duel-heads{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-bottom:6px}
-.duel-p{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);text-align:left;min-width:0}
-.duel-p.pb{flex-direction:row-reverse;text-align:right}
-.duel-p.cur{border-color:var(--accent);background:var(--accent-soft)}
-.duel-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:0 0 28px;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-.duel-p.pb .duel-av{background:linear-gradient(135deg,#FF8A3D,#F45D8C)}
-.duel-nam{min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.duel-n{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duel-n small{font-size:9.5px;font-weight:800;color:var(--accent);border:1px solid var(--accent-soft-sh);border-radius:999px;padding:0 5px;margin-left:2px;vertical-align:1px}
-.duel-s{font-size:10px;color:var(--ink2);font-weight:700}
-.duel-mid{font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,#FF7A59,#F43F5E);padding:3px 7px;border-radius:999px;letter-spacing:.02em}
-.duel-row{padding:8px 0 7px;border-top:1px solid var(--line);background:none;border-radius:0}
-.duel-row-h{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink2);font-weight:700;margin-bottom:5px;line-height:1.3}
-.duel-bars{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
-.duel-side{display:flex;align-items:center;gap:6px;min-width:0}
-.duel-side.pb{flex-direction:row-reverse}
-.duel-track{flex:1;min-width:0;height:8px;border-radius:999px;background:var(--paper2);overflow:hidden;display:flex}
-.duel-side.pb .duel-track{justify-content:flex-end}
-.duel-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.duel-side.pb .duel-track i{background:linear-gradient(90deg,#F45D8C,#FF8A3D)}
-.duel-val{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;min-width:42px;text-align:right;white-space:nowrap;line-height:1.3;flex:0 0 auto}
-.duel-side.pb .duel-val{text-align:left}
-.duel-val.win{color:var(--green)}
-.duel-cap{font-size:10.5px;color:var(--ink3);text-align:center;padding:7px 0 4px;border-top:1px solid var(--line);line-height:1.45}
-.duel-xp{font-family:var(--font-en);font-weight:800;color:var(--gold)}
-.duel-msg{margin-top:6px;font-size:11.5px;font-weight:800;color:var(--accent);text-align:center;padding:4px 0 6px}
-.duel-list .duel-row{display:flex;align-items:center;gap:9px}
-.duel-medal{font-size:12px;font-weight:800;color:var(--gold)}
-.duel-main{flex:1;min-width:0}
-.duel-bar{height:8px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-top:4px}
-.duel-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 
 /* ───────── 오늘 영어로 누린 것 ───────── */
 .enjoy{margin-top:14px}
@@ -1149,7 +1094,7 @@ body{
 }
 .card.flash,.card.quiz,.fcard,.rev-card{border-radius:26px}
 .section{padding:18px 17px}
-.section h3,.rescard h3,.sheethead h2,.rev-head h3,.duel-t,.ptitle,.gtitle,.tv-title,.td-title{
+.section h3,.rescard h3,.sheethead h2,.rev-head h3,.ptitle,.gtitle,.tv-title,.td-title{
   font-family:var(--font-hand);font-weight:400;letter-spacing:.2px;
 }
 .section h3{font-size:19px;color:var(--ink)}
@@ -1179,17 +1124,6 @@ body{
 .bar i{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 .hero-meta{color:rgba(59,56,54,.78);font-weight:700}
 .hero-meta b{color:var(--ink)}
-.slot{
-  border:1.5px dashed rgba(255,253,251,.85);background:rgba(255,253,251,.3);
-  color:var(--ink);border-radius:18px;height:76px;
-}
-.slot .s-k{color:rgba(59,56,54,.72);font-weight:800}
-.slot .s-v{color:var(--ink);font-weight:800}
-.slot.done{background:#FFFDFB;border-style:solid;border-color:#FFFDFB;box-shadow:0 5px 0 rgba(190,120,110,.22)}
-.slot.done .s-k{color:var(--ink2)}
-.slot.done .s-v{color:var(--accent)}
-.seal{background:var(--accent);color:#FFFDFB}
-
 /* ── 세그먼트·칩·버튼 ── */
 .seg{background:#F7ECE6;border-radius:20px;padding:5px;gap:3px}
 .seg button{border-radius:15px;padding:9px 4px;font-size:13px;font-weight:700;color:var(--ink2)}
@@ -1254,19 +1188,6 @@ body{
 .tsh-chk.on{background:var(--green2);color:var(--green)}
 .tsh-badge.pry{background:var(--rose2);color:var(--rose)}
 .tsh-badge.bks{background:var(--blue2);color:var(--blue)}
-
-/* ── 대결 카드 ── */
-.duel{border-radius:26px}
-.duel-p{border:0;background:var(--paper2);border-radius:18px}
-.duel-p.cur{border-color:transparent;background:var(--accent-soft);box-shadow:0 0 0 2.5px var(--accent-soft-sh)}
-.duel-av{background:linear-gradient(135deg,#F6B8A8,#F28C8C)}
-.duel-p.pb .duel-av{background:linear-gradient(135deg,#F8DE8E,#F2A07A)}
-.duel-mid{background:linear-gradient(135deg,#F28C8C,#F2A07A)}
-.duel-row{border-top:1px dashed var(--line)}
-.duel-track{background:var(--paper2)}
-.duel-track i{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.duel-side.pb .duel-track i{background:linear-gradient(90deg,#F2A07A,#F28C8C)}
-.duel-cap{border-top:1px dashed var(--line)}
 
 /* ── 단어 카드·퀴즈 ── */
 .st-none{background:var(--paper2)}
@@ -1390,24 +1311,6 @@ body{
 .ebs-sun{width:86px;height:72px;flex:0 0 86px;opacity:.98}
 .ebs-sun svg{width:100%;height:100%;display:block;overflow:visible}
 
-/* ── 파스텔 퀵 메뉴 타일 (세이지 · 핑크 · 라벤더 · 버터 · 민트) ── */
-.ebs-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 14px}
-.ebs-tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  padding:11px 2px 9px;border-radius:22px;border:0;min-width:0;
-  box-shadow:0 6px 14px -10px rgba(160,120,100,.45);
-  transition:transform .08s ease, box-shadow .15s ease;
-}
-.ebs-tile:active{transform:scale(.96)}
-.ebs-ti{width:30px;height:30px;display:grid;place-items:center}
-.ebs-ti svg{width:28px;height:28px;display:block;fill:none;stroke:#6B5C55;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ebs-tl{font-size:10px;font-weight:800;color:#5C4E47;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.ebs-tile.t-sage{background:#DDEBD7}
-.ebs-tile.t-pink{background:#F9D9DE}
-.ebs-tile.t-lav{background:#E6DDF5}
-.ebs-tile.t-butter{background:#FBEBC0}
-.ebs-tile.t-mint{background:#D7EAE2}
-
 /* ── 히어로 배너: 부드러운 파스텔 블롭 ── */
 .hero{position:relative;overflow:hidden}
 .hero::before{
@@ -1444,6 +1347,21 @@ body{
 .section > .trow:nth-of-type(5) .ti-ico{color:#4E9A8E;background:#FFFDFB}
 .ti-ico{border-radius:16px;box-shadow:0 3px 8px -5px rgba(150,110,95,.4)}
 .ti-chk{border-radius:999px;padding:9px 13px;font-weight:800}
+
+/* ── 오늘 탭: 보너스 연습·영어 누림 접힘 카드 ── */
+.section.today-fold{padding:0}
+.today-fold > summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;
+  padding:16px 17px;font-family:var(--font-hand);font-size:19px;color:var(--ink);letter-spacing:.2px;
+}
+.today-fold > summary::-webkit-details-marker{display:none}
+.today-fold > summary .ic{color:var(--accent)}
+.today-fold > summary small{font-family:var(--font-ko);font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:-.1px;margin-left:2px}
+.today-fold > summary .fold-chev{margin-left:auto;display:inline-flex;transition:transform .2s ease}
+.today-fold > summary .fold-chev .ic{width:17px;height:17px;color:var(--ink3)}
+.today-fold[open] > summary .fold-chev{transform:rotate(90deg)}
+.today-fold > .fold-body{padding:0 17px 17px}
+.today-fold > .fold-body > .rsub:first-child{margin-bottom:2px}
 
 /* ── 통계 타일·KPI 파스텔 면 분할 ── */
 .tiles .tile:nth-child(1){background:#E9F2E4}
@@ -1666,7 +1584,7 @@ body{
     studyMode: 'card', studyFilter: 'all', studySource: 'all', studyFilterOpen: false,
     studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, cardFlash: null, flashSeq: 0, shuffle: false,
     todayDone: false, todayWrongOnly: false,
-    pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, prGuideOpen: false, enjChk: null,
+    pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
     passGroup: 'all', passSource: 'all', hideKo: false, passSort: 'new',
     prayView: 'both', prayFilter: 'all', blankMode: false, prayShow: {}, blankReveal: {},
@@ -3266,6 +3184,7 @@ body{
         (isRV ? '<div class="pr-row"><button class="pr-toggle' + (open ? ' on' : '') + '" data-act="pr-toggle" data-id="' + esc(p.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + ic('heart') + '기도로 읽기</button>' +
           '<button class="spk" data-act="pr-speak" data-id="' + esc(p.id) + '" data-i="-1" aria-label="듣기">' + ic('speaker') + '듣기</button></div>' +
           (open ? prPanelHtml(p) : '') : '') +
+        (!isRV ? '<div class="pr-row"><button class="spk" data-act="speak-plain" data-t="' + esc(p.text_en) + '" aria-label="영어 듣기">' + ic('speaker') + '듣기</button></div>' : '') +
         (isMinistryPassage(p) ? pgNoteHtml(p, {collapsed: true}) : '') +
         '</article>';
     }).join('');
@@ -3450,7 +3369,7 @@ body{
     var rate = total ? Math.round(known / total * 100) : 0;
     var R = 54, C = 2 * Math.PI * R, dash = C * rate / 100;
 
-    var h = duelHtml(S.today, true) + '<div class="section"><div class="ringwrap">' +
+    var h = '<div class="section"><div class="ringwrap">' +
       '<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132">' +
       '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="var(--paper2)" stroke-width="11"/>' +
       '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="var(--green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + (C - dash).toFixed(1) + '"/>' +
@@ -3855,16 +3774,7 @@ body{
     }
     return streak;
   }
-  function overdueDays() {
-    var d0 = planDayIndex(S.today), out = [];
-    for (var d = Math.max(0, d0 - 30); d < d0; d++) {
-      var ds = planDateStr(d), miss = PLAN_KEYS.filter(function (k) { return !planDone(ds, k); });
-      if (miss.length) out.push({ date: ds, dayIdx: d, miss: miss });
-    }
-    return out.reverse();
-  }
-
-  /* ───────── 사람별 지표 · 오늘의 대결 ───────── */
+  /* ───────── 학습자별 지표 (XP·연속일) ───────── */
   function statusOfFor(learner, wid) { var p = S.pMap[learner + '|' + wid]; return p ? (p.status || '') : ''; }
   function planDoneFor(learner, date, key) { return statusOfFor(learner, planId(date, key)) === 'known'; }
   function todayDoneFor(learner, date) { var n = 0; PLAN_KEYS.forEach(function (k) { if (planDoneFor(learner, date, k)) n++; }); return n; }
@@ -3898,75 +3808,6 @@ body{
     st.xp = st.known * 10 + st.confused * 4 + st.reviews * 2 + st.planAll * 30 + bonusXpTotal(name) + st.pvKnown * 6 + st.pvConfused * 2;
     return st;
   }
-  function duelRows(dateStr) {
-    var names = (S.learners || []).slice();
-    if (S.learner && names.indexOf(S.learner) < 0) names.push(S.learner);
-    var rows = names.map(function (n) { return learnerStats(n, dateStr); });
-    rows.sort(function (a, b) { return (b.doneToday - a.doneToday) || (b.xp - a.xp) || (b.known - a.known); });
-    return rows;
-  }
-  function rankOf(rows, name) { for (var i = 0; i < rows.length; i++) if (rows[i].name === name) return i + 1; return rows.length; }
-  function duelHtml(dateStr, cumulative) {
-    var rows = duelRows(dateStr);
-    if (!rows.length) return '';
-    var h;
-    if (rows.length === 2) {
-      var A = rows[0], B = rows[1];
-      if (S.learners.length >= 2) {
-        var la = null, lb = null;
-        rows.forEach(function (r) { if (r.name === S.learners[0]) la = r; if (r.name === S.learners[1]) lb = r; });
-        if (la && lb) { A = la; B = lb; }
-      }
-      var defs = cumulative
-        ? [{ k: '외운 단어', f: function (r) { return r.known; }, fmt: function (v) { return v + '개'; } },
-           { k: '헷갈림', f: function (r) { return r.confused; }, fmt: function (v) { return v + '개'; } },
-           { k: '누적 복습', f: function (r) { return r.reviews; }, fmt: function (v) { return v + '회'; } },
-           { k: '학습 XP', f: function (r) { return r.xp; }, fmt: function (v) { return String(v); } }]
-        : [{ k: '오늘 완료', f: function (r) { return r.doneToday; }, fmt: function (v) { return v + '/' + PLAN_KEYS.length; }, max: PLAN_KEYS.length },
-           { k: '연속일수', f: function (r) { return r.streak; }, fmt: function (v) { return v + '일'; } },
-           { k: '외운 단어', f: function (r) { return r.known; }, fmt: function (v) { return v + '개'; } },
-           { k: '학습 XP', f: function (r) { return r.xp; }, fmt: function (v) { return String(v); } }];
-      var aw = 0, bw = 0;
-      defs.forEach(function (d) { var a = d.f(A), b = d.f(B); if (a > b) aw++; else if (b > a) bw++; });
-      var lead = aw > bw ? (A.name + ' 우세') : (bw > aw ? (B.name + ' 우세') : '팽팽해요');
-      h = '<div class="section duel"><div class="duel-top"><div class="duel-t">' + ic('trophy') + (cumulative ? '누적 대결' : '오늘의 대결') + '</div><span class="duel-lead">' + esc(lead) + '</span></div>' +
-        '<div class="duel-heads">' +
-        '<button class="duel-p' + (S.learner === A.name ? ' cur' : '') + '" data-act="switch-learner" data-v="' + esc(A.name) + '">' +
-          '<span class="duel-av">' + esc(String(A.name).slice(0, 1)) + '</span><span class="duel-nam"><span class="duel-n">' + esc(A.name) + (S.learner === A.name ? '<small>나</small>' : '') + '</span><span class="duel-s">' + aw + '개 항목 우세</span></span></button>' +
-        '<span class="duel-mid">VS</span>' +
-        '<button class="duel-p pb' + (S.learner === B.name ? ' cur' : '') + '" data-act="switch-learner" data-v="' + esc(B.name) + '">' +
-          '<span class="duel-av">' + esc(String(B.name).slice(0, 1)) + '</span><span class="duel-nam"><span class="duel-n">' + esc(B.name) + (S.learner === B.name ? '<small>나</small>' : '') + '</span><span class="duel-s">' + bw + '개 항목 우세</span></span></button>' +
-        '</div>';
-      defs.forEach(function (d) {
-        var a = d.f(A), b = d.f(B);
-        var mx = d.max || Math.max(a, b, 1);
-        var pa = Math.round(Math.max(0, Math.min(1, a / mx)) * 100), pb = Math.round(Math.max(0, Math.min(1, b / mx)) * 100);
-        h += '<div class="duel-row"><div class="duel-row-h"><span>' + d.k + '</span><span>' + (a > b ? esc(A.name) : (b > a ? esc(B.name) : '팽팽')) + '</span></div>' +
-          '<div class="duel-bars">' +
-          '<div class="duel-side pa"><b class="duel-val' + (a > b ? ' win' : '') + '">' + d.fmt(a) + (a > b ? ' ▲' : '') + '</b><div class="duel-track"><i style="width:' + pa + '%"></i></div></div>' +
-          '<div class="duel-side pb"><div class="duel-track"><i style="width:' + pb + '%"></i></div><b class="duel-val' + (b > a ? ' win' : '') + '">' + d.fmt(b) + (b > a ? ' ▲' : '') + '</b></div>' +
-          '</div></div>';
-      });
-      h += '<div class="duel-cap">이름을 누르면 그 사람으로 전환돼요 · XP = 외운 단어 10 + 헷갈림 4 + 복습 2 + 완료 항목 30</div></div>';
-      return h;
-    }
-    // 3명 이상 — 깔끔한 목록형 비교
-    var list = rows.slice();
-    if (cumulative) list.sort(function (x, y) { return (y.xp - x.xp) || (y.known - x.known); });
-    var maxXp = 1; list.forEach(function (r) { if (r.xp > maxXp) maxXp = r.xp; });
-    h = '<div class="section duel"><div class="duel-top"><div class="duel-t">' + ic('trophy') + (cumulative ? '누적 대결' : '오늘의 대결') + '</div></div><div class="duel-list">';
-    list.forEach(function (r, i) {
-      var pct = cumulative ? Math.round(r.xp / maxXp * 100) : Math.round(r.doneToday / PLAN_KEYS.length * 100);
-      h += '<div class="duel-row"><span class="duel-av">' + esc(String(r.name).slice(0, 1)) + '</span><div class="duel-main">' +
-        '<div style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800"><span>' + esc(r.name) + '</span>' +
-        '<span class="duel-medal">' + (i + 1) + '위</span><span class="duel-xp" style="margin-left:auto">XP ' + (r.xp || 0).toLocaleString() + '</span></div>' +
-        '<div class="duel-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="duel-s">' + (cumulative ? '외움 ' + r.known + ' · 복습 ' + r.reviews + '회 · ' + r.streak + '일 연속' : '오늘 ' + r.doneToday + '/' + PLAN_KEYS.length + ' · ' + r.streak + '일 연속 · 외움 ' + r.known) + '</div>' +
-        '</div></div>';
-    });
-    return h + '</div></div>';
-  }
-
   /* ───────── 오늘 영어로 누린 것 (Enjoyment) ───────── */
   function enjoyKey(dateStr) { return 'enjoyment:' + dateStr; }
   function enjoyText(learner, dateStr) { var p = S.pMap[learner + '|' + enjoyKey(dateStr)]; return p ? String(p.status || '') : ''; }
@@ -3986,8 +3827,9 @@ body{
     var saved = enjoyText(S.learner, dateStr);
     var val = S.enjoyDraft !== '' ? S.enjoyDraft : saved;
     var hist = enjoyHistory(S.learner).filter(function (x) { return x.date !== dateStr; });
-    var h = '<div class="section enjoy" id="today-enjoy"><h3>' + ic('pen') + '오늘 영어로 누린 것 <small>Enjoyment</small></h3>' +
-      '<div class="rsub">오늘 누린 그리스도를 영어 한두 문장으로 적어 보세요. 저장하면 문법도 함께 살펴 교정문을 제안해 드려요.</div>' +
+    var open = S.enjoyOpen || S.enjChk || S.enjoyDraft !== '';
+    var h = '<details class="section enjoy today-fold" id="today-enjoy"' + (open ? ' open' : '') + '><summary>' + ic('pen') + '오늘 영어로 누린 것 <small>Enjoyment</small><span class="fold-chev">' + ic('chevR') + '</span></summary><div class="fold-body">' +
+      '<div class="rsub">오늘 누린 그리스도를 영어 한두 문장으로 적어 보세요. 저장하면 문법 교정문도 제안해 드려요.</div>' +
       '<textarea class="enjoy-input" id="enjoyInput" rows="3" placeholder="Today I enjoyed the Lord as the living water…">' + esc(val) + '</textarea>' +
       '<div class="enjoy-row"><span class="enjoy-hint">' + (saved ? '오늘 저장됨' : '영어로 쓸수록 표현이 늘어요') + '</span>' +
       '<button class="primary small" data-act="enjoy-save">' + ic('check') + '저장 &amp; 문법 체크</button></div>' +
@@ -3999,7 +3841,7 @@ body{
       });
       h += '</details>';
     }
-    return h + '</div>';
+    return h + '</div></details>';
   }
   function saveEnjoy() {
     var el = $('enjoyInput'); if (!el) return;
@@ -4008,6 +3850,7 @@ body{
     if (!txt.trim()) { toast('영어로 누린 것을 먼저 적어 주세요'); return; }
     queueProgress(enjoyKey(dateStr), { status: txt.slice(0, 1000) }, true);
     S.enjoyDraft = '';
+    S.enjoyOpen = true;
     try { sessionStorage.removeItem('ew_enjoy_draft'); } catch (e) {}
     S.enjChk = { status: 'loading', text: txt, matches: [], corrected: '', fallback: false };
     renderToday();
@@ -4195,12 +4038,6 @@ body{
       '<button class="ti-chk' + (done ? ' on' : '') + '" data-act="plan-toggle" data-date="' + esc(dateStr) + '" data-key="' + key + '">' + (done ? '✓ 완료' : '완료') + '</button></div></div>';
   }
 
-  function slotHtml(key, label, val, dateStr) {
-    var done = planDone(dateStr, key);
-    return '<button class="slot' + (done ? ' done' : '') + '" data-act="plan-toggle" data-date="' + esc(dateStr) + '" data-key="' + key + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
-      '<span class="s-k">' + label + '</span><span class="s-v">' + val + '</span>' + (done ? '<span class="seal" aria-hidden="true">✓</span>' : '') + '</button>';
-  }
-
   function todayVerseHtml(v) {
     var open = prIsOpen(v.id), read = prVerseDone(v.id);
     return '<article class="vcard tverse" data-vid="' + esc(v.id) + '">' +
@@ -4216,35 +4053,14 @@ body{
   }
 
 
-  /* ── EBS: 다정한 인사 + 알록달록 파스텔 퀵 메뉴 타일 (Lura·Millie 레퍼런스) ── */
-  function ebsGreetSvg(name) {
-    var g = {
-      study: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="4" fill="#FFF7E3"/><path d="M8 9h8M8 12.5h6M8 16h4"/><path d="M15.5 4.5v5l-1.6-1.2-1.6 1.2v-5" fill="#A9C7A0"/></svg>',
-      passages: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.4 5.8 8 5.3 4.5 5.6v12.1c3.5-.3 5.9.2 7.5 1.6 1.6-1.4 4-1.9 7.5-1.6V5.6c-3.5-.3-5.9.2-7.5 1.6z" fill="#FFF9EC"/><path d="M12 7.2v12.1"/><path d="M7.2 9.6c1.2-.1 2.2.1 3 .4M7.2 12.6c1.2-.1 2.2.1 3 .4"/></svg>',
-      pray: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6C8.6 17.1 5 14.1 5 10.5A3.8 3.8 0 0 1 12 8.4a3.8 3.8 0 0 1 7 2.1c0 3.6-3.6 6.6-7 9.1z" fill="#FFFDFB"/><path d="M8.6 10.1c.2-.9.9-1.5 1.8-1.6"/></svg>',
-      grammar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-3.8L16.2 5a1.9 1.9 0 0 1 2.7 0l.1.1A1.9 1.9 0 0 1 19 7.8L8.8 18z" fill="#FFF6DD"/><path d="M14.6 6.6l2.8 2.8"/><path d="M5 19l3.7-.9"/><path d="M16.2 5l1.7-1.7a1.9 1.9 0 0 1 2.7 2.7L19 7.8" fill="#F5B0B7"/></svg>',
-      book: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="15" height="15.5" rx="4" fill="#FFF7E3"/><path d="M8.5 3.5h7v3.2h-7z" fill="#C9B8E8"/><path d="M8.5 10.5h7M8.5 13.5h7M8.5 16.5h4"/></svg>'
-    };
-    return g[name] || '';
-  }
+  /* ── EBS: 다정한 인사 + 손그림 해·구름 (Lura·Millie 레퍼런스) ── */
   function ebsGreetHtml() {
     var hr = new Date().getHours();
     var en = hr < 5 ? 'Good evening' : (hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening'));
     var ko = hr < 5 ? '늦은 밤에도 말씀 곁에 있어요' : (hr < 12 ? '오늘도 말씀이랑 영어로 한 걸음' : (hr < 18 ? '따뜻한 오후, 한 걸음 더' : '오늘 하루도 참 수고했어요'));
     var nm = S.learner ? esc(S.learner) : '';
     var sun = '<svg viewBox="0 0 90 76" aria-hidden="true"><circle cx="54" cy="33" r="18" fill="#FBDD94"/><path d="M54 7v5M80 19l-4 3M77 51l-4-3M28 26l4 3" stroke="#F2BE63" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="33" r="2.4" fill="#6B5A52"/><circle cx="60" cy="33" r="2.4" fill="#6B5A52"/><path d="M50 39c2.6 2.2 6 2.2 8.6 0" fill="none" stroke="#6B5A52" stroke-width="2.2" stroke-linecap="round"/><path d="M12 60c3-12 12-18 24-17 5-6 13-8 20-5 8-2 15 3 17 10 7 1 11 6 11 12H12z" fill="#F9DDE0"/><path d="M30 45c1.8-3 5-4.6 8-4" fill="none" stroke="#FFFDFB" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg>';
-    var tiles = [
-      ['study', '단어', 't-sage'],
-      ['passages', '말씀', 't-pink'],
-      ['pray', '기도·찬송', 't-lav'],
-      ['grammar', '문법', 't-butter'],
-      ['book', '단어장', 't-mint']
-    ];
-    var h = '<div class="ebs-greet"><div><div class="ebs-hi">' + en + ', <b>' + nm + '</b></div><div class="ebs-hello-t">' + ko + ' 🌱</div></div><div class="ebs-sun" aria-hidden="true">' + sun + '</div></div>';
-    h += '<div class="ebs-quick">' + tiles.map(function (t) {
-      return '<button type="button" class="ebs-tile ' + t[2] + '" data-act="goto-tab" data-tab="' + t[0] + '"><span class="ebs-ti">' + ebsGreetSvg(t[0]) + '</span><span class="ebs-tl">' + t[1] + '</span></button>';
-    }).join('') + '</div>';
-    return h;
+    return '<div class="ebs-greet"><div><div class="ebs-hi">' + en + ', <b>' + nm + '</b></div><div class="ebs-hello-t">' + ko + ' 🌱</div></div><div class="ebs-sun" aria-hidden="true">' + sun + '</div></div>';
   }
 
 
@@ -4253,7 +4069,7 @@ body{
     if (!S.ready) return;
     var d0 = planDayIndex(S.today), dateStr = S.today || planDateStr(0);
     var doneN = todayDoneCount(dateStr), pct = Math.round(doneN / PLAN_KEYS.length * 100);
-    var streak = streakDays(), overdue = overdueDays();
+    var streak = streakDays();
     var pick = d0 + (S.planSeed || 0);   // 날짜별 말씀·사역·기도·문법 세트
     var words = todayPlanWords();
     var planWordN = words.length || S.dailyCount;
@@ -4263,29 +4079,21 @@ body{
     var dow = ['일', '월', '화', '수', '목', '금', '토'][new Date(dateStr + 'T00:00:00Z').getUTCDay()];
     var note = doneN >= PLAN_KEYS.length ? '오늘 다섯 가지를 다 마쳤어요' : (doneN === 0 ? '첫 체크를 해 보세요' : (PLAN_KEYS.length - doneN) + '개 남았어요');
     var h = ebsGreetHtml() + '<section class="hero">' +
-      '<div class="hero-top"><div><div class="hero-dow">' + esc(dateStr.slice(0, 4)) + '년 ' + esc(fmtDateKo(dateStr)) + ' · ' + dow + '요일 · ' + esc(S.learner) + '</div>' +
+      '<div class="hero-top"><div><div class="hero-dow">' + dow + '요일 · ' + esc(S.learner) + '</div>' +
       '<div class="hero-date">' + esc(fmtDateKo(dateStr)) + '</div></div>' +
       '<div class="streak">' + ic('flame') + '<b>' + streak + '</b><span>일 연속</span></div></div>' +
       '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="' + doneN + '"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="hero-meta"><span>오늘 <b>' + doneN + '</b> / ' + PLAN_KEYS.length + ' 완료</span><span>' + esc(note) + (overdue.length ? ' · 밀린 날 ' + overdue.length + '일' : '') + '</span></div>' +
-      '<div class="slots">' +
-        slotHtml('words', '단어', planWordN + '개', dateStr) +
-        slotHtml('verses', '말씀', '1구절', dateStr) +
-        slotHtml('ministry', '사역', '1편', dateStr) +
-        slotHtml('prayer', '기도', '1편', dateStr) +
-        slotHtml('grammar', '문법', '1주제', dateStr) +
-      '</div></section>';
+      '<div class="hero-meta"><span>오늘 <b>' + doneN + '</b> / ' + PLAN_KEYS.length + ' 완료</span><span>' + esc(note) + '</span></div></section>';
 
     h += '<div class="today-ctrls"><div class="seg" id="planCountSeg">' +
       [20, 40, 60].map(function (n) { return '<button data-act="plan-count" data-n="' + n + '" class="' + (S.dailyCount === n ? 'on' : '') + '">단어 ' + n + '개</button>'; }).join('') +
       '</div><button class="dice' + (S.planSeed ? ' on' : '') + '" data-act="plan-shuffle" aria-label="오늘 분량 새로 뽑기">' + ic('shuffle') + '<span>새로 뽑기</span></button></div>';
 
-    h += duelHtml(dateStr);
     var dueNToday = dueWords().length;
     if (dueNToday) h += '<div class="section duebanner"><button class="duego" data-act="go-due">' + ic('repeat') + '오늘 복습할 단어 <b>' + dueNToday + '개</b> — 지금 복습하기 →</button></div>';
 
     h += '<div class="section"><h3>오늘 할 일</h3>';
-    h += planRowHtml('words', 'cards', '단어 ' + planWordN + '개', '1순위 빈도순 · ' + Math.ceil(planWordN / 10) + '세트 · 오늘 ' + wordsDone + '/' + planWordN + '개 학습', dateStr,
+    h += planRowHtml('words', 'cards', '단어 ' + planWordN + '개', '오늘 ' + wordsDone + '/' + planWordN + '개 학습', dateStr,
       '<button class="ti-go" data-act="go-today-words">학습 →</button>');
     h += planRowHtml('verses', 'book', '말씀 기도로 먹기 (1구절)', verses.map(function (v) { return String(v.title).split(' — ')[0]; }).join(' · '), dateStr, '');
     h += planRowHtml('ministry', 'filetext', '사역 말씀 발췌 1', mini ? mini.title : '', dateStr, '');
@@ -4297,7 +4105,7 @@ body{
     // 오늘의 말씀 (성경 1구절) — 기도로 먹기
     h += '<div class="section today-card today-verse-card" id="today-verse-card"><h3>' + ic('book') + '말씀 기도로 먹기 <small>성경 1구절</small></h3>' + prGuideHtml();
     verses.forEach(function (v) { h += todayVerseHtml(v); });
-    h += '<div class="tip">공개 원문(text.recoveryversion.bible · rv.or.kr)에서 확인한 문장 그대로입니다. 날짜에 따라 다음 구절로 자동으로 넘어갑니다.</div></div>';
+    h += '</div>';
 
     // 사역 말씀 1
     if (mini) {
@@ -4307,7 +4115,7 @@ body{
         '<p class="ven">' + esc(mini.text_en) + '</p>' +
         '<p class="vko">' + esc(mini.text_ko) + '</p>' +
         '<div class="pr-row"><button class="spk" data-act="speak-plain" data-t="' + esc(mini.text_en) + '">' + ic('speaker') + '듣기</button></div></article>' +
-        pgNoteHtml(mini, {}) + '</div>';
+        pgNoteHtml(mini, { collapsed: true }) + '</div>';
     }
 
     // 기도 1
@@ -4342,7 +4150,7 @@ body{
             '<button class="pr-toggle" data-act="today-grammar-open" data-id="' + esc(gr.id) + '">' + ic('pen') + '문법 탭에서 더 보기</button>' +
             '<button class="pr-toggle' + (gDone ? ' on' : '') + '" data-act="plan-toggle" data-date="' + esc(dateStr) + '" data-key="grammar" aria-pressed="' + (gDone ? 'true' : 'false') + '">' + (gDone ? '✓ 완료' : '완료 체크') + '</button>' +
           '</div></article>' +
-        '<div class="tip">날짜에 따라 15주제가 하루 하나씩 돌아갑니다. 문제까지 풀면 문법 탭에서 자동으로 연습 완료로 남아요.</div></div>';
+        '<div class="tip">문제까지 풀면 문법 탭에서 연습 완료로 남아요.</div></div>';
     }
 
     // 섀도잉 세트 — 기도 2 + 단행본 말씀 3
@@ -4350,7 +4158,7 @@ body{
       var shDone = S.shadowDone || {};
       var shDoneN = 0;
       sh.items.forEach(function (it) { if (shDone[dateStr + '|' + it.kind + ':' + it.id]) shDoneN++; });
-      h += '<div class="section" id="today-shadow-card"><h3>' + ic('headphones') + '보너스 연습 — 섀도잉 5문장 <small>기도 2 · 단행본 말씀 3</small></h3><div class="rsub">오늘의 분량(단어 · 말씀 1구절 · 사역 1 · 기도 1 · 문법 1)에는 포함되지 않는 추가 연습이에요. 소리 내어 따라 말해 보세요. · <b class="tsh-prog">따라 읽음 ' + shDoneN + '/' + sh.items.length + '</b></div>';
+      h += '<details class="section today-fold" id="today-shadow-card"' + (S.shadowOpen ? ' open' : '') + '><summary>' + ic('headphones') + '보너스 연습 · 섀도잉 5문장 <small>따라 읽음 ' + shDoneN + '/' + sh.items.length + '</small><span class="fold-chev">' + ic('chevR') + '</span></summary><div class="fold-body">';
       sh.items.forEach(function (it) {
         var k = dateStr + '|' + it.kind + ':' + it.id;
         var dn = !!shDone[k];
@@ -4362,57 +4170,16 @@ body{
           '<button class="spk tsh-listen" data-act="speak-plain" data-t="' + esc(it.text_en) + '" aria-label="듣기">' + ic('speaker') + '듣기</button>' +
           '<button class="tsh-chk' + (dn ? ' on' : '') + '" data-act="shadow-check" data-key="' + esc(k) + '" aria-pressed="' + (dn ? 'true' : 'false') + '">' + ic('check', 'sm') + (dn ? '따라 읽음 ✓' : '따라 읽음') + '</button></div></div>';
       });
-      h += '<div class="pbtnrow"><button data-act="shadow-play" data-mode="seq">' + ic('play') + '연속 재생</button><button data-act="shadow-play" data-mode="shadow">' + ic('mic') + '한 문장씩 따라 말하기</button><button data-act="shadow-play" data-mode="ko">' + ic('eyeoff') + '한글만 보고 영어로 말하기</button></div></div>';
+      h += '<div class="pbtnrow"><button data-act="shadow-play" data-mode="seq">' + ic('play') + '연속 재생</button><button data-act="shadow-play" data-mode="shadow">' + ic('mic') + '한 문장씩 따라 말하기</button><button data-act="shadow-play" data-mode="ko">' + ic('eyeoff') + '한글만 보고 영어로 말하기</button></div></div></details>';
     }
 
-    // 밀린 학습
-    if (overdue.length) {
-      h += '<div class="section"><h3>' + ic('repeat') + '밀린 학습 <small>이월</small></h3><div class="rsub">이전 날 완료하지 못한 분량이에요. 완료로 표시할 수 있어요.</div>';
-      overdue.slice(0, 10).forEach(function (o) {
-        h += '<div class="odday"><div class="oddate">' + esc(fmtDateKo(o.date)) + '</div>';
-        o.miss.forEach(function (k) {
-          h += '<div class="odrow"><span>' + esc(PLAN_LABEL[k] || k) + '</span><button class="ti-chk" data-act="plan-toggle" data-date="' + esc(o.date) + '" data-key="' + k + '">완료 처리</button></div>';
-        });
-        h += '</div>';
-      });
-      if (overdue.length > 10) h += '<div class="tip">최근 10일까지 표시합니다 (총 ' + overdue.length + '일).</div>';
-      h += '</div>';
-    }
-
-    // 바로가기
-    h += '<div class="section today-links"><h3>' + ic('link') + '바로가기</h3>' +
-      '<div class="pbtnrow">' +
-      '<button data-act="go-review">' + ic('repeat') + '복습 모드</button>' +
-      '<button data-act="goto-tab" data-tab="passages">' + ic('book') + '말씀 대조</button>' +
-      '<button data-act="goto-tab" data-tab="pray">' + ic('heart') + '기도·찬송</button>' +
-      '<button data-act="goto-tab" data-tab="grammar">' + ic('pen') + '문법</button>' +
-      '<button data-act="goto-tab" data-tab="book">' + ic('star') + '단어장</button>' +
-      '<button data-act="goto-tab" data-tab="stats">' + ic('chart') + '진도</button>' +
-      '</div></div>';
     h += enjoyHtml(dateStr);
     box.innerHTML = h;
-    renderHud(dateStr, doneN, streak);
+    var shDet = $('today-shadow-card');
+    if (shDet) shDet.addEventListener('toggle', function () { S.shadowOpen = shDet.open; });
+    var enDet = $('today-enjoy');
+    if (enDet) enDet.addEventListener('toggle', function () { S.enjoyOpen = enDet.open; });
     updateTopHud();
-  }
-
-  /* 상단 HUD — 연속 학습 · 오늘 진행률 */
-  function renderHud(dateStr, doneN, streak) {
-    var hud = $('hud'); if (!hud || !S.ready) return;
-    if (dateStr === undefined) dateStr = S.today || planDateStr(0);
-    if (doneN === undefined) doneN = todayDoneCount(dateStr);
-    if (streak === undefined) streak = streakDays();
-    var pct = Math.round(doneN / PLAN_KEYS.length * 100);
-    var s = $('hudStreak'); if (s) s.textContent = streak;
-    var t = $('hudToday'); if (t) t.textContent = '오늘 ' + doneN + '/' + PLAN_KEYS.length;
-    var b = $('hudBar'); if (b) b.style.width = pct + '%';
-    var rk = $('hudRank');
-    if (rk) {
-      var rows = duelRows(dateStr);
-      var show = rows.length > 1;
-      rk.hidden = !show;
-      if (show) { var num = $('hudRankNum'); if (num) num.textContent = rankOf(rows, S.learner); }
-    }
-    hud.hidden = false;
   }
 
   /* ───────── 복습 모드 ───────── */
