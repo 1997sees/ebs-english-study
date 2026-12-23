@@ -2051,6 +2051,7 @@ body{
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     var seq = ++waSeq, settled = false;
     var el = new Audio();
+    try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
     waEl = el;
     var rate = opts.rate || S.listenRate || 0.95;
     var btn = opts.btn || null;
@@ -2066,7 +2067,9 @@ body{
     el.onplaying = function () {
       if (seq !== waSeq) return;
       try { clearTimeout(waTimeout); } catch (e) {}
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
       try { el.playbackRate = rate; } catch (e) {}
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
       var secs = (isFinite(el.duration) && el.duration > 0) ? el.duration : 1;
       if (btn) pulseSpk(btn, Math.max(900, Math.round(secs * 1000 / rate) + 120));
     };
@@ -2078,7 +2081,9 @@ body{
     try {
       el.preload = 'auto';
       el.src = url;
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
       el.playbackRate = rate;
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
       waTimeout = setTimeout(function () { fallback(true); }, 6000);
       var p = el.play();
       if (p && p.catch) p.catch(function (err) {
