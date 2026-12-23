@@ -2182,9 +2182,10 @@ body{
     } catch (e) { fallback(true); }
     return true;
   }
-  /* ── 기도 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/prayers/pr*.mp3, 227개 ──
+  /* ── 기도·신언·찬송 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/prayers/{id}.mp3, 543개 ──
      prayer_audio_urls.json의 값은 상대 경로 ./audio/prayers/{id}.mp3 (Content-Type: audio/mp3, Range 206 정상, attachment 헤더 없음).
-     기도(id pr*) 카드의 듣기 버튼은 MP3를 먼저 재생하고, 매핑에 없거나(신언·찬송·직접 추가) 재생에 실패하면 기존 speak()로 폴백한다. */
+     기도(pr*) 227 + 신언(pf*) 290 + 찬송(hm*) 26 = 543개 전부를 PRAYER_AUDIO에 올린다.
+     기도·신언·찬송 카드의 듣기 버튼은 MP3를 먼저 재생하고, 매핑에 없거나(직접 추가) 재생에 실패하면 기존 speak()로 폴백한다. */
   var PRAYER_AUDIO = {};
   var paEl = null, paSeq = 0, paFailUntil = {}, paTimeout = null;
   function loadPrayerAudioMap() {
@@ -2194,7 +2195,7 @@ body{
         .then(function (m) {
           if (m && typeof m === 'object') {
             var out = {};
-            Object.keys(m).forEach(function (k) { if (/^pr/.test(k) && typeof m[k] === 'string') out[k] = m[k]; });
+            Object.keys(m).forEach(function (k) { if (typeof m[k] === 'string' && m[k]) out[k] = m[k]; });
             PRAYER_AUDIO = out;
           }
         })
@@ -2219,7 +2220,7 @@ body{
     if (paFailUntil[id] && Date.now() < paFailUntil[id]) { var d1 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d1); return false; }
     if (typeof Audio === 'undefined') { var d2 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d2); return false; }
     stopPrayerAudio();
-    try { stopWordAudio(); stopConvAudio(); } catch (e) {}
+    try { stopWordAudio(); stopConvAudio(); stopPassageAudio(); stopGpAudio(); } catch (e) {}
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     var seq = ++paSeq, settled = false;
     var el = new Audio();
@@ -2262,6 +2263,176 @@ body{
       el.playbackRate = rate;
       try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
       paTimeout = setTimeout(function () { fallback(true); }, 6000);
+      var p = el.play();
+      if (p && p.catch) p.catch(function (err) { fallback(!(err && err.name === 'NotAllowedError')); });
+    } catch (e) { fallback(true); }
+    return true;
+  }
+  /* ── 말씀 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/passages/{id}.mp3, 105개(성경 구절 p080~p154 · p169~p198) ──
+     passage_audio_urls.json의 값은 상대 경로 ./audio/passages/{id}.mp3 (Content-Type: audio/mp3, Range 206 정상, attachment 헤더 없음).
+     말씀 카드의 듣기 버튼은 MP3를 먼저 재생하고, 매핑에 없는 구절(p001~p079·p155~p168·p199~ 등)이나 재생에 실패하면 기존 speak()로 폴백한다. */
+  var PASSAGE_AUDIO = {};
+  var psaEl = null, psaSeq = 0, psaFailUntil = {}, psaTimeout = null;
+  function loadPassageAudioMap() {
+    try {
+      fetch('./passage_audio_urls.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          if (m && typeof m === 'object') {
+            var out = {};
+            Object.keys(m).forEach(function (k) { if (typeof m[k] === 'string' && m[k]) out[k] = m[k]; });
+            PASSAGE_AUDIO = out;
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function stopPassageAudio() {
+    try { clearTimeout(psaTimeout); } catch (e) {}
+    try {
+      if (psaEl) {
+        psaEl.onplaying = null; psaEl.onended = null; psaEl.onerror = null;
+        psaEl.pause();
+        try { psaEl.currentTime = 0; } catch (e) {}
+        psaEl = null;
+      }
+    } catch (e) {}
+  }
+  function playPassageAudio(id, textFallback, opts) {
+    opts = opts || {};
+    var url = id && PASSAGE_AUDIO && PASSAGE_AUDIO[id];
+    if (!url) { var d0 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d0); return false; }
+    if (psaFailUntil[id] && Date.now() < psaFailUntil[id]) { var d1 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d1); return false; }
+    if (typeof Audio === 'undefined') { var d2 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d2); return false; }
+    stopPassageAudio();
+    try { stopWordAudio(); stopConvAudio(); stopPrayerAudio(); stopGpAudio(); } catch (e) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    var seq = ++psaSeq, settled = false;
+    var el = new Audio();
+    try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+    psaEl = el;
+    var rate = opts.rate || S.listenRate || 0.95;
+    var btn = opts.btn || null;
+    function fallback(cacheFail) {
+      if (settled || seq !== psaSeq) return;
+      settled = true;
+      try { clearTimeout(psaTimeout); } catch (e) {}
+      try { el.onplaying = el.onended = el.onerror = null; el.pause(); } catch (e) {}
+      if (psaEl === el) psaEl = null;
+      if (cacheFail) psaFailUntil[id] = Date.now() + 300000;   // 5분간 이 구절은 TTS로 폴백
+      var d = speak(textFallback, { rate: rate });
+      if (btn) pulseSpk(btn, d);
+      if (opts.onEnd) { try { opts.onEnd(false); } catch (e) {} }
+    }
+    el.onplaying = function () {
+      if (seq !== psaSeq) return;
+      try { clearTimeout(psaTimeout); } catch (e) {}
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      try { el.playbackRate = rate; } catch (e) {}
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      var secs = (isFinite(el.duration) && el.duration > 0) ? el.duration : 1;
+      if (btn) pulseSpk(btn, Math.max(900, Math.round(secs * 1000 / rate) + 120));
+      if (opts.onPlay) { try { opts.onPlay(); } catch (e) {} }
+    };
+    el.onended = function () {
+      if (seq !== psaSeq) return;
+      if (psaEl === el) psaEl = null;
+      if (btn) { try { clearTimeout(spkPulseT); btn.classList.remove('speaking'); } catch (e) {} }
+      if (opts.onEnd) { try { opts.onEnd(true); } catch (e) {} }
+    };
+    el.onerror = function () { fallback(true); };
+    try {
+      el.preload = 'auto';
+      el.src = url;   // src 대입만으로 로드 시작 — 필요 없는 el.load()는 부르지 않음
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      el.playbackRate = rate;
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      psaTimeout = setTimeout(function () { fallback(true); }, 6000);
+      var p = el.play();
+      if (p && p.catch) p.catch(function (err) { fallback(!(err && err.name === 'NotAllowedError')); });
+    } catch (e) { fallback(true); }
+    return true;
+  }
+  /* ── 구동사·문법 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/gp/{key}.mp3, 300개 ──
+     gp_audio_urls.json의 값은 상대 경로 ./audio/gp/{key}.mp3 (Content-Type: audio/mp3, Range 206 정상, attachment 헤더 없음).
+     key = 구동사 {pv.id}_conv / {pv.id}_min (120×2) · 문법 {gr.id}_ex1 / {gr.id}_ex2 (30×2). 문법 ex3·ex4는 매핑에 없어 기존 speak() TTS로 폴백한다. */
+  var GP_AUDIO = {};
+  var gpEl = null, gpSeq = 0, gpFailUntil = {}, gpTimeout = null;
+  function loadGpAudioMap() {
+    try {
+      fetch('./gp_audio_urls.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          if (m && typeof m === 'object') {
+            var out = {};
+            Object.keys(m).forEach(function (k) { if (typeof m[k] === 'string' && m[k]) out[k] = m[k]; });
+            GP_AUDIO = out;
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function stopGpAudio() {
+    try { clearTimeout(gpTimeout); } catch (e) {}
+    try {
+      if (gpEl) {
+        gpEl.onplaying = null; gpEl.onended = null; gpEl.onerror = null;
+        gpEl.pause();
+        try { gpEl.currentTime = 0; } catch (e) {}
+        gpEl = null;
+      }
+    } catch (e) {}
+  }
+  function playGpAudio(key, textFallback, opts) {
+    opts = opts || {};
+    var url = key && GP_AUDIO && GP_AUDIO[key];
+    if (!url) { var d0 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d0); return false; }
+    if (gpFailUntil[key] && Date.now() < gpFailUntil[key]) { var d1 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d1); return false; }
+    if (typeof Audio === 'undefined') { var d2 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d2); return false; }
+    stopGpAudio();
+    try { stopWordAudio(); stopConvAudio(); stopPrayerAudio(); stopPassageAudio(); } catch (e) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    var seq = ++gpSeq, settled = false;
+    var el = new Audio();
+    try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+    gpEl = el;
+    var rate = opts.rate || S.listenRate || 0.95;
+    var btn = opts.btn || null;
+    function fallback(cacheFail) {
+      if (settled || seq !== gpSeq) return;
+      settled = true;
+      try { clearTimeout(gpTimeout); } catch (e) {}
+      try { el.onplaying = el.onended = el.onerror = null; el.pause(); } catch (e) {}
+      if (gpEl === el) gpEl = null;
+      if (cacheFail) gpFailUntil[key] = Date.now() + 300000;   // 5분간 이 문장은 TTS로 폴백
+      var d = speak(textFallback, { rate: rate });
+      if (btn) pulseSpk(btn, d);
+      if (opts.onEnd) { try { opts.onEnd(false); } catch (e) {} }
+    }
+    el.onplaying = function () {
+      if (seq !== gpSeq) return;
+      try { clearTimeout(gpTimeout); } catch (e) {}
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      try { el.playbackRate = rate; } catch (e) {}
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      var secs = (isFinite(el.duration) && el.duration > 0) ? el.duration : 1;
+      if (btn) pulseSpk(btn, Math.max(900, Math.round(secs * 1000 / rate) + 120));
+      if (opts.onPlay) { try { opts.onPlay(); } catch (e) {} }
+    };
+    el.onended = function () {
+      if (seq !== gpSeq) return;
+      if (gpEl === el) gpEl = null;
+      if (btn) { try { clearTimeout(spkPulseT); btn.classList.remove('speaking'); } catch (e) {} }
+      if (opts.onEnd) { try { opts.onEnd(true); } catch (e) {} }
+    };
+    el.onerror = function () { fallback(true); };
+    try {
+      el.preload = 'auto';
+      el.src = url;   // src 대입만으로 로드 시작 — 필요 없는 el.load()는 부르지 않음
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      el.playbackRate = rate;
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      gpTimeout = setTimeout(function () { fallback(true); }, 6000);
       var p = el.play();
       if (p && p.catch) p.catch(function (err) { fallback(!(err && err.name === 'NotAllowedError')); });
     } catch (e) { fallback(true); }
@@ -2620,6 +2791,8 @@ body{
     refreshVoices();
     loadWordAudioMap();
     loadPrayerAudioMap();
+    loadPassageAudioMap();
+    loadGpAudioMap();
     try {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = onVoicesChanged;
@@ -3782,7 +3955,7 @@ body{
   }
   function prSpeakChunk(id, i, btn) {
     var p = passageById(id); if (!p) return;
-    if (i < 0) { speakTap(btn, p.text_en); return; }
+    if (i < 0) { playPassageAudio(p.id, p.text_en, { rate: S.listenRate, btn: btn }); return; }
     var chunks = prChunks(p.text_en);
     if (chunks[i] !== undefined) speakTap(btn, chunks[i]);
   }
@@ -3901,7 +4074,7 @@ body{
         (isRV ? '<div class="pr-row"><button class="pr-toggle' + (open ? ' on' : '') + '" data-act="pr-toggle" data-id="' + esc(p.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + ic('heart') + '기도로 읽기</button>' +
           '<button class="spk" data-act="pr-speak" data-id="' + esc(p.id) + '" data-i="-1" aria-label="듣기">' + ic('speaker') + '듣기</button></div>' +
           (open ? prPanelHtml(p) : '') : '') +
-        (!isRV ? '<div class="pr-row"><button class="spk" data-act="speak-plain" data-t="' + esc(p.text_en) + '" aria-label="영어 듣기">' + ic('speaker') + '듣기</button></div>' : '') +
+        (!isRV ? '<div class="pr-row"><button class="spk" data-act="speak-plain" data-pass="' + esc(p.id) + '" data-t="' + esc(p.text_en) + '" aria-label="영어 듣기">' + ic('speaker') + '듣기</button></div>' : '') +
         (isMinistryPassage(p) ? pgNoteHtml(p, {collapsed: true}) : '') +
         '</article>';
     }).join('');
@@ -4997,7 +5170,7 @@ body{
     var open = prIsOpen(v.id), read = prVerseDone(v.id);
     return '<article class="vcard tverse" data-vid="' + esc(v.id) + '">' +
       '<div class="vhead"><div class="vsrc">' + esc(v.source) + '</div><div class="vhead-btns">' +
-        '<button class="spk sq" data-act="speak-plain" data-t="' + esc(v.text_en) + '" aria-label="듣기">' + ic('speaker') + '</button>' +
+        '<button class="spk sq" data-act="speak-plain" data-pass="' + esc(v.id) + '" data-t="' + esc(v.text_en) + '" aria-label="듣기">' + ic('speaker') + '</button>' +
         '<button class="pr-toggle' + (open ? ' on' : '') + '" data-act="pr-toggle" data-id="' + esc(v.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + ic('heart') + '기도로 읽기</button>' +
         (read ? '<span class="pr-readtag">' + ic('check', 'sm') + ' 읽음</span>' : '') +
       '</div></div>' +
@@ -5097,7 +5270,7 @@ body{
           (gEx0 ? '<div class="gex"><div class="gex-body">' + (gEx0.structure && gEx0.structure.length ? renderStructure(gEx0.structure) : esc(gEx0.en)) + '</div>' +
             (gEx0.ko ? '<div class="gex-ko">' + esc(gEx0.ko) + '</div>' : '') +
             '<div class="gex-src"><span>' + esc(gEx0.source || '') + '</span>' +
-            '<button class="ghost mini" data-act="speak-plain" data-t="' + esc(gEx0.en) + '">' + ic('speaker') + '듣기</button></div></div>' : '') +
+            '<button class="ghost mini" data-act="speak-plain" data-gp="' + esc(gr.id + '_ex1') + '" data-t="' + esc(gEx0.en) + '">' + ic('speaker') + '듣기</button></div></div>' : '') +
           '<div class="pr-row">' +
             '<button class="pr-toggle" data-act="today-grammar-open" data-id="' + esc(gr.id) + '">' + ic('pen') + '문법 탭에서 더 보기</button>' +
             '<button class="pr-toggle' + (gDone ? ' on' : '') + '" data-act="plan-toggle" data-date="' + esc(dateStr) + '" data-key="grammar" aria-pressed="' + (gDone ? 'true' : 'false') + '">' + (gDone ? '✓ 완료' : '완료 체크') + '</button>' +
@@ -5559,12 +5732,12 @@ body{
       '</div>' +
       '<div class="pvex"><div class="lab">💬 일상 회화</div><div class="en">' + esc(pv.conv_en) + '</div>' +
         (pv.conv_ko ? '<div class="ko">' + esc(pv.conv_ko) + '</div>' : '') +
-        '<div class="row"><button class="spk" data-act="speak-plain" data-t="' + esc(pv.conv_en) + '">' + ic('speaker') + '듣기</button>' +
+        '<div class="row"><button class="spk" data-act="speak-plain" data-gp="' + esc(pv.id + '_conv') + '" data-t="' + esc(pv.conv_en) + '">' + ic('speaker') + '듣기</button>' +
         speakCheckHtml(pv.conv_en, pvSpeakKey(pv, 'conv')) + '</div></div>' +
       '<div class="pvex"><div class="lab mn">📖 말씀·신언</div><div class="en">' + esc(pv.min_en) + '</div>' +
         (pv.min_ko ? '<div class="ko">' + esc(pv.min_ko) + '</div>' : '') +
         (pv.min_src ? '<div class="src">' + esc(pv.min_src) + '</div>' : '') +
-        '<div class="row"><button class="spk" data-act="speak-plain" data-t="' + esc(pv.min_en) + '">' + ic('speaker') + '듣기</button>' +
+        '<div class="row"><button class="spk" data-act="speak-plain" data-gp="' + esc(pv.id + '_min') + '" data-t="' + esc(pv.min_en) + '">' + ic('speaker') + '듣기</button>' +
         speakCheckHtml(pv.min_en, pvSpeakKey(pv, 'min'), '신언 따라 말하기') + '</div></div>' +
       '<div class="pvrate">' +
         '<button class="r0' + ((st === 'unknown' || st === 'confused') ? ' on' : '') + '" data-act="pv-rate" data-id="' + esc(pv.id) + '" data-st="unknown">모름</button>' +
@@ -5705,11 +5878,11 @@ body{
     var exs = parseJson(g.examples_json), qs = parseJson(g.quizzes_json);
     var h = '<div class="gbody"><div class="gexp">' + esc(g.explanation_ko) + '</div>' +
       (g.pattern ? '<div class="gpat"><b>패턴</b> · ' + esc(g.pattern) + '</div>' : '');
-    exs.forEach(function (ex) {
+    exs.forEach(function (ex, exi) {
       h += '<div class="gex"><div class="gex-body">' + renderStructure(ex.structure) + '</div>' +
         (ex.structure && ex.structure.length ? '<div class="glegend">' + structureLegend(ex.structure) + '</div>' : '') +
         '<div class="gex-ko">' + esc(ex.ko) + '</div>' +
-        '<div class="gex-src">' + esc(ex.source) + ' <button class="ghost mini" data-act="speak-plain" data-t="' + esc(ex.en) + '">' + ic('speaker') + '듣기</button></div></div>';
+        '<div class="gex-src">' + esc(ex.source) + ' <button class="ghost mini" data-act="speak-plain"' + (exi < 2 ? ' data-gp="' + esc(g.id + '_ex' + (exi + 1)) + '"' : '') + ' data-t="' + esc(ex.en) + '">' + ic('speaker') + '듣기</button></div></div>';
     });
     h += '<div class="gquizhead">' + ic('pen') + '연습 문제</div>';
     qs.forEach(function (q, qi) {
@@ -6332,9 +6505,14 @@ body{
     if (act === 'player-next') { playerStep(1); return; }
     if (act === 'player-reveal') { S.player.hideEn = false; renderPlayer(); return; }
     if (act === 'speak-plain') {
+      var splT = t.getAttribute('data-t') || '';
       var splPid = t.getAttribute('data-pid');
-      if (splPid) { playPrayerAudio(splPid, t.getAttribute('data-t') || '', { rate: S.listenRate, btn: t }); return; }
-      speakTap(t, t.getAttribute('data-t')); return;
+      if (splPid) { playPrayerAudio(splPid, splT, { rate: S.listenRate, btn: t }); return; }
+      var splPass = t.getAttribute('data-pass');
+      if (splPass) { playPassageAudio(splPass, splT, { rate: S.listenRate, btn: t }); return; }
+      var splGp = t.getAttribute('data-gp');
+      if (splGp) { playGpAudio(splGp, splT, { rate: S.listenRate, btn: t }); return; }
+      speakTap(t, splT); return;
     }
     if (act === 'voice-open') { openVoicePicker(); return; }
     if (act === 'voice-preview') {
