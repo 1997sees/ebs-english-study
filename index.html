@@ -246,6 +246,7 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}
 .today-ctrls{display:flex;align-items:center;gap:8px;margin:0 0 14px}
 .today-ctrls .seg{flex:1}
+#planCountSeg button{font-size:11.5px;padding:8px 2px;letter-spacing:-.3px}
 .dice{
   display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:9px 13px;border-radius:999px;
   background:linear-gradient(135deg,#7C5CF5,#4C5EF5);color:#fff;font-size:12px;font-weight:800;
@@ -1416,7 +1417,11 @@ body{
 .fx-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s cubic-bezier(.22,1,.36,1)}
 .fx-stage{position:relative;background:var(--card);border-radius:24px;padding:22px 18px 24px;min-height:272px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 14px 28px -22px rgba(170,110,95,.55), 0 2px 6px rgba(170,110,95,.06);transition:transform .12s ease}
 .fx-stage:active{transform:scale(.995)}
-.fx-stage.revealed,.fx-stage.flashing{cursor:default;justify-content:flex-start;padding-top:54px}
+.fx-stage.flashing{cursor:default}
+.fx-stage.revealed,.fx-stage.flashing{justify-content:flex-start;padding-top:54px}
+@keyframes fxflip{from{opacity:.35;transform:translateY(4px) scale(.985)}to{opacity:1;transform:none}}
+.fx-stage:not(.flashing) .fx-word{animation:fxflip .24s ease}
+.fx-stage:not(.flashing) .fx-hint{animation:fade .22s ease}
 .fx-corner{position:absolute;top:9px;right:9px;display:flex;gap:2px;z-index:1}
 .fx-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);background:transparent;transition:background .12s,transform .08s}
 .fx-ic:active{transform:scale(.92);background:var(--paper2)}
@@ -1733,7 +1738,7 @@ body{
     bookFilter: 'all', bookSearch: '', bookOpen: {}, bookDelConfirmId: null,
     wsWord: null, wsDelConfirmId: null,
     studyTier: 'all', studySort: 'freq',
-    dailyCount: 60, planSeed: 0, enjoyDraft: '', listenRate: 0.95,
+    dailyCount: 30, planSeed: 0, enjoyDraft: '', listenRate: 0.95,
     sfxOn: true, activityMap: {}, srWhy: '',
     voicePickerOpen: false,
     grammar: [], gOpen: {}, gAns: {}, gOrder: {},
@@ -2516,7 +2521,15 @@ body{
     S.now = d.now || '';
     var saved = '';
     try { saved = localStorage.getItem('ew_learner') || ''; } catch (e) {}
-    try { var dc = parseInt(localStorage.getItem('ew_daily_count') || '', 10); if (dc === 20 || dc === 40 || dc === 60) S.dailyCount = dc; } catch (e) {}
+    // 2026-12-24: 하루 단어 기본값 60 → 30. 예전 기본값(60)만 저장돼 있으면 30으로 내려 받는다(새 키 ew_daily_count_v2)
+    try {
+      var dcRaw = localStorage.getItem('ew_daily_count_v2');
+      if (dcRaw === null) {
+        var dcOld = parseInt(localStorage.getItem('ew_daily_count') || '', 10);
+        if (dcOld === 20 || dcOld === 30 || dcOld === 40) { dcRaw = String(dcOld); localStorage.setItem('ew_daily_count_v2', dcRaw); }
+      }
+      var dc = parseInt(dcRaw || '', 10); if (dc === 20 || dc === 30 || dc === 40 || dc === 60) S.dailyCount = dc;
+    } catch (e) {}
     try { S.enjoyDraft = sessionStorage.getItem('ew_enjoy_draft') || ''; } catch (e) {}
     try {
       var ps = parseInt(localStorage.getItem('ew_plan_seed') || '', 10); if (!isNaN(ps)) S.planSeed = ps;
@@ -2803,7 +2816,8 @@ body{
     var html = '<div class="fxcard">' +
       '<div class="fx-head"><span class="fx-num"><b>' + (S.studyIdx + 1) + '</b><span> / ' + total + '</span></span></div>' +
       '<div class="fx-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="fx-stage' + (revealed ? ' revealed' : '') + (flashing ? ' flashing' : '') + '"' + ((revealed || flashing) ? '' : ' data-act="reveal" role="button" tabindex="0" aria-label="탭하여 뜻 보기"') + '>' +
+      // 카드(앞면·뒷면 모두)를 누르면 앞↔뒤로 계속 토글된다. 안쪽 버튼은 각자 data-act로 처리돼 closest()에서 먼저 잡힌다.
+      '<div class="fx-stage' + (revealed ? ' revealed' : '') + (flashing ? ' flashing' : '') + '"' + (flashing ? '' : ' data-act="reveal" role="button" tabindex="0" aria-label="' + (revealed ? '탭하면 앞면으로 돌아가요' : '탭하여 뜻 보기') + '"') + '>' +
         '<div class="fx-corner">' +
           '<button class="fx-ic" data-act="speak-word" data-id="' + esc(w.id) + '" aria-label="단어 듣기">' + ic('speaker') + '</button>' +
           '<button class="fx-ic fx-star' + (fav ? ' on' : '') + '" data-act="star" data-id="' + esc(w.id) + '" aria-label="즐겨찾기">' + ic('star') + '</button>' +
@@ -2845,6 +2859,16 @@ body{
     }
     html += '</div>';
     box.innerHTML = html;
+  }
+
+  /* 카드 탭 — 앞면 ↔ 뒷면 계속 토글. 탭 제스처 안에서 단어 발음을 동기 호출해야 iPhone Safari에서도 MP3가 재생된다 */
+  function flipCard() {
+    if (S.cardFlash) return;
+    var w = S.studyList[S.studyIdx];
+    if (!w) return;
+    S.studyRevealed = !S.studyRevealed;
+    if (!playWordAudio(w.id, { rate: S.listenRate })) speak(w.word, { rate: S.listenRate });
+    renderCard();
   }
 
   function advanceAfterRate(wid) {
@@ -4217,7 +4241,7 @@ body{
   /* ───────── v2: 오늘의 학습 · 복습 · 문법 · 기도 세트 플레이어 ───────── */
   var PLAN_START = '2026-12-16';
   var PLAN_KEYS = ['words', 'verses', 'ministry', 'prayer', 'grammar'];
-  var PLAN_LABEL = { words: '단어 60개', verses: '말씀 기도로 먹기 (1구절)', ministry: '사역 말씀 1', prayer: '기도문 1', grammar: '문법 1주제' };
+  var PLAN_LABEL = { words: '단어 30개', verses: '말씀 기도로 먹기 (1구절)', ministry: '사역 말씀 1', prayer: '기도문 1', grammar: '문법 1주제' };
   var TIER_LABEL = { 1: '1순위', 2: '2순위', 3: '3순위' };
   var ROLE_LABEL = { s: '주어', v: '동사·서술어', o: '목적어', m: '수식어(구·절)', c: '접속·관계사', x: '기타' };
 
@@ -4268,13 +4292,14 @@ body{
   }
   /* 오늘의 단어는 하루 동안 고정된 명단(ew_today_plan_v1)으로 뽑는다.
      뽑을 때 이미 '외웠음'인 단어는 빼고, 남은 풀에서 무작위로 dailyCount개를 뽑는다.
-     그날 외운 단어는 학습 목록에서만 빠지며 명단 총계(예: 60개)는 그대로 유지된다.
+     그날 외운 단어는 학습 목록에서만 빠지며 명단 총계(예: 30개)는 그대로 유지된다.
      다음 날이 되면 남은 단어에서 새로 뽑는다. */
   var TODAY_PLAN_KEY = 'ew_today_plan_v1';
   function todayPlanKey() { return [S.today || '', S.learner || '', S.dailyCount, S.planSeed || 0].join('|'); }
   function todayPlanStoreLoad() {
     // shuffled: true 표시가 없는 예전(빈도순) 명단은 버리고 한 번 새로 뽑는다 — 학습 기록·known 상태는 건드리지 않는다
-    try { var o = JSON.parse(localStorage.getItem(TODAY_PLAN_KEY) || 'null'); return (o && o.key && o.ids && o.ids.length && o.shuffled === true) ? o : null; } catch (e) { return null; }
+    // key에는 날짜·학습자·하루 분량(S.dailyCount)·추첨 씨앗이 들어 있다 — 분량이 60→30으로 바뀌면 예전 60개짜리 명단은 버리고 새로 30개를 뽑는다.
+    try { var o = JSON.parse(localStorage.getItem(TODAY_PLAN_KEY) || 'null'); return (o && o.key && o.key === todayPlanKey() && o.ids && o.ids.length && o.shuffled === true) ? o : null; } catch (e) { return null; }
   }
   function drawTodayPlanIds() {
     var base = planWordsPool().filter(function (w) { return statusOf(w.id) !== 'known'; });
@@ -4285,7 +4310,7 @@ body{
   function todayPlanIds() {
     var key = todayPlanKey();
     var saved = todayPlanStoreLoad();
-    if (saved && saved.key === key) return saved.ids;
+    if (saved) return saved.ids;
     var ids = drawTodayPlanIds();
     try { localStorage.setItem(TODAY_PLAN_KEY, JSON.stringify({ key: key, ids: ids, shuffled: true })); } catch (e) {}
     return ids;
@@ -4857,7 +4882,7 @@ body{
       '<div class="hero-meta"><span>오늘 <b>' + doneN + '</b> / ' + PLAN_KEYS.length + ' 완료</span><span>' + esc(note) + '</span></div></section>';
 
     h += '<div class="today-ctrls"><div class="seg" id="planCountSeg">' +
-      [20, 40, 60].map(function (n) { return '<button data-act="plan-count" data-n="' + n + '" class="' + (S.dailyCount === n ? 'on' : '') + '">단어 ' + n + '개</button>'; }).join('') +
+      [20, 30, 40, 60].map(function (n) { return '<button data-act="plan-count" data-n="' + n + '" class="' + (S.dailyCount === n ? 'on' : '') + '">단어 ' + n + '개</button>'; }).join('') +
       '</div><button class="dice' + (S.planSeed ? ' on' : '') + '" data-act="plan-shuffle" aria-label="오늘 분량 새로 뽑기">' + ic('shuffle') + '<span>새로 뽑기</span></button></div>';
 
     h += '<div class="section"><h3>오늘 할 일</h3>';
@@ -5739,7 +5764,8 @@ body{
       if (S.tab !== 'study' || S.studyMode !== 'card' || !S.ready) return;
       if (e.key === 'ArrowRight') { if (S.studyFilter === 'today' && S.todayDone) return; e.preventDefault(); jumpCard(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); jumpCard(-1); }
-      else if (e.key === ' ') { if (!S.studyRevealed) { e.preventDefault(); S.studyRevealed = true; renderCard(); } }
+      else if (e.key === ' ') { if (!S.cardFlash) { e.preventDefault(); flipCard(); } }
+      else if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('fx-stage')) { e.preventDefault(); flipCard(); }
     });
   }
 
@@ -5859,7 +5885,7 @@ body{
     /* study */
     if (act === 'study-filter') { S.studyFilter = t.getAttribute('data-f'); S.todayWrongOnly = false; S.todayDone = (S.studyFilter === 'today') ? todayDoneLoad() : false; renderStudyChips(); resetCardState(); S.studyList = []; S.studyIdx = 0; if (S.studyMode === 'arrange') { resetArrange(); renderArrange(); return; } if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } rebuildStudyList(); renderStudy(); return; }
     if (act === 'shuffle') { S.shuffle = !S.shuffle; try { localStorage.setItem('ew_shuffle_v1', S.shuffle ? '1' : '0'); } catch (e) {} syncShuffleBtn(); S.studyIdx = 0; resetCardState(); S.studyList = []; rebuildStudyList(); renderStudy(); return; }
-    if (act === 'reveal') { if (!S.cardFlash && !S.studyRevealed) { S.studyRevealed = true; renderCard(); } return; }
+    if (act === 'reveal') { flipCard(); return; }
     if (act === 'arr-tok') { var ati = parseInt(t.getAttribute('data-i'), 10); if (!S.arr || S.arr.answered || !S.arr.q || isNaN(ati)) return; if ((S.arr.chosen || []).indexOf(ati) >= 0) return; S.arr.chosen.push(ati); renderArrange(); return; }
     if (act === 'arr-remove') { var ari = parseInt(t.getAttribute('data-i'), 10); if (!S.arr || S.arr.answered || isNaN(ari)) return; S.arr.chosen = (S.arr.chosen || []).filter(function (x) { return x !== ari; }); renderArrange(); return; }
     if (act === 'arr-submit') { submitArrange(); return; }
@@ -5963,7 +5989,7 @@ body{
     if (act === 'rev-shuffle') { revShuffle(); return; }
     if (act === 'rev-stop') { revStop(); return; }
     if (act === 'study-tier') { S.studyTier = t.getAttribute('data-t'); renderStudyTierChips(); resetCardState(); S.studyIdx = 0; S.studyList = []; if (S.studyMode === 'review') { renderStudy(); return; } rebuildStudyList(); if (S.studyMode === 'arrange') { resetArrange(); renderArrange(); return; } if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } renderStudy(); return; }
-    if (act === 'plan-count') { var nn = parseInt(t.getAttribute('data-n'), 10); if (nn === 20 || nn === 40 || nn === 60) { S.dailyCount = nn; try { localStorage.setItem('ew_daily_count', String(nn)); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderStudy(); } return; }
+    if (act === 'plan-count') { var nn = parseInt(t.getAttribute('data-n'), 10); if (nn === 20 || nn === 30 || nn === 40 || nn === 60) { S.dailyCount = nn; try { localStorage.setItem('ew_daily_count_v2', String(nn)); localStorage.removeItem('ew_daily_count'); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderStudy(); } return; }
     if (act === 'enjoy-save') { saveEnjoy(); return; }
     if (act === 'enj-apply') { enjApply(); return; }
     if (act === 'rate-set') {
