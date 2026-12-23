@@ -2028,7 +2028,7 @@ body{
   function speakTap(btn, text) { var d = speak(text); if (btn) pulseSpk(btn, d); return d; }
 
   /* ── 단어 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/words/*.mp3, 1,201개(1·2순위) ──
-     word_audio_urls.json의 값은 상대 경로 ./audio/words/{id}.mp3 (Content-Type: audio/mpeg, Range 206 정상 → iOS Safari 재생 OK).
+     word_audio_urls.json의 값은 상대 경로 ./audio/words/{id}.mp3 (Content-Type: audio/mp3, Range 206 정상 → iOS Safari 재생 OK, attachment 헤더 없음).
      목소리가 ‘자동’이고 매핑에 단어가 있으면 MP3를 먼저 재생한다.
      직접 고른 목소리가 있거나, 매핑에 없거나(3순위·직접 추가), 재생에 실패하면 기존 speak()로 폴백. */
   var WORD_AUDIO = {};
