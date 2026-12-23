@@ -1398,6 +1398,99 @@ body{
 #tabbar .tabbtn.on{color:#4E403A}
 #tabbar .tabbtn.on::after{width:6px;height:6px;background:var(--accent)}
 
+/* ════════════════════════════════════════════════════════════════
+   2026-12-24 — 단어 탭 심플 개편: 플래시카드 · 문장 배열
+   — 파스텔 핑크·베이지 톤 유지, 시간 제한 타이머 없음
+   ════════════════════════════════════════════════════════════════ */
+#studySeg button{font-size:12px;gap:3px;padding:9px 2px;min-width:0}
+#studySeg button .ic{width:14px;height:14px}
+.study-top .filterbtn{padding:9px 10px}
+
+/* ── 플래시카드 ── */
+.fxcard{background:linear-gradient(180deg,#FBF1EC 0%,#F9ECE6 100%);border-radius:30px;padding:15px 15px 16px;box-shadow:var(--shadow)}
+.fx-head{display:flex;align-items:center;justify-content:space-between;padding:0 5px}
+.fx-num{font-family:var(--font-en);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.fx-num span{font-size:13px;font-weight:700;color:var(--ink3)}
+.fx-bar{height:6px;border-radius:99px;background:#F0DFD7;overflow:hidden;margin:8px 0 12px}
+.fx-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s cubic-bezier(.22,1,.36,1)}
+.fx-stage{position:relative;background:var(--card);border-radius:24px;padding:22px 18px 24px;min-height:272px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 14px 28px -22px rgba(170,110,95,.55), 0 2px 6px rgba(170,110,95,.06);transition:transform .12s ease}
+.fx-stage:active{transform:scale(.995)}
+.fx-stage.revealed,.fx-stage.flashing{cursor:default;justify-content:flex-start;padding-top:54px}
+.fx-corner{position:absolute;top:9px;right:9px;display:flex;gap:2px;z-index:1}
+.fx-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);background:transparent;transition:background .12s,transform .08s}
+.fx-ic:active{transform:scale(.92);background:var(--paper2)}
+.fx-ic .ic{width:20px;height:20px;stroke-width:1.7}
+.fx-star{color:var(--ink3)}
+.fx-star.on{color:#F5A623}
+.fx-star.on .ic{fill:#F5A623;stroke:#F5A623}
+.fx-word{font-family:var(--font-en);font-size:46px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;text-align:center;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.fx-word.long{font-size:32px;line-height:1.18;letter-spacing:-.8px}
+.fx-word.xlong{font-size:23px;line-height:1.28;letter-spacing:-.4px}
+.fx-stage.revealed .fx-word{font-size:31px;letter-spacing:-.8px}
+.fx-stage.revealed .fx-word.long{font-size:25px}
+.fx-stage.revealed .fx-word.xlong{font-size:19px}
+.fx-hint{margin-top:18px;font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:-.1px}
+.fx-back{width:100%;margin-top:12px;display:flex;flex-direction:column;align-items:center;animation:fade .22s ease}
+.fx-mean{font-family:var(--font-ko);font-size:21px;font-weight:800;line-height:1.45;letter-spacing:-.4px;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.fx-mean.fx-flash{font-size:26px;line-height:1.35;margin:16px 0 4px;animation:fflashIn 1.05s ease both}
+.fx-meta{margin-top:7px;font-size:11.5px;font-weight:600;color:var(--ink2);text-align:center;line-height:1.5;overflow-wrap:anywhere}
+.fx-ex{width:100%;margin-top:12px;background:var(--paper2);border-radius:16px;padding:11px 13px;text-align:left}
+.fx-ex .en{font-family:var(--font-serif);font-size:14.5px;line-height:1.6;color:var(--ink);letter-spacing:-.1px;overflow-wrap:anywhere}
+.fx-ex .ko{margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink2);font-weight:500}
+.fx-exspk{float:right;margin:0 0 2px 6px;color:var(--accent);display:inline-flex;padding:2px}
+.fx-exspk .ic{width:14px;height:14px}
+.fx-tools{display:flex;justify-content:center;margin-top:10px}
+.fx-tools .ratewrap{margin:0;gap:4px 6px}
+.fx-tools .ratechips{margin-top:0}
+.fx-tools .vpickbtn{margin-top:0}
+.fx-tools .saybtn{font-size:10.5px;padding:6px 10px}
+.fx-tools .saybtn .ic{width:12px;height:12px}
+.fx-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fx-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:15px 8px;border-radius:20px;border:1.5px solid transparent;font-size:15.5px;font-weight:800;letter-spacing:-.2px;transition:transform .08s, box-shadow .12s}
+.fx-btn:active{transform:scale(.97)}
+.fx-btn .sym{font-size:17px;line-height:1;font-weight:800}
+.fx-no{background:#FDEBEC;border-color:#F0B3BA;color:#C05A64}
+.fx-no.on{background:#FADCDE;box-shadow:inset 0 0 0 2px rgba(221,122,132,.28)}
+.fx-yes{background:#EAF3E6;border-color:#B9D5B2;color:#5F8757}
+.fx-actions-off{opacity:.45;pointer-events:none}
+.fx-note{margin-top:10px;text-align:center;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.5}
+.fx-next{width:100%;margin-top:8px;padding:14px;border-radius:999px;font-size:15px;font-weight:800}
+
+/* ── 문장 배열 ── */
+.acard{background:linear-gradient(180deg,#FBF1EC 0%,#F9ECE6 100%);border-radius:30px;padding:15px 15px 18px;box-shadow:var(--shadow)}
+.a-head{display:flex;align-items:center;justify-content:space-between;padding:0 5px;margin-bottom:8px}
+.a-num{font-family:var(--font-en);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.a-num span{font-size:13px;font-weight:700;color:var(--ink3)}
+.a-label{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;letter-spacing:-.1px}
+.a-bar{height:6px;border-radius:99px;background:#F0DFD7;overflow:hidden;margin-bottom:13px}
+.a-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+.a-ko{background:var(--card);border-radius:18px;padding:15px 16px;font-family:var(--font-ko);font-size:15px;line-height:1.6;font-weight:600;color:var(--ink);box-shadow:var(--shadow-sm);letter-spacing:-.2px;overflow-wrap:anywhere}
+.a-slot{margin-top:10px;min-height:76px;background:var(--card);border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;box-shadow:var(--shadow-sm)}
+.a-slot.ok{box-shadow:0 0 0 2px rgba(127,166,120,.55), var(--shadow-sm)}
+.a-slot.no{box-shadow:0 0 0 2px rgba(221,122,132,.5), var(--shadow-sm)}
+.a-ph{font-size:12.5px;color:var(--ink3);font-weight:600;letter-spacing:-.1px}
+.a-ans{font-family:var(--font-en);font-size:15px;font-weight:700;color:var(--ink);text-align:center;line-height:1.5;letter-spacing:-.1px;overflow-wrap:anywhere}
+.a-pool{margin-top:12px;min-height:50px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.achip{font-family:var(--font-en);font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border-radius:14px;padding:9px 13px;box-shadow:0 3px 8px -4px rgba(190,130,110,.35);letter-spacing:-.1px;transition:transform .08s;max-width:100%;overflow-wrap:anywhere}
+.achip:active{transform:scale(.95)}
+.achip.in{background:var(--accent-soft);color:var(--accent-sh);box-shadow:none;padding:7px 11px;font-size:13.5px}
+.a-submit{width:100%;margin-top:14px;padding:15px;border-radius:18px;font-size:15px;font-weight:800;background:var(--paper2);color:var(--ink3);letter-spacing:-.2px;transition:background .15s,color .15s,transform .08s}
+.a-submit.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#FFFDFB;box-shadow:0 6px 0 rgba(184,85,96,.32)}
+.a-submit.on:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(184,85,96,.32)}
+.a-fb{margin-top:12px;border-radius:20px;padding:14px 15px;background:var(--card);box-shadow:var(--shadow-sm)}
+.a-fb.ok{box-shadow:0 0 0 2px rgba(127,166,120,.45), var(--shadow-sm)}
+.a-fb.no{box-shadow:0 0 0 2px rgba(221,122,132,.4), var(--shadow-sm)}
+.a-verdict{font-size:15.5px;font-weight:800;color:var(--green-sh);letter-spacing:-.2px}
+.a-fb.no .a-verdict{color:var(--rose-sh)}
+.a-ans-line{margin-top:6px;font-family:var(--font-en);font-size:15px;font-weight:700;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.a-expl{margin-top:8px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.a-expl b{font-family:var(--font-en);font-size:15px;font-weight:800}
+.a-expl i{font-style:normal;color:var(--ink2);font-weight:600}
+.a-expl-ko{margin-top:3px;font-size:12.5px;color:var(--ink2);line-height:1.55;font-weight:500}
+.a-fb-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;align-items:center}
+.a-next{width:100%;margin-top:10px;padding:15px;border-radius:999px;background:var(--ink);color:#FFFDFB;font-size:15px;font-weight:800;box-shadow:0 5px 0 #262321;letter-spacing:-.2px}
+.a-next:active{transform:translateY(3px);box-shadow:0 2px 0 #262321}
+
 </style>
 </head>
 <body>
@@ -1436,6 +1529,7 @@ body{
     <div class="study-top">
       <div class="seg" id="studySeg">
         <button data-mode="card" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>카드</button>
+        <button data-mode="arrange"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 11.5h11M4 16.5h16"/></svg>배열</button>
         <button data-mode="choice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.8 1.8L9 5M4 12l1.8 1.8L9 10.5M4 17.5l1.8 1.8L9 16"/><path d="M12 6.5h8M12 12h8M12 17.5h8"/></svg>퀴즈</button>
         <button data-mode="cloze"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M8 12h8" stroke-dasharray="2 2.6"/></svg>빈칸</button>
         <button data-mode="review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0 1 12.8-5.3L19 7.5M19.5 13a7.5 7.5 0 0 1-12.8 5.3L5 16.5"/><path d="M19 3.5v4h-4M5 20.5v-4h4"/></svg>복습</button>
@@ -1603,6 +1697,7 @@ body{
     tab: 'today',
     studyMode: 'card', studyFilter: 'all', studySource: 'all', studyFilterOpen: false,
     studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, cardFlash: null, flashSeq: 0, shuffle: true,
+    arr: null,
     todayDone: false, todayWrongOnly: false,
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
@@ -2337,7 +2432,7 @@ body{
     S.shadowDone = shDoneLoad(v);
     S.pr = { open: {}, done: {} };
     S.enjChk = null;
-    S.todayIdSet = null; resetCardState();
+    S.todayIdSet = null; resetCardState(); S.arr = null;
     S.rev.active = false; S.rev.done = false; S.rev.queue = []; S.rev.revealed = false; S.rev.pending = null;
     renderLearnerSelect();
     renderAll();
@@ -2482,6 +2577,7 @@ body{
     if (fp) fp.hidden = isRev || !S.studyFilterOpen;
     if (isRev) { renderReview(); return; }
     if (S.studyMode === 'card') renderCard();
+    else if (S.studyMode === 'arrange') renderArrange();
     else renderQuiz();
   }
 
@@ -2516,13 +2612,13 @@ body{
       advanceAfterRate(wid);
       if (S.tab === 'study') renderCard();
       renderChipsSafe();
-      toast('외웠어요! 이 단어는 다시 안 나와요');
+      toast('알겠어요! 이 단어는 다시 안 나와요');
     }, CARD_FLASH_MS);
   }
   function resetCardState() { clearCardFlash(); S.studyRevealed = false; S.cardRated = null; }
   /* 헷갈림으로 뜻을 펼쳤을 때 ‘뜻 확인했어요 · 다음 단어’ 버튼이 하단 탭바에 가리지 않게 살짝 올려 준다 */
   function ensureNextBtnVisible() {
-    var els = document.querySelectorAll('#studyBody .fnextbig, #studyBody .card-nextnote'); if (!els.length) return;
+    var els = document.querySelectorAll('#studyBody .fnextbig, #studyBody .card-nextnote, #studyBody .fx-next, #studyBody .fx-note'); if (!els.length) return;
     try {
       var bottom = 0;
       for (var i = 0; i < els.length; i++) bottom = Math.max(bottom, els[i].getBoundingClientRect().bottom);
@@ -2532,6 +2628,19 @@ body{
     } catch (e) {}
   }
 
+  /* 카드 아래 작은 도구 줄 — 속도 · 목소리 선택 · 따라 말하기 */
+  function fxToolsHtml(w) {
+    var rate = S.listenRate || 0.95;
+    return '<div class="fx-tools"><div class="ratewrap">' +
+      '<div class="ratechips"><span>속도</span>' + [0.8, 0.95, 1.1].map(function (r) {
+        return '<button class="rchip' + (Math.abs(rate - r) < 0.02 ? ' on' : '') + '" data-act="rate-set" data-r="' + r + '">' + r + 'x</button>';
+      }).join('') + '</div>' +
+      '<button class="vpickbtn" data-act="voice-open" aria-label="영어 목소리 선택">목소리: <b id="voiceNow">' + esc(voiceLabelText()) + '</b> ▾</button>' +
+      speakCheckHtml(w.word, 'w:' + w.id, '따라 말하기') +
+      '</div></div>';
+  }
+
+  /* 2026-12-24 심플 플래시카드: 진행률 + 단어(탭하여 뜻 보기) + ✕ 모름 / ✓ 알겠음 (타이머 없음) */
   function renderCard() {
     var box = $('studyBody');
     if (S.studyMode === 'card' && S.studyFilter === 'today' && S.todayDone) { renderTodayDone(box); return; }
@@ -2549,40 +2658,58 @@ body{
     var pct = Math.round((S.studyIdx + 1) / total * 100);
     var wl = String(w.word || '');
     var sizeCls = wl.length > 14 ? ' xlong' : (wl.length > 9 ? ' long' : '');
-    var srcLine = (w.source && w.source !== w.category) ? ' · ' + esc(w.source) : '';
     var flashing = !!(S.cardFlash && S.cardFlash.id === w.id);
-    var html = '<div class="fcard">' +
-      '<div class="card-top">' + tierBadgeHtml(w) + '<span class="src">' + esc(w.category || '단어') + '</span>' +
-      '<span class="fcount">' + (S.studyIdx + 1) + ' / ' + total + '</span>' +
-      '<button class="star' + (fav ? ' on' : '') + '" data-act="star" data-id="' + esc(w.id) + '" aria-label="즐겨찾기">' + ic('star') + '</button></div>' +
-      '<div class="fword' + sizeCls + '">' + esc(w.word) + '</div>' +
-      '<div class="fpos">' + esc(w.pos || '') + '<span class="fmeta">' + (freqOf(w) ? ' · 빈도 ' + freqOf(w) + '회' : '') + srcLine + '</span></div>' +
-      '<div class="spk-row" style="display:flex;justify-content:center;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="spk big" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '단어 듣기</button>' + speakCheckHtml(w.word, 'w:' + w.id, '단어 따라 말하기') + '</div>' + rateChipsHtml();
-    if (flashing) {
-      // 외웠음 → 한국어 뜻만 잠깐 스쳐 보여 주고 자동으로 다음 단어로
-      html += '<div class="fmeaning fflash" aria-live="polite">' + esc(w.meaning_ko) + '</div>' +
-        '<div class="fflash-note">외웠어요 · 다음 단어로 넘어가요</div>';
-    } else if (!S.studyRevealed) {
-      // 뜻을 가린 첫 화면 — 헷갈림 / 외웠음을 먼저 고른다
-      html += '<div class="jrate">' +
-        '<button class="jr jr-conf" data-act="judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
-        '<button class="jr jr-known" data-act="judge" data-st="known" data-id="' + esc(w.id) + '">외웠음<small>이제 다시 안 나와요</small></button>' +
+    var revealed = !flashing && !!S.studyRevealed;
+    var rated = (S.cardRated && S.cardRated.id === w.id) ? S.cardRated.st : '';
+    var metaBits = [];
+    if (w.pos) metaBits.push(esc(w.pos));
+    if (freqOf(w)) metaBits.push('빈도 ' + freqOf(w) + '회');
+    if (w.category) metaBits.push(esc(w.category));
+    if (w.source && w.source !== w.category) metaBits.push(esc(w.source));
+    var html = '<div class="fxcard">' +
+      '<div class="fx-head"><span class="fx-num"><b>' + (S.studyIdx + 1) + '</b><span> / ' + total + '</span></span></div>' +
+      '<div class="fx-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="fx-stage' + (revealed ? ' revealed' : '') + (flashing ? ' flashing' : '') + '"' + ((revealed || flashing) ? '' : ' data-act="reveal" role="button" tabindex="0" aria-label="탭하여 뜻 보기"') + '>' +
+        '<div class="fx-corner">' +
+          '<button class="fx-ic" data-act="speak-word" data-id="' + esc(w.id) + '" aria-label="단어 듣기">' + ic('speaker') + '</button>' +
+          '<button class="fx-ic fx-star' + (fav ? ' on' : '') + '" data-act="star" data-id="' + esc(w.id) + '" aria-label="즐겨찾기">' + ic('star') + '</button>' +
         '</div>' +
-        '<button class="fpeek" data-act="reveal">' + ic('eye') + '뜻만 살짝 보기</button>';
+        '<div class="fx-word' + sizeCls + '">' + esc(w.word) + '</div>';
+    if (flashing) {
+      // 알겠음 → 한국어 뜻만 잠깐 스쳐 보여 주고 자동으로 다음 단어로
+      html += '<div class="fx-mean fx-flash" aria-live="polite">' + esc(w.meaning_ko) + '</div>' +
+        '<div class="fflash-note">알겠어요 · 다음 단어로 넘어가요</div>';
+    } else if (!revealed) {
+      // 뜻을 가린 앞면 — 단어를 크게, 아래에 은은한 ‘탭하여 뜻 보기’
+      html += '<div class="fx-hint">탭하여 뜻 보기</div>';
     } else {
-      var ratedConf = !!(S.cardRated && S.cardRated.id === w.id && S.cardRated.st === 'confused');
-      html += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
-        (w.example_en ? '<details class="fex-det"><summary>예문 보기</summary>' +
-          '<div class="fex-top"><div class="en">' + esc(w.example_en) + '</div>' +
-          '<button class="spk sq" data-act="speak-plain" data-t="' + esc(w.example_en) + '" aria-label="예문 듣기">' + ic('speaker') + '</button></div>' +
+      html += '<div class="fx-back">' +
+        '<div class="fx-mean">' + esc(w.meaning_ko) + '</div>' +
+        (metaBits.length ? '<div class="fx-meta">' + metaBits.join(' · ') + '</div>' : '') +
+        (w.example_en ? '<div class="fx-ex">' +
+          '<button class="fx-exspk" data-act="speak-plain" data-t="' + esc(w.example_en) + '" aria-label="예문 듣기">' + ic('speaker') + '</button>' +
+          '<div class="en">' + esc(w.example_en) + '</div>' +
           (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') +
-          '<div class="fex-say">' + speakCheckHtml(w.example_en, 'ex:' + w.id, '예문 따라 말하기') + '</div></details>' : '') +
-        // 뜻이 펼쳐진 뒤에는 모름/헷갈림/외웠음 3버튼 줄 없이 ‘뜻 확인했어요 · 다음 단어’만 둔다
-        '<button class="primary fnextbig" data-act="next">뜻 확인했어요 · 다음 단어 →</button>' +
-        '<div class="card-nextnote">' + (ratedConf ? '헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요' : '아직 저장하지 않았어요 · 다음 단어로 넘어가요') + '</div>';
+        '</div>' : '') +
+      '</div>';
     }
-    var nextLab = (S.studyFilter === 'today' && S.studyIdx >= total - 1) ? ('학습 끝내기 ' + ic('check')) : ('다음 ' + ic('chevR'));
-    html += '<div class="fnav"><button data-act="prev">' + ic('chevL') + ' 이전</button><div class="fbar" style="flex:1;margin:0 10px"><i style="width:' + pct + '%"></i></div><button data-act="next">' + nextLab + '</button></div></div>';
+    html += '</div>';
+    if (flashing) {
+      html += '<div class="fx-actions fx-actions-off" aria-hidden="true">' +
+        '<button class="fx-btn fx-no" disabled><span class="sym">✕</span> 모름</button>' +
+        '<button class="fx-btn fx-yes" disabled><span class="sym">✓</span> 알겠음</button></div>';
+    } else {
+      html += fxToolsHtml(w) +
+        '<div class="fx-actions">' +
+          '<button class="fx-btn fx-no' + (rated ? ' on' : '') + '" data-act="judge" data-st="unknown" data-id="' + esc(w.id) + '"><span class="sym">✕</span> 모름</button>' +
+          '<button class="fx-btn fx-yes" data-act="judge" data-st="known" data-id="' + esc(w.id) + '"><span class="sym">✓</span> 알겠음</button>' +
+        '</div>';
+      if (rated) {
+        html += '<div class="fx-note">모름으로 저장했어요 · 복습에 다시 나와요</div>' +
+          '<button class="primary fx-next" data-act="next">다음 단어 →</button>';
+      }
+    }
+    html += '</div>';
     box.innerHTML = html;
   }
 
@@ -2915,6 +3042,137 @@ body{
     var r = opt.getBoundingClientRect();
     var over = r.bottom - (window.innerHeight - bh - 10);
     if (over > 0) { try { window.scrollBy({ top: Math.min(over + 10, 260), behavior: 'smooth' }); } catch (e) { window.scrollBy(0, Math.min(over + 10, 260)); } }
+  }
+
+  /* ───────── 🔀 단어 탭: 문장 배열 모드 (2026-12-24) ─────────
+     한글 예문을 보고 섞인 영어 단어 칩을 탭해 어순대로 배열 → 제출 → 피드백·해설·듣기·다음.
+     시간 제한 타이머 없음, 한 라운드 10문장. */
+  var ARR_ROUND = 10;
+  function arrangePool() {
+    return quizPool().filter(function (w) {
+      if (!w.example_en || !w.example_ko) return false;
+      var re = phraseRegex(w.word);
+      if (!re || !re.test(w.example_en)) return false;
+      var n = String(w.example_en).trim().split(/\s+/).length;
+      return n >= 3 && n <= 18;
+    });
+  }
+  function resetArrange() {
+    S.arr = { q: null, answered: false, lastOk: false, score: 0, total: ARR_ROUND, idx: 0, chosen: [], lastId: '', done: false };
+    newArrangeQuestion();
+  }
+  function newArrangeQuestion() {
+    var A = S.arr; if (!A) return;
+    A.q = null; A.chosen = []; A.answered = false; A.lastOk = false;
+    var pool = arrangePool();
+    if (!pool.length) return;
+    var w = null;
+    for (var tries = 0; tries < 12; tries++) {
+      w = pool[Math.floor(Math.random() * pool.length)];
+      if (w.id !== A.lastId || pool.length === 1) break;
+    }
+    if (!w) return;
+    var toks = String(w.example_en).trim().split(/\s+/);
+    var ord = shuffleCopy(toks.map(function (_, i) { return i; }));
+    var same = true; for (var k = 0; k < ord.length; k++) if (ord[k] !== k) { same = false; break; }
+    if (same) ord.reverse();
+    A.q = { word: w, tokens: toks, order: ord, answer: toks.join(' '), ko: w.example_ko || w.meaning_ko };
+    A.lastId = w.id;
+  }
+  function arrangeChosenText(q, chosen) {
+    return (chosen || []).map(function (oi) { return q.tokens[q.order[oi]]; }).join(' ');
+  }
+  function renderArrangeDone(box) {
+    var A = S.arr || { total: ARR_ROUND, score: 0 };
+    box.innerHTML = '<div class="card todaydone">' +
+      '<div class="td-emoji" aria-hidden="true">🎉</div>' +
+      '<div class="td-title">문장 배열 ' + A.total + '문장 끝!</div>' +
+      '<div class="td-sub">' + esc(S.learner) + ' 님 — 정답 <b>' + (A.score || 0) + ' / ' + A.total + '</b></div>' +
+      '<div class="td-btns"><button class="td-btn primary" data-act="arr-restart">새 문장으로 다시 하기</button></div>' +
+      '<div class="td-note">한글 예문을 보고 영어 어순을 직접 맞춰 봤어요. 새 문장으로 한 라운드 더 할 수 있어요.</div>' +
+    '</div>';
+  }
+  function renderArrange() {
+    var box = $('studyBody');
+    if (!S.arr) resetArrange();
+    var A = S.arr;
+    if (A.done) { renderArrangeDone(box); return; }
+    if (!A.q) { box.innerHTML = '<div class="card empty">문장 배열로 풀 수 있는 예문이 없어요.<br>필터를 바꿔 보세요.</div>'; return; }
+    var q = A.q, w = q.word;
+    var total = A.total || ARR_ROUND;
+    var pct = Math.round((A.idx + 1) / total * 100);
+    var chosen = A.chosen || [];
+    var usedSet = {}; chosen.forEach(function (oi) { usedSet[oi] = 1; });
+    var h = '<div class="acard">' +
+      '<div class="a-head"><span class="a-num"><b>' + (A.idx + 1) + '</b><span> / ' + total + '</span></span><span class="a-label">문장 배열</span></div>' +
+      '<div class="a-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="a-ko">' + esc(q.ko) + '</div>' +
+      '<div class="a-slot' + (A.answered ? (A.lastOk ? ' ok' : ' no') : '') + '">';
+    if (chosen.length) {
+      if (A.answered) {
+        h += '<div class="a-ans">' + esc(arrangeChosenText(q, chosen)) + '</div>';
+      } else {
+        chosen.forEach(function (oi) {
+          h += '<button class="achip in" data-act="arr-remove" data-i="' + oi + '">' + esc(q.tokens[q.order[oi]]) + '</button>';
+        });
+      }
+    } else {
+      h += '<span class="a-ph">단어를 탭하여 배열하세요</span>';
+    }
+    h += '</div>';
+    if (!A.answered) {
+      h += '<div class="a-pool">' + q.order.map(function (ki, oi) {
+        if (usedSet[oi]) return '';
+        return '<button class="achip" data-act="arr-tok" data-i="' + oi + '">' + esc(q.tokens[ki]) + '</button>';
+      }).join('') + '</div>' +
+      '<button class="a-submit' + (chosen.length ? ' on' : '') + '" data-act="arr-submit"' + (chosen.length ? '' : ' disabled') + '>제출</button>';
+    } else {
+      h += '<div class="a-fb' + (A.lastOk ? ' ok' : ' no') + '">' +
+        '<div class="a-verdict">' + (A.lastOk ? '정답이에요! 🎉' : '아쉬워요! 정답은 이렇게예요') + '</div>' +
+        (A.lastOk ? '' : '<div class="a-ans-line">' + esc(q.answer) + '</div>') +
+        '<div class="a-expl"><b>' + esc(w.word) + '</b>' + (w.pos ? ' <i>(' + esc(w.pos) + ')</i>' : '') + ' — ' + esc(w.meaning_ko) + '</div>' +
+        (w.example_ko ? '<div class="a-expl-ko">' + esc(w.example_ko) + '</div>' : '') +
+        '<div class="a-fb-btns">' +
+          '<button class="spk" data-act="arr-say">' + ic('speaker') + '문장 듣기</button>' +
+          speakCheckHtml(q.answer, 'arr:' + w.id, '따라 말하기') +
+        '</div>' +
+      '</div>' +
+      '<button class="a-next" data-act="arr-next">' + (A.idx >= total - 1 ? '결과 보기 →' : '다음 문제 →') + '</button>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
+  function submitArrange() {
+    var A = S.arr; if (!A || A.answered || !A.q) return;
+    if (!(A.chosen || []).length) return;
+    var q = A.q;
+    var chosen = arrangeChosenText(q, A.chosen);
+    var ok = normQuiz(chosen) === normQuiz(q.answer);
+    var before = xpNow();
+    A.answered = true;
+    A.lastOk = ok;
+    if (ok) A.score = (A.score || 0) + 1;
+    actAdd('quiz_total', 1); if (ok) actAdd('quiz_correct', 1);
+    var st = ok ? 'known' : 'confused';
+    var sp = srsNextPatch(q.word.id, st);
+    queueProgress(q.word.id, { status: st, interval_days: sp.interval_days, next_review_at: sp.next_review_at, wrong_count: sp.wrong_count }, true);
+    sfx(ok ? 'correct' : 'wrong');
+    awardXp(before);
+    renderArrange();
+    try {
+      var fb = document.querySelector('#studyBody .a-fb');
+      if (fb && fb.getBoundingClientRect().bottom > window.innerHeight - 80) fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {}
+    renderStats();
+  }
+  function arrangeNext() {
+    var A = S.arr; if (!A) return;
+    if (A.idx >= (A.total || ARR_ROUND) - 1) { A.done = true; renderArrange(); return; }
+    A.idx++;
+    newArrangeQuestion();
+    if (!A.q) { A.done = true; }
+    renderArrange();
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   /* ───────── 🙏 기도로 말씀 읽기 (Pray-reading) ─────────
@@ -5089,6 +5347,7 @@ body{
       if (S.studyMode === 'review') { renderStudy(); return; }
       rebuildStudyList();
       S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' };
+      if (S.studyMode === 'arrange') { resetArrange(); renderStudy(); return; }
       if (S.studyMode !== 'card') resetQuiz();
       renderStudy();
     });
@@ -5097,7 +5356,8 @@ body{
       S.studySort = this.value;
       if (S.shuffle) { S.shuffle = false; try { localStorage.setItem('ew_shuffle_v1', '0'); } catch (e) {} syncShuffleBtn(); }  // 정렬을 직접 고르면 그 순서대로 보여 준다
       rebuildStudyList();
-      if (S.studyMode !== 'card' && S.studyMode !== 'review') { S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' }; resetQuiz(); }
+      if (S.studyMode === 'arrange') resetArrange();
+      else if (S.studyMode !== 'card' && S.studyMode !== 'review') { S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' }; resetQuiz(); }
       renderStudy(); renderBook();
     });
 
@@ -5109,7 +5369,8 @@ body{
     $('studySource').addEventListener('change', function () {
       S.studySource = this.value;
       rebuildStudyList();
-      if (S.studyMode !== 'card') { S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' }; resetQuiz(); }
+      if (S.studyMode === 'arrange') resetArrange();
+      else if (S.studyMode !== 'card') { S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' }; resetQuiz(); }
       renderStudy();
     });
 
@@ -5164,22 +5425,33 @@ body{
     sfx(st === 'known' ? 'correct' : 'wrong');
   }
 
-  /* 뜻을 가린 첫 화면에서 고른 헷갈림 / 외웠음 */
+  /* 플래시카드에서 고른 ✕ 모름(unknown) / ✓ 알겠음(known) — 뜻 확인 중 같은 카드에서 다시 누르면 다음으로 */
   function judgeCard(wid, st) {
-    if (st !== 'known' && st !== 'confused') return;
+    if (st !== 'known' && st !== 'unknown' && st !== 'confused') return;
     if (S.cardFlash) return;   // 뜻 스쳐 보기 중에는 중복 탭을 무시한다
+    // 이미 이 카드에서 모름으로 저장한 뒤 뜻을 보고 있는 상태
+    if (S.cardRated && S.cardRated.id === wid) {
+      if (S.cardRated.st === st) { advanceAfterRate(wid); renderCard(); return; }  // 같은 걸 또 누르면 다음 단어로
+      var spc = srsNextPatch(wid, st);
+      queueProgress(wid, { status: st, interval_days: spc.interval_days, next_review_at: spc.next_review_at, wrong_count: spc.wrong_count }, true);
+      if (st === 'unknown' || st === 'confused') { S.cardRated = { id: wid, st: st }; renderCard(); return; }
+      var beforeK = xpNow();
+      startCardFlash(wid);
+      awardXp(beforeK);
+      return;
+    }
     var before = xpNow();
     recordCardRate(wid, st);
-    if (st === 'confused') {
-      // 한국어 뜻만 깔끔하게 보여 주고 복습 대상에 남긴다
+    if (st === 'unknown' || st === 'confused') {
+      // 한국어 뜻을 보여 주고 복습 대상(unknown)에 남긴다
       S.studyRevealed = true;
-      S.cardRated = { id: wid, st: 'confused' };
+      S.cardRated = { id: wid, st: st };
       renderCard();
       ensureNextBtnVisible();
       awardXp(before);
       return;
     }
-    // 외웠음 → 마스터(영구 제외)하고, 뜻을 잠깐 스쳐 보여 준 뒤 다음 단어로
+    // 알겠음 → 마스터(영구 제외)하고, 뜻을 잠깐 스쳐 보여 준 뒤 다음 단어로
     awardXp(before);
     startCardFlash(wid);
   }
@@ -5254,9 +5526,15 @@ body{
     if (act === 'pv-quiz-close') { S.pvQuiz = null; renderGrammar(); return; }
 
     /* study */
-    if (act === 'study-filter') { S.studyFilter = t.getAttribute('data-f'); S.todayWrongOnly = false; S.todayDone = (S.studyFilter === 'today') ? todayDoneLoad() : false; renderStudyChips(); resetCardState(); S.studyList = []; S.studyIdx = 0; if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } rebuildStudyList(); renderStudy(); return; }
+    if (act === 'study-filter') { S.studyFilter = t.getAttribute('data-f'); S.todayWrongOnly = false; S.todayDone = (S.studyFilter === 'today') ? todayDoneLoad() : false; renderStudyChips(); resetCardState(); S.studyList = []; S.studyIdx = 0; if (S.studyMode === 'arrange') { resetArrange(); renderArrange(); return; } if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } rebuildStudyList(); renderStudy(); return; }
     if (act === 'shuffle') { S.shuffle = !S.shuffle; try { localStorage.setItem('ew_shuffle_v1', S.shuffle ? '1' : '0'); } catch (e) {} syncShuffleBtn(); S.studyIdx = 0; resetCardState(); S.studyList = []; rebuildStudyList(); renderStudy(); return; }
-    if (act === 'reveal') { S.studyRevealed = true; renderCard(); return; }
+    if (act === 'reveal') { if (!S.cardFlash && !S.studyRevealed) { S.studyRevealed = true; renderCard(); } return; }
+    if (act === 'arr-tok') { var ati = parseInt(t.getAttribute('data-i'), 10); if (!S.arr || S.arr.answered || !S.arr.q || isNaN(ati)) return; if ((S.arr.chosen || []).indexOf(ati) >= 0) return; S.arr.chosen.push(ati); renderArrange(); return; }
+    if (act === 'arr-remove') { var ari = parseInt(t.getAttribute('data-i'), 10); if (!S.arr || S.arr.answered || isNaN(ari)) return; S.arr.chosen = (S.arr.chosen || []).filter(function (x) { return x !== ari; }); renderArrange(); return; }
+    if (act === 'arr-submit') { submitArrange(); return; }
+    if (act === 'arr-next') { arrangeNext(); return; }
+    if (act === 'arr-restart') { resetArrange(); renderArrange(); try { window.scrollTo(0, 0); } catch (e) {} return; }
+    if (act === 'arr-say') { if (S.arr && S.arr.q) speakTap(t, S.arr.q.answer); return; }
     if (act === 'judge') { judgeCard(t.getAttribute('data-id'), t.getAttribute('data-st')); return; }
     if (act === 'prev') { jumpCard(-1); return; }
     if (act === 'next') { jumpCard(1); return; }
@@ -5340,7 +5618,7 @@ body{
     if (act === 'rev-star') { var rsid = t.getAttribute('data-id'); queueProgress(rsid, { favorite: !isFav(rsid) }, false); renderReview(); renderStats(); return; }
     if (act === 'rev-shuffle') { revShuffle(); return; }
     if (act === 'rev-stop') { revStop(); return; }
-    if (act === 'study-tier') { S.studyTier = t.getAttribute('data-t'); renderStudyTierChips(); resetCardState(); S.studyIdx = 0; S.studyList = []; if (S.studyMode === 'review') { renderStudy(); return; } rebuildStudyList(); if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } renderStudy(); return; }
+    if (act === 'study-tier') { S.studyTier = t.getAttribute('data-t'); renderStudyTierChips(); resetCardState(); S.studyIdx = 0; S.studyList = []; if (S.studyMode === 'review') { renderStudy(); return; } rebuildStudyList(); if (S.studyMode === 'arrange') { resetArrange(); renderArrange(); return; } if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } renderStudy(); return; }
     if (act === 'plan-count') { var nn = parseInt(t.getAttribute('data-n'), 10); if (nn === 20 || nn === 40 || nn === 60) { S.dailyCount = nn; try { localStorage.setItem('ew_daily_count', String(nn)); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderStudy(); } return; }
     if (act === 'enjoy-save') { saveEnjoy(); return; }
     if (act === 'enj-apply') { enjApply(); return; }
