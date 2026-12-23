@@ -5240,7 +5240,7 @@ body{
         '<div class="vtitle">' + esc(mini.title) + '</div>' +
         '<p class="ven">' + esc(mini.text_en) + '</p>' +
         '<p class="vko">' + esc(mini.text_ko) + '</p>' +
-        '<div class="pr-row"><button class="spk" data-act="speak-plain" data-t="' + esc(mini.text_en) + '">' + ic('speaker') + '듣기</button></div></article>' +
+        '<div class="pr-row"><button class="spk" data-act="speak-plain" data-pass="' + esc(mini.id) + '" data-t="' + esc(mini.text_en) + '">' + ic('speaker') + '듣기</button></div></article>' +
         pgNoteHtml(mini, { collapsed: true }) + '</div>';
     }
 
