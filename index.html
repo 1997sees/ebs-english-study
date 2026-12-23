@@ -1583,7 +1583,7 @@ body{
     learner: '', today: '', now: '', ready: false,
     tab: 'today',
     studyMode: 'card', studyFilter: 'all', studySource: 'all', studyFilterOpen: false,
-    studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, cardFlash: null, flashSeq: 0, shuffle: false,
+    studyList: [], studyIdx: 0, studyRevealed: false, cardRated: null, cardFlash: null, flashSeq: 0, shuffle: true,
     todayDone: false, todayWrongOnly: false,
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
@@ -2172,6 +2172,7 @@ body{
       if (seedDay && d.today && seedDay !== d.today) { S.planSeed = 0; localStorage.removeItem('ew_plan_seed'); }  // 날짜가 바뀌면 자동으로 새 분량
       var lr = parseFloat(localStorage.getItem('ew_listen_rate') || ''); if (lr >= 0.6 && lr <= 1.3) S.listenRate = lr;
       S.sfxOn = localStorage.getItem('ew_sfx') !== '0';
+      S.shuffle = localStorage.getItem('ew_shuffle_v1') !== '0';   // 단어장은 기본 랜덤 — 직접 끈 적이 있을 때만 끔
       var pso = localStorage.getItem('ew_pass_sort_v1'); if (pso === 'old' || pso === 'new') S.passSort = pso;
     } catch (e) {}
     if (!isRefresh || S.learners.indexOf(S.learner) < 0) {
@@ -2270,6 +2271,12 @@ body{
     if (kl) { var kn = 0; S.words.forEach(function (w) { if (statusOf(w.id) === 'known') kn++; }); kl.textContent = '외운 단어 관리 (' + kn + '개) →'; }
     renderStudyTierChips();
     var ss = $('studySort'); if (ss) ss.value = S.studySort;
+    syncShuffleBtn();
+  }
+  function syncShuffleBtn() {
+    var sb = $('shuffleBtn'); if (!sb) return;
+    sb.classList.toggle('on', !!S.shuffle);
+    sb.innerHTML = ic('shuffle') + '<span>' + (S.shuffle ? '섞는 중' : '섞기') + '</span>';
   }
   function renderStudyTierChips() {
     var el = $('studyTierChips'); if (!el) return;
@@ -3490,34 +3497,30 @@ body{
   function planWordsForDay(dayIdx, count) {
     var pool = planWordsPool();
     if (!pool.length) return [];
-    var out = [], start = ((dayIdx * count) % pool.length + pool.length) % pool.length;
-    for (var i = 0; i < count; i++) out.push(pool[(start + i) % pool.length]);
-    return out;
+    return shuffleCopy(pool).slice(0, Math.min(count, pool.length));
   }
   /* 오늘의 단어는 하루 동안 고정된 명단(ew_today_plan_v1)으로 뽑는다.
-     뽑을 때 이미 '외웠음'인 단어는 빼고, 그날 외운 단어는 학습 목록에서만 빠지며
-     명단 총계(예: 60개)는 그대로 유지된다. 다음 날이 되면 남은 단어에서 새로 뽑는다. */
+     뽑을 때 이미 '외웠음'인 단어는 빼고, 남은 풀에서 무작위로 dailyCount개를 뽑는다.
+     그날 외운 단어는 학습 목록에서만 빠지며 명단 총계(예: 60개)는 그대로 유지된다.
+     다음 날이 되면 남은 단어에서 새로 뽑는다. */
   var TODAY_PLAN_KEY = 'ew_today_plan_v1';
   function todayPlanKey() { return [S.today || '', S.learner || '', S.dailyCount, S.planSeed || 0].join('|'); }
   function todayPlanStoreLoad() {
-    try { var o = JSON.parse(localStorage.getItem(TODAY_PLAN_KEY) || 'null'); return (o && o.key && o.ids && o.ids.length) ? o : null; } catch (e) { return null; }
+    // shuffled: true 표시가 없는 예전(빈도순) 명단은 버리고 한 번 새로 뽑는다 — 학습 기록·known 상태는 건드리지 않는다
+    try { var o = JSON.parse(localStorage.getItem(TODAY_PLAN_KEY) || 'null'); return (o && o.key && o.ids && o.ids.length && o.shuffled === true) ? o : null; } catch (e) { return null; }
   }
   function drawTodayPlanIds() {
     var base = planWordsPool().filter(function (w) { return statusOf(w.id) !== 'known'; });
     if (!base.length) return [];
-    var dayIdx = planDayIndex(S.today) + (S.planSeed || 0);
     var count = Math.min(S.dailyCount, base.length);
-    var start = ((dayIdx * S.dailyCount) % base.length + base.length) % base.length;
-    var ids = [];
-    for (var i = 0; i < count; i++) ids.push(base[(start + i) % base.length].id);
-    return ids;
+    return shuffleCopy(base).slice(0, count).map(function (w) { return w.id; });
   }
   function todayPlanIds() {
     var key = todayPlanKey();
     var saved = todayPlanStoreLoad();
     if (saved && saved.key === key) return saved.ids;
     var ids = drawTodayPlanIds();
-    try { localStorage.setItem(TODAY_PLAN_KEY, JSON.stringify({ key: key, ids: ids })); } catch (e) {}
+    try { localStorage.setItem(TODAY_PLAN_KEY, JSON.stringify({ key: key, ids: ids, shuffled: true })); } catch (e) {}
     return ids;
   }
   function todayPlanWords() { return todayPlanIds().map(wordById).filter(Boolean); }
@@ -4956,6 +4959,7 @@ body{
 
     $('studySort').addEventListener('change', function () {
       S.studySort = this.value;
+      if (S.shuffle) { S.shuffle = false; try { localStorage.setItem('ew_shuffle_v1', '0'); } catch (e) {} syncShuffleBtn(); }  // 정렬을 직접 고르면 그 순서대로 보여 준다
       rebuildStudyList();
       if (S.studyMode !== 'card' && S.studyMode !== 'review') { S.quiz = { mode: S.studyMode, q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '' }; resetQuiz(); }
       renderStudy(); renderBook();
@@ -5115,7 +5119,7 @@ body{
 
     /* study */
     if (act === 'study-filter') { S.studyFilter = t.getAttribute('data-f'); S.todayWrongOnly = false; S.todayDone = (S.studyFilter === 'today') ? todayDoneLoad() : false; renderStudyChips(); resetCardState(); S.studyList = []; S.studyIdx = 0; if (S.studyMode !== 'card') { resetQuiz(); renderQuiz(); return; } rebuildStudyList(); renderStudy(); return; }
-    if (act === 'shuffle') { S.shuffle = !S.shuffle; $('shuffleBtn').classList.toggle('on', S.shuffle); $('shuffleBtn').innerHTML = ic('shuffle') + '<span>' + (S.shuffle ? '섞는 중' : '섞기') + '</span>'; S.studyIdx = 0; resetCardState(); S.studyList = []; rebuildStudyList(); renderStudy(); return; }
+    if (act === 'shuffle') { S.shuffle = !S.shuffle; try { localStorage.setItem('ew_shuffle_v1', S.shuffle ? '1' : '0'); } catch (e) {} syncShuffleBtn(); S.studyIdx = 0; resetCardState(); S.studyList = []; rebuildStudyList(); renderStudy(); return; }
     if (act === 'reveal') { S.studyRevealed = true; renderCard(); return; }
     if (act === 'judge') { judgeCard(t.getAttribute('data-id'), t.getAttribute('data-st')); return; }
     if (act === 'prev') { jumpCard(-1); return; }
