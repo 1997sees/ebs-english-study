@@ -1871,6 +1871,9 @@ body{
     for (i = 0; i < vs.length; i++) { if (voiceTextOf(vs[i]).indexOf(lk) >= 0) return vs[i]; }
     return null;
   }
+  /* iOS 노벨티·로봇 음성(앨버트·배드뉴스·프레드 같은 장난 목소리) — 자동 선택·정렬에서 크게 감점하고, 목소리 선택 목록에서는 아예 숨긴다 */
+  var NOVELTY_VOICE_RE = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jacques|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/;
+  function isNoveltyVoice(v) { return NOVELTY_VOICE_RE.test(voiceTextOf(v)); }
   /* iOS voiceURI의 품질 단계: super-compact(최저) < compact(기본) < enhanced(고품질) < premium(프리미엄) */
   function voiceScore(v) {
     var lang = String(v.lang || '').toLowerCase(), tx = voiceTextOf(v);
@@ -1881,6 +1884,7 @@ body{
     else if (tx.indexOf('compact') >= 0 || tx.indexOf('기본') >= 0) score -= 10;
     if (v.localService === false) score += 4;
     if (v.default === true) score += 2;
+    if (NOVELTY_VOICE_RE.test(tx)) score -= 100;   // 노벨티·로봇 음성은 TTS 폴백에서도 절대 자동 선택되지 않게
     return score;
   }
   function voiceQuality(v) {
@@ -1894,7 +1898,7 @@ body{
     var vs = voiceList.length ? voiceList : refreshVoices();
     if (!skipSaved) {
       var sv = findVoiceByKey(savedVoiceKey());
-      if (sv) return sv;   // 사용자가 직접 고른 목소리가 1순위
+      if (sv && !isNoveltyVoice(sv)) return sv;   // 사용자가 직접 고른 목소리가 1순위 (노벨티·로봇 음성은 무시)
     }
     var best = null, bestScore = -Infinity;
     for (var i = 0; i < vs.length; i++) {
@@ -1911,7 +1915,7 @@ body{
   }
   function voiceLabelText() {
     var sv = findVoiceByKey(savedVoiceKey());
-    return sv ? shortVoiceName(sv.name) : '자동';
+    return (sv && !isNoveltyVoice(sv)) ? shortVoiceName(sv.name) : '자동';
   }
   function updateVoiceLabel() {
     var el = $('voiceNow'); if (!el) return;
@@ -1919,14 +1923,21 @@ body{
   }
   function englishVoicesSorted() {
     var vs = (voiceList.length ? voiceList : refreshVoices()) || [];
-    var en = [];
-    for (var i = 0; i < vs.length; i++) { if (String(vs[i].lang || '').toLowerCase().indexOf('en') === 0) en.push(vs[i]); }
+    var all = [], en = [];
+    for (var i = 0; i < vs.length; i++) {
+      if (String(vs[i].lang || '').toLowerCase().indexOf('en') !== 0) continue;
+      all.push(vs[i]);
+      if (!isNoveltyVoice(vs[i])) en.push(vs[i]);   // 노벨티·로봇 음성은 선택 목록에서 제외
+    }
+    if (!en.length) en = all;   // 필터 후 남는 영어 목소리가 0개일 때만 원본 목록으로 폴백
     en.sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
     return en;
   }
   function voicePickerRowsHtml() {
     var vs = englishVoicesSorted();
     var saved = savedVoiceKey();
+    var svRow = saved ? findVoiceByKey(saved) : null;
+    if (svRow && isNoveltyVoice(svRow)) saved = '';   // 예전에 골라 둔 노벨티 음성은 무시하고 자동으로
     var autoV = bestEnVoice(true);
     var aq = autoV ? voiceQuality(autoV) : null;
     var h = '<button class="vrow' + (!saved ? ' on' : '') + '" data-act="voice-set" data-v="">' +
@@ -2016,7 +2027,8 @@ body{
   }
   function speakTap(btn, text) { var d = speak(text); if (btn) pulseSpk(btn, d); return d; }
 
-  /* ── 단어 AI 음성(Sulafat) MP3 — GitHub Release v-word-audio-1·2, 1,201개(1·2순위) ──
+  /* ── 단어 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/words/*.mp3, 1,201개(1·2순위) ──
+     word_audio_urls.json의 값은 상대 경로 ./audio/words/{id}.mp3 (Content-Type: audio/mpeg, Range 206 정상 → iOS Safari 재생 OK).
      목소리가 ‘자동’이고 매핑에 단어가 있으면 MP3를 먼저 재생한다.
      직접 고른 목소리가 있거나, 매핑에 없거나(3순위·직접 추가), 재생에 실패하면 기존 speak()로 폴백. */
   var WORD_AUDIO = {};
@@ -2042,7 +2054,9 @@ body{
   }
   function playWordAudio(id, opts) {
     opts = opts || {};
-    if (!id || savedVoiceKey()) return false;                 // 목소리를 직접 고른 경우 → 그 목소리(speak) 사용
+    if (!id) return false;
+    var svk = savedVoiceKey();
+    if (svk) { var svv = findVoiceByKey(svk); if (!svv || !isNoveltyVoice(svv)) return false; }   // 목소리를 직접 고른 경우 → 그 목소리(speak) 사용 (노벨티 음성 저장은 무시)
     var url = WORD_AUDIO && WORD_AUDIO[id];
     if (!url) return false;                                   // 3순위·직접 추가 단어 → TTS
     if (waFailUntil[id] && Date.now() < waFailUntil[id]) return false;   // 최근 실패한 단어는 5분간 TTS
@@ -2080,7 +2094,7 @@ body{
     el.onerror = function () { fallback(true); };
     try {
       el.preload = 'auto';
-      el.src = url;
+      el.src = url;   // src 대입만으로 로드 시작(preload='auto') — 필요 없는 el.load()는 부르지 않음
       try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
       el.playbackRate = rate;
       try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
