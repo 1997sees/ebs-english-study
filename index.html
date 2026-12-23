@@ -1491,6 +1491,30 @@ body{
 .a-next{width:100%;margin-top:10px;padding:15px;border-radius:999px;background:var(--ink);color:#FFFDFB;font-size:15px;font-weight:800;box-shadow:0 5px 0 #262321;letter-spacing:-.2px}
 .a-next:active{transform:translateY(3px);box-shadow:0 2px 0 #262321}
 
+/* ── 단어장 관리(추가·수정·삭제·숨긴 단어 복구) ── */
+.ws-pron{font-size:12px;color:var(--ink2);margin-top:3px;font-weight:600}
+.ws-mgr{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ws-mgr button{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);letter-spacing:-.2px}
+.ws-mgr button .ic{width:13px;height:13px}
+.ws-mgr button.danger{color:var(--rose);border-color:#F3C4CA;background:var(--rose2)}
+.bmgr{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.bmgr .ghost.small{padding:7px 11px;border-radius:11px;font-size:11.5px;background:var(--card);border:1px solid var(--line)}
+.bmgr .ghost.small .ic{width:13px;height:13px}
+.bmgr .ghost.danger{color:var(--rose);border-color:#F3C4CA;background:var(--rose2)}
+.bfig .ghost{box-shadow:none;background:var(--card);border:1px solid var(--line)}
+.badgeb{margin-left:6px;font-family:var(--font-ko);font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;font-style:normal}
+.delconfirm{margin-top:10px;padding:11px 12px;border-radius:14px;background:var(--rose2);border:1px solid #F3C4CA}
+.delmsg{font-size:12px;font-weight:700;color:var(--rose-sh);line-height:1.55}
+.delbtns{display:flex;gap:6px;margin-top:8px}
+.delbtns button{font-size:12px;font-weight:800;padding:9px 13px;border-radius:11px;border:0}
+.delbtns .danger.solid{background:var(--rose);color:#fff}
+.delbtns .ghost.small{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:7px}
+.hinfo{min-width:0}
+.hword{font-family:var(--font-en);font-weight:800;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.hmean{font-size:12px;color:var(--ink2);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+#bookHiddenLink{margin:2px 0 10px}
+
 </style>
 </head>
 <body>
@@ -1551,7 +1575,7 @@ body{
         </select>
       </div>
       <button class="linkbtn" id="studyRevLink" data-act="go-review">복습 모드 — 전체 단어를 무작위로 계속 보기 →</button>
-      <button class="linkbtn" id="studyKnownLink" data-act="go-known-manage">외운 단어 관리 →</button>
+      <button class="linkbtn" id="studyKnownLink" data-act="go-known-manage">알겠음 단어 관리 →</button>
     </div>
     <div id="studyBody"></div>
   </section>
@@ -1592,8 +1616,9 @@ body{
     <div class="chips" id="bookChips"></div>
     <div class="filterrow between">
       <span id="bookCount" class="count"></span>
-      <button class="primary small" data-act="add-word-open">＋ 단어 직접 추가</button>
+      <button class="primary small" data-act="add-word-open">+ 단어 추가</button>
     </div>
+    <button class="linkbtn" id="bookHiddenLink" data-act="book-hidden-open">숨긴 단어 관리 (0개) →</button>
     <div id="bookList"></div>
   </section>
 
@@ -1638,7 +1663,7 @@ body{
   var CATS = ['신학·경륜', '삼일신·그리스도', '교회·몸', '영적 생활', '믿음·구원', '성경 동사·표현', '사람·변화', '영단어 370', '빈출 기초', '직접 추가'];
   var GROUP_ORDER = ['RV', 'FTT', 'HWMR', 'HWMR25', 'HV', 'ATWL', 'NGB', 'MS', 'TH26', '370', 'YT', 'Hymns', '빈출 기초', '직접 추가', '기타'];
   var GROUP_LABEL = { RV: '성경 구절', FTT: 'FTT', HWMR: 'HWMR (2026 가을)', HWMR25: 'HWMR 2025 여름', HV: '천상의 이상 3장', ATWL: 'A Time with the Lord', NGB: 'Unique Mind·Walk', MS: 'Ministry Samples', '370': '영단어 370', YT: '참고 영상', Hymns: '찬송', '빈출 기초': '빈출 기초 어휘', '직접 추가': '직접 추가', '기타': '기타' };
-  var STATUS_LABEL = { known: '외움', confused: '헷갈림', unknown: '모름' };
+  var STATUS_LABEL = { known: '알겠음', confused: '모름', unknown: '모름' };
   var TYPE_LABEL = { prayer: ['기도', 'g-rose'], prophesy: ['신언', 'g-blue'], hymn: ['찬송', 'g-green'] };
 
   /* ── 미니멀 SVG 아이콘 (24px · 1.8px stroke · currentColor) ── */
@@ -1666,6 +1691,7 @@ body{
     music: '<path d="M9 18V6.5l9-2V16"/><circle cx="6.8" cy="18" r="2.3"/><circle cx="15.8" cy="16" r="2.3"/>',
     megaphone: '<path d="M4.5 10.5v3l2.5.4V10zM7 10l9.5-4.2v12.4L7 14M18 9.3a4 4 0 0 1 0 5.4"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    trash: '<path d="M4.5 7h15M9.5 7V4.6h5V7M6.6 7l.8 12.2a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.4 7"/><path d="M10 10.6v6.2M14 10.6v6.2"/>',
     chevR: '<path d="M9 5l7 7-7 7"/>',
     chevL: '<path d="M15 5l-7 7 7 7"/>',
     award: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.2L7 21l5-2.6L17 21l-1.5-7.8"/>',
@@ -1691,7 +1717,7 @@ body{
   };
 
   var S = {
-    words: [], passages: [], prayers: [], learners: [],
+    words: [], baseWords: [], passages: [], prayers: [], learners: [],
     pMap: {},
     learner: '', today: '', now: '', ready: false,
     tab: 'today',
@@ -1703,8 +1729,8 @@ body{
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
     passGroup: 'all', passSource: 'all', hideKo: false, passSort: 'new',
     prayView: 'both', prayFilter: 'all', blankMode: false, prayShow: {}, blankReveal: {},
-    bookFilter: 'all', bookSearch: '', bookOpen: {},
-    wsWord: null,
+    bookFilter: 'all', bookSearch: '', bookOpen: {}, bookDelConfirmId: null,
+    wsWord: null, wsDelConfirmId: null,
     studyTier: 'all', studySort: 'freq',
     dailyCount: 60, planSeed: 0, enjoyDraft: '', listenRate: 0.95,
     sfxOn: true, activityMap: {}, srWhy: '',
@@ -2360,9 +2386,10 @@ body{
   }
 
   function onData(d, isRefresh) {
-    S.words = (d.words || []).filter(function (w) { return w && w.id && w.word; });
-    S.words.forEach(function (w) { w.freq = Number(w.freq) || 0; w.tier = Number(w.tier) || 3; w.source = stripRV(w.source); });
-    S.top300 = null; S.todayIdSet = null;
+    S.baseWords = (d.words || []).filter(function (w) { return w && w.id && w.word; });
+    S.baseWords.forEach(function (w) { w.freq = Number(w.freq) || 0; w.tier = Number(w.tier) || 3; w.source = stripRV(w.source); });
+    wordStoreLoad();
+    applyWordStore();   // 기기에 저장한 직접 추가·수정·숨김을 시트 원본 위에 반영한다
     S.passages = (d.passages || []).filter(function (p) { return p && p.id; });
     S.passages.forEach(function (p) { p.source = stripRV(p.source); });
     S.prayers = (d.prayers || []).filter(function (p) { return p && p.id; });
@@ -2493,12 +2520,12 @@ body{
   function renderStudyChips() {
     var tw = todayPlanWords();
     var dueN = dueWords().length;
-    var defs = [['all', '학습 전체'], ['today', '오늘의 단어 (' + tw.length + ')' + (S.todayDone ? ' ✓' : '')], ['due', '오늘 복습' + (dueN ? ' (' + dueN + ')' : '')], ['un', '미학습'], ['conf', '헷갈림'], ['fav', '즐겨찾기']];
+    var defs = [['all', '학습 전체'], ['today', '오늘의 단어 (' + tw.length + ')' + (S.todayDone ? ' ✓' : '')], ['due', '오늘 복습' + (dueN ? ' (' + dueN + ')' : '')], ['un', '미학습'], ['conf', '모름'], ['fav', '즐겨찾기']];
     $('studyChips').innerHTML = defs.map(function (d) {
       return '<button class="chip' + (S.studyFilter === d[0] ? ' on' : '') + '" data-act="study-filter" data-f="' + d[0] + '">' + d[1] + '</button>';
     }).join('');
     var kl = $('studyKnownLink');
-    if (kl) { var kn = 0; S.words.forEach(function (w) { if (statusOf(w.id) === 'known') kn++; }); kl.textContent = '외운 단어 관리 (' + kn + '개) →'; }
+    if (kl) { var kn = 0; S.words.forEach(function (w) { if (statusOf(w.id) === 'known') kn++; }); kl.textContent = '알겠음 단어 관리 (' + kn + '개) →'; }
     renderStudyTierChips();
     var ss = $('studySort'); if (ss) ss.value = S.studySort;
     syncShuffleBtn();
@@ -2536,7 +2563,7 @@ body{
     if (S.studyMode === 'card') {
       pool = pool.filter(function (w) {
         var st = statusOf(w.id), fv = isFav(w.id);
-        if (st === 'known') return false;   // 외웠음(마스터) 단어는 다시 안 나온다
+        if (st === 'known') return false;   // 알겠음(마스터) 단어는 다시 안 나온다
         if (S.studyFilter === 'due') return isDueWord(w);
         if (S.studyFilter === 'today') {
           if (!isTodayWord(w)) return false;
@@ -2544,7 +2571,7 @@ body{
           return true;
         }
         if (S.studyFilter === 'un') return st === '';
-        if (S.studyFilter === 'conf') return st === 'confused';
+        if (S.studyFilter === 'conf') return st === 'confused' || st === 'unknown';   // UI의 ‘모름’ — 저장값 confused·unknown 둘 다
         if (S.studyFilter === 'fav') return fv;
         return true;
       });
@@ -2659,7 +2686,7 @@ body{
     if (!S.studyList.length) {
       var emptyMsg = '이 조건에 맞는 단어가 없어요.<br>필터를 바꿔 보세요.';
       if (S.studyFilter === 'all' || S.studyFilter === 'un' || S.studyFilter === 'today' || S.studyFilter === 'fav') {
-        emptyMsg = '학습할 단어가 없어요.<br>외웠음으로 표시한 단어는 다시 나오지 않아요.<br>‘단어장 → 외움’에서 다시 볼 수 있어요.';
+        emptyMsg = '학습할 단어가 없어요.<br>알겠음으로 표시한 단어는 다시 나오지 않아요.<br>‘단어장 → 알겠음’에서 다시 볼 수 있어요.';
       }
       box.innerHTML = '<div class="card empty">' + emptyMsg + '</div>';
       return;
@@ -2797,9 +2824,8 @@ body{
       '<div class="td-title">오늘의 단어 ' + total + '개 학습 끝!</div>' +
       '<div class="td-sub">' + esc(fmtDateKo(dateStr)) + ' · ' + esc(S.learner) + ' 님 — 오늘 몫을 끝까지 다 봤어요.</div>' +
       '<div class="td-stats">' +
-        '<div class="td-stat"><b>' + known + '</b><span>외움</span></div>' +
-        '<div class="td-stat"><b>' + confused + '</b><span>헷갈림</span></div>' +
-        '<div class="td-stat"><b>' + unknown + '</b><span>모름</span></div>' +
+        '<div class="td-stat"><b>' + known + '</b><span>알겠음</span></div>' +
+        '<div class="td-stat"><b>' + wrong + '</b><span>모름</span></div>' +
         '<div class="td-stat"><b>' + none + '</b><span>아직</span></div>' +
       '</div>' +
       '<div class="td-prog">오늘 진도 <b>' + doneN + ' / ' + PLAN_KEYS.length + '</b> 완료' + (planDone(dateStr, 'words') ? ' · 단어 항목 ✓ 반영됨' : '') + '</div>' +
@@ -2840,12 +2866,12 @@ body{
 
   function quizPool() {
     var pool = S.words.filter(function (w) {
-      if (statusOf(w.id) === 'known') return false;   // 외웠음(마스터) 단어는 퀴즈에도 다시 안 나온다
+      if (statusOf(w.id) === 'known') return false;   // 알겠음(마스터) 단어는 퀴즈에도 다시 안 나온다
       return S.studySource === 'all' || srcGroup(w.source) === S.studySource;
     });
     if (S.studyFilter === 'today') pool = pool.filter(isTodayWord);
     if (S.studyFilter === 'due') pool = pool.filter(isDueWord);
-    if (S.studyFilter === 'conf') pool = pool.filter(function (w) { return statusOf(w.id) === 'confused'; });
+    if (S.studyFilter === 'conf') pool = pool.filter(function (w) { return statusOf(w.id) === 'confused' || statusOf(w.id) === 'unknown'; });
     if (S.studyFilter === 'un') pool = pool.filter(function (w) { return statusOf(w.id) === ''; });
     if (S.studyFilter === 'fav') pool = pool.filter(function (w) { return isFav(w.id); });
     return pool;
@@ -3621,6 +3647,7 @@ body{
     for (var i = 0; i < S.words.length; i++) { if (String(S.words[i].word).toLowerCase() === k) { w = S.words[i]; break; } }
     if (!w) { toast('이 표현은 단어장에 아직 없어요'); return; }
     S.wsWord = w;
+    S.wsDelConfirmId = null;
     renderWordPopup();
     $('wordSheet').hidden = false;
   }
@@ -3628,17 +3655,24 @@ body{
   function renderWordPopup() {
     var w = S.wsWord; if (!w) return;
     var st = statusOf(w.id), fav = isFav(w.id);
+    var stUnknown = (st === 'unknown' || st === 'confused');
+    var custom = isCustomWordId(w.id);
     var html = '<div class="sheethead"><h2>단어 의미</h2><button class="xbtn" data-act="ws-close" aria-label="닫기">' + ic('x') + '</button></div>' +
       '<div class="ws-word">' + esc(w.word) + '</div><div class="ws-pos">' + esc(w.pos || '') + '</div>' +
+      (w.pron ? '<div class="ws-pron">발음 · ' + esc(w.pron) + '</div>' : '') +
       '<div class="ws-mean">' + esc(w.meaning_ko) + '</div>' +
-      '<div class="ws-meta">출처 · ' + esc(w.source || '') + (w.category ? ' · ' + esc(w.category) : '') + '</div>' +
+      '<div class="ws-meta">출처 · ' + esc(w.source || '') + (w.category && w.category !== w.source ? ' · ' + esc(w.category) : '') + (custom ? ' · 내가 추가' : (w.edited ? ' · 이 기기에서 수정됨' : '')) + '</div>' +
       '<div class="ws-btnrow">' +
       '<button data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '발음 듣기</button>' +
       '<button class="' + (fav ? 'on' : '') + '" data-act="ws-star" data-id="' + esc(w.id) + '">' + ic('star') + (fav ? '즐겨찾기됨' : '즐겨찾기') + '</button>' +
-      '<button class="b0' + (st === 'unknown' ? ' on' : '') + '" data-act="ws-rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
-      '<button class="b1' + (st === 'confused' ? ' on' : '') + '" data-act="ws-rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
-      '<button class="b2' + (st === 'known' ? ' on' : '') + '" data-act="ws-rate" data-st="known" data-id="' + esc(w.id) + '">외움</button>' +
+      '<button class="b0' + (stUnknown ? ' on' : '') + '" data-act="ws-rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
+      '<button class="b2' + (st === 'known' ? ' on' : '') + '" data-act="ws-rate" data-st="known" data-id="' + esc(w.id) + '">알겠음</button>' +
       '</div>' +
+      '<div class="ws-mgr">' +
+      '<button data-act="ws-edit" data-id="' + esc(w.id) + '">' + ic('pen') + '수정</button>' +
+      '<button class="danger" data-act="ws-del" data-id="' + esc(w.id) + '">' + ic('trash') + '삭제</button>' +
+      '</div>' +
+      (S.wsDelConfirmId === w.id ? bookDeleteConfirmHtml(w, 'ws') : '') +
       (w.example_en ? '<div class="fex"><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</div>' : '') +
       '<div style="margin-top:12px;font-size:12px;color:var(--ink2)">별 아이콘을 누르면 이 학습자의 단어장 즐겨찾기에 저장됩니다.</div>';
     $('wordSheetBox').innerHTML = html;
@@ -3716,10 +3750,236 @@ body{
   }
 
   /* ───────── 탭4: 내 단어장 ───────── */
+  /* 로컬 단어장 관리 — 직접 추가(ew_custom_words_v1) · 수정(ew_word_overrides_v1) · 숨김(ew_hidden_words_v1)
+     구글 시트 원본 행은 건드리지 않고 이 기기의 localStorage에만 저장한다.
+     학습 상태 저장값(known / confused / unknown / '')은 기존 기록·시트 호환을 위해 그대로 두고, 화면 표기만 모름 / 알겠음으로 통일한다. */
+  var CUSTOM_WORDS_KEY = 'ew_custom_words_v1';
+  var WORD_OVERRIDES_KEY = 'ew_word_overrides_v1';
+  var HIDDEN_WORDS_KEY = 'ew_hidden_words_v1';
+  var CUSTOM_WORD_SOURCE = '직접 추가';
+  var WORD_FIELDS = ['word', 'pos', 'meaning_ko', 'pron', 'example_en', 'example_ko'];
+  var wordStore = { custom: [], overrides: {}, hidden: [] };
+
+  function readJsonStore(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return (v === null || v === undefined) ? fallback : v; } catch (e) { return fallback; }
+  }
+  function writeJsonStore(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { toast('이 기기에 저장하지 못했어요. 저장 공간을 확인해 주세요.'); return false; }
+  }
+  function wordStoreLoad() {
+    var c = readJsonStore(CUSTOM_WORDS_KEY, []);
+    wordStore.custom = Array.isArray(c) ? c.filter(function (w) { return w && w.id && w.word; }) : [];
+    var o = readJsonStore(WORD_OVERRIDES_KEY, {});
+    wordStore.overrides = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    var h = readJsonStore(HIDDEN_WORDS_KEY, []);
+    wordStore.hidden = Array.isArray(h) ? h.filter(function (x) { return typeof x === 'string' && x; }) : [];
+  }
+  function isCustomWordId(id) { return /^cw_/.test(String(id || '')); }
+  function isHiddenWordId(id) { return wordStore.hidden.indexOf(String(id)) >= 0; }
+  function wordByIdAll(id) {
+    for (var i = 0; i < S.words.length; i++) if (S.words[i].id === id) return S.words[i];
+    for (var j = 0; j < wordStore.custom.length; j++) if (wordStore.custom[j].id === id) return wordStore.custom[j];
+    var base = S.baseWords || [];
+    for (var k = 0; k < base.length; k++) if (base[k].id === id) return base[k];
+    return null;
+  }
+  /* 시트 원본(S.baseWords) + 직접 추가 + 수정본 − 숨김 → S.words */
+  function applyWordStore() {
+    var base = (S.baseWords || []).map(function (w) {
+      var o = wordStore.overrides && wordStore.overrides[w.id];
+      if (!o) return w;
+      var m = {};
+      for (var k in w) if (Object.prototype.hasOwnProperty.call(w, k)) m[k] = w[k];
+      WORD_FIELDS.forEach(function (f) { if (o[f] !== undefined) m[f] = o[f]; });
+      m.edited = true;
+      return m;
+    });
+    var custom = wordStore.custom.map(function (w) {
+      return { id: w.id, word: w.word, pos: w.pos || '', meaning_ko: w.meaning_ko || '', pron: w.pron || '', example_en: w.example_en || '', example_ko: w.example_ko || '', source: CUSTOM_WORD_SOURCE, category: CUSTOM_WORD_SOURCE, tier: 2, freq: 0, custom: true };
+    });
+    S.words = base.concat(custom).filter(function (w) { return !isHiddenWordId(w.id); });
+    S.top300 = null; S.todayIdSet = null;
+  }
+  function refreshWordStoreViews() {
+    applyWordStore();
+    if (S.wsWord) S.wsWord = wordById(S.wsWord.id) || null;
+    renderStudySourceSel();
+    rebuildStudyList();
+    renderStudyChips();
+    renderToday();
+    renderBookChips();
+    renderBook();
+    renderStats();
+    if (S.tab === 'study') renderStudy();
+    updateBookHiddenLink();
+  }
+  function updateBookHiddenLink() {
+    var el = $('bookHiddenLink');
+    if (el) el.textContent = '숨긴 단어 관리 (' + wordStore.hidden.length + '개) →';
+  }
+
+  /* 추가·수정 폼 (같은 폼을 쓴다) — 영단어·한글 뜻 필수, 품사·발음·예문은 선택 */
+  function wordFormHtml(w, opts) {
+    var v = function (k) { return esc(w && w[k] ? w[k] : ''); };
+    return '<div class="field"><label>영단어 <span class="req">*</span></label><input id="fwWord" type="text" placeholder="예: enjoyment" value="' + v('word') + '" autocomplete="off" autocapitalize="off"></div>' +
+      '<div class="field"><label>한글 뜻 <span class="req">*</span></label><input id="fwMean" type="text" placeholder="예: 누림, 즐김" value="' + v('meaning_ko') + '"></div>' +
+      '<div class="formrow"><div class="field"><label>품사 (선택)</label><input id="fwPos" type="text" placeholder="n. / v. / adj." value="' + v('pos') + '"></div>' +
+      '<div class="field"><label>발음 (선택)</label><input id="fwPron" type="text" placeholder="예: 인조이먼트" value="' + v('pron') + '"></div></div>' +
+      '<div class="field"><label>예문 영어 (선택)</label><textarea id="fwExEn" placeholder="예문을 적어 보세요">' + v('example_en') + '</textarea></div>' +
+      '<div class="field"><label>예문 한글 (선택)</label><textarea id="fwExKo" placeholder="예문의 한글 뜻">' + v('example_ko') + '</textarea></div>' +
+      '<div class="formerr" id="fErr"></div>' +
+      '<button class="primary" style="width:100%;padding:12px" data-act="' + opts.act + '"' + (opts.id ? ' data-id="' + esc(opts.id) + '"' : '') + '>' + opts.btnLabel + '</button>' +
+      (opts.resetId ? '<button class="linkbtn" style="margin-top:8px" data-act="edit-word-reset" data-id="' + esc(opts.resetId) + '">기본값으로 되돌리기</button>' : '');
+  }
+  function readWordForm() {
+    return {
+      word: ($('fwWord').value || '').trim(),
+      meaning_ko: ($('fwMean').value || '').trim(),
+      pos: ($('fwPos').value || '').trim(),
+      pron: ($('fwPron').value || '').trim(),
+      example_en: ($('fwExEn').value || '').trim(),
+      example_ko: ($('fwExKo').value || '').trim()
+    };
+  }
+  function openAddWord() {
+    S.bookDelConfirmId = null; S.wsDelConfirmId = null;
+    openModal('단어 추가',
+      '<div class="help">이 기기(앱)에만 저장돼요 — 구글 시트는 바뀌지 않아요. 저장하면 단어장·카드·배열·퀴즈·검색에 바로 나타납니다.</div>' +
+      wordFormHtml(null, { act: 'submit-custom-word', btnLabel: '단어장에 추가' }));
+    setTimeout(function () { var el = $('fwWord'); if (el) el.focus(); }, 60);
+  }
+  function openEditWord(id) {
+    var w = wordById(id); if (!w) { toast('단어를 찾지 못했어요'); return; }
+    var isCustom = isCustomWordId(id);
+    var hasOv = !isCustom && !!(wordStore.overrides && wordStore.overrides[id]);
+    openModal(isCustom ? '단어 수정' : '단어 수정 (이 기기에서만)',
+      '<div class="help">' + (isCustom ? '내가 추가한 단어를 고쳐요.' : '구글 시트 원본은 그대로 두고, 이 기기에서 보이는 내용만 바꿔요.') + (hasOv ? ' ‘기본값으로 되돌리기’로 원래 내용으로 돌아갈 수 있어요.' : '') + '</div>' +
+      wordFormHtml(w, { act: 'submit-edit-word', id: id, btnLabel: '수정 저장', resetId: hasOv ? id : '' }));
+    setTimeout(function () { var el = $('fwWord'); if (el) el.focus(); }, 60);
+  }
+  function submitCustomWord() {
+    var f = readWordForm();
+    if (!f.word) { $('fErr').textContent = '영단어를 입력해 주세요.'; return; }
+    if (!f.meaning_ko) { $('fErr').textContent = '한글 뜻을 입력해 주세요.'; return; }
+    var lw = f.word.toLowerCase();
+    for (var i = 0; i < S.words.length; i++) {
+      if (String(S.words[i].word).toLowerCase() === lw) { $('fErr').textContent = '이미 단어장에 있는 단어예요.'; return; }
+    }
+    for (var j = 0; j < wordStore.hidden.length; j++) {
+      var hw = wordByIdAll(wordStore.hidden[j]);
+      if (hw && String(hw.word).toLowerCase() === lw) { $('fErr').textContent = '숨긴 단어에 있어요 — ‘숨긴 단어 관리’에서 먼저 복구해 주세요.'; return; }
+    }
+    var id = 'cw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    wordStore.custom.push({ id: id, word: f.word, meaning_ko: f.meaning_ko, pos: f.pos, pron: f.pron, example_en: f.example_en, example_ko: f.example_ko, source: CUSTOM_WORD_SOURCE, createdAt: S.now || S.today || '' });
+    if (!writeJsonStore(CUSTOM_WORDS_KEY, wordStore.custom)) { wordStore.custom.pop(); return; }
+    closeModal();
+    S.bookFilter = 'all'; S.bookSearch = ''; var bs = $('bookSearch'); if (bs) bs.value = '';
+    refreshWordStoreViews();
+    toast('단어장에 추가했어요');
+  }
+  function submitEditWord(id) {
+    var f = readWordForm();
+    if (!f.word) { $('fErr').textContent = '영단어를 입력해 주세요.'; return; }
+    if (!f.meaning_ko) { $('fErr').textContent = '한글 뜻을 입력해 주세요.'; return; }
+    var lw = f.word.toLowerCase();
+    for (var i = 0; i < S.words.length; i++) {
+      if (S.words[i].id !== id && String(S.words[i].word).toLowerCase() === lw) { $('fErr').textContent = '같은 영단어가 이미 단어장에 있어요.'; return; }
+    }
+    if (isCustomWordId(id)) {
+      var rec = null;
+      for (var j = 0; j < wordStore.custom.length; j++) if (wordStore.custom[j].id === id) rec = wordStore.custom[j];
+      if (!rec) { $('fErr').textContent = '단어를 찾지 못했어요.'; return; }
+      var prev = {}; WORD_FIELDS.forEach(function (k) { prev[k] = rec[k]; });
+      WORD_FIELDS.forEach(function (k) { rec[k] = f[k]; });
+      if (!writeJsonStore(CUSTOM_WORDS_KEY, wordStore.custom)) { WORD_FIELDS.forEach(function (k) { rec[k] = prev[k]; }); return; }
+    } else {
+      wordStore.overrides[id] = f;
+      if (!writeJsonStore(WORD_OVERRIDES_KEY, wordStore.overrides)) { delete wordStore.overrides[id]; return; }
+    }
+    closeModal();
+    refreshWordStoreViews();
+    if (S.wsWord && S.wsWord.id === id) renderWordPopup();
+    toast('단어를 수정했어요');
+  }
+  function resetWordOverride(id) {
+    if (!wordStore.overrides || !wordStore.overrides[id]) { closeModal(); return; }
+    delete wordStore.overrides[id];
+    if (!writeJsonStore(WORD_OVERRIDES_KEY, wordStore.overrides)) return;
+    closeModal();
+    refreshWordStoreViews();
+    if (S.wsWord && S.wsWord.id === id) renderWordPopup();
+    toast('기본 내용으로 되돌렸어요');
+  }
+  /* 2단계 확인 — confirm() 대신 인라인 확인 시트 */
+  function bookDeleteConfirmHtml(w, ctx) {
+    var custom = isCustomWordId(w.id);
+    return '<div class="delconfirm">' +
+      '<div class="delmsg">' + (custom ? '이 단어를 단어장에서 완전히 삭제할까요?' : '단어장에서 숨길까요? 구글 시트 원본은 그대로이고, ‘숨긴 단어 관리’에서 언제든 복구할 수 있어요.') + '</div>' +
+      '<div class="delbtns">' +
+      '<button class="danger solid" data-act="' + ctx + '-del-yes" data-id="' + esc(w.id) + '">' + (custom ? '삭제' : '숨기기') + '</button>' +
+      '<button class="ghost small" data-act="' + ctx + '-del-no" data-id="' + esc(w.id) + '">취소</button>' +
+      '</div></div>';
+  }
+  function deleteWordById(id) {
+    if (!id) return;
+    var custom = isCustomWordId(id);
+    if (custom) {
+      var before = wordStore.custom.slice();
+      wordStore.custom = wordStore.custom.filter(function (w) { return w.id !== id; });
+      if (!writeJsonStore(CUSTOM_WORDS_KEY, wordStore.custom)) { wordStore.custom = before; return; }
+      toast('단어를 삭제했어요');
+    } else {
+      if (wordStore.hidden.indexOf(id) < 0) wordStore.hidden.push(id);
+      if (!writeJsonStore(HIDDEN_WORDS_KEY, wordStore.hidden)) { wordStore.hidden.pop(); return; }
+      toast('단어장에서 숨겼어요 — ‘숨긴 단어 관리’에서 복구할 수 있어요');
+    }
+    S.wsDelConfirmId = null; S.bookDelConfirmId = null;
+    if (S.bookOpen[id]) delete S.bookOpen[id];
+    if (S.wsWord && S.wsWord.id === id) closeWordSheet();
+    if (S.arr && S.arr.q && S.arr.q.word && S.arr.q.word.id === id) { resetArrange(); renderArrange(); }
+    refreshWordStoreViews();
+  }
+  function restoreWord(id) {
+    var before = wordStore.hidden.slice();
+    wordStore.hidden = wordStore.hidden.filter(function (x) { return x !== id; });
+    if (!writeJsonStore(HIDDEN_WORDS_KEY, wordStore.hidden)) { wordStore.hidden = before; return; }
+    refreshWordStoreViews();
+    rerenderHiddenModal();
+    toast('단어를 복구했어요');
+  }
+  function restoreAllWords() {
+    if (!wordStore.hidden.length) return;
+    wordStore.hidden = [];
+    writeJsonStore(HIDDEN_WORDS_KEY, wordStore.hidden);
+    refreshWordStoreViews();
+    rerenderHiddenModal();
+    toast('숨긴 단어를 모두 복구했어요');
+  }
+  function hiddenWordsHtml() {
+    var h = wordStore.hidden.slice();
+    if (!h.length) return '<div class="card empty">숨긴 단어가 없어요.<br>단어를 숨기면 여기 모여요.</div>';
+    return '<div class="help">숨긴 단어 <b>' + h.length + '개</b> — 단어장·카드·배열·퀴즈에서 빠져 있어요. <b>복구</b>를 누르면 다시 나타나요.</div>' +
+      h.map(function (id) {
+        var w = wordByIdAll(id);
+        return '<div class="hrow"><div class="hinfo"><div class="hword">' + esc(w ? w.word : id) + '</div><div class="hmean">' + esc(w ? (w.meaning_ko || '') : '단어 정보를 찾지 못했어요') + '</div></div>' +
+          '<button class="ghost small" data-act="word-restore" data-id="' + esc(id) + '">복구</button></div>';
+      }).join('') +
+      (h.length > 1 ? '<button class="primary" style="width:100%;margin-top:10px;padding:12px" data-act="word-restore-all">모두 복구</button>' : '');
+  }
+  function openHiddenWords() {
+    S.bookDelConfirmId = null; S.wsDelConfirmId = null;
+    openModal('숨긴 단어 관리', hiddenWordsHtml());
+  }
+  function rerenderHiddenModal() {
+    if (!$('modal').hidden && $('modalTitle').textContent === '숨긴 단어 관리') $('modalBody').innerHTML = hiddenWordsHtml();
+  }
+
   function renderBookChips() {
-    var defs = [['all', '전체'], ['un', '미암기'], ['unknown', '모름'], ['confused', '헷갈림'], ['known', '외움'], ['fav', '즐겨찾기']];
+    var defs = [['all', '전체'], ['un', '미암기'], ['unknown', '모름'], ['known', '알겠음'], ['fav', '즐겨찾기']];
     $('bookChips').innerHTML = defs.map(function (d) {
-      return '<button class="chip' + (S.bookFilter === d[0] ? ' on' : '') + '" data-act="book-filter" data-f="' + d[0] + '">' + d[1] + '</button>';
+      var on = S.bookFilter === d[0] || (d[0] === 'unknown' && S.bookFilter === 'confused');
+      return '<button class="chip' + (on ? ' on' : '') + '" data-act="book-filter" data-f="' + d[0] + '">' + d[1] + '</button>';
     }).join('');
   }
 
@@ -3728,8 +3988,7 @@ body{
     return orderWords(S.words.filter(function (w) {
       var st = statusOf(w.id), fv = isFav(w.id);
       if (S.bookFilter === 'un' && st === 'known') return false;
-      if (S.bookFilter === 'unknown' && st !== 'unknown') return false;
-      if (S.bookFilter === 'confused' && st !== 'confused') return false;
+      if ((S.bookFilter === 'unknown' || S.bookFilter === 'confused') && st !== 'unknown' && st !== 'confused') return false;   // UI ‘모름’ = 저장값 unknown·confused 모두
       if (S.bookFilter === 'known' && st !== 'known') return false;
       if (S.bookFilter === 'fav' && !fv) return false;
       if (q && String(w.word).toLowerCase().indexOf(q) < 0 && String(w.meaning_ko).toLowerCase().indexOf(q) < 0 && String(w.example_en).toLowerCase().indexOf(q) < 0) return false;
@@ -3738,29 +3997,38 @@ body{
   }
 
   function renderBook() {
+    updateBookHiddenLink();
     var list = bookFiltered();
     $('bookCount').textContent = list.length + '개 단어';
-    var bhint = S.bookFilter === 'known' ? '<div class="tip" style="margin:2px 0 10px">‘외웠음’으로 표시한 단어는 학습·퀴즈·복습에 다시 나오지 않아요.<br>다시 학습하려면 단어를 눌러 ‘모름’이나 ‘헷갈림’을 선택하세요.</div>' : '';
+    var bhint = S.bookFilter === 'known' ? '<div class="tip" style="margin:2px 0 10px">‘알겠음’으로 표시한 단어는 학습·퀴즈·복습에 다시 나오지 않아요.<br>다시 학습하려면 단어를 눌러 ‘모름’을 선택하세요.</div>' : '';
     if (!list.length) { $('bookList').innerHTML = bhint + '<div class="card empty">단어가 없어요.</div>'; return; }
     $('bookList').innerHTML = bhint + list.map(function (w) {
       var st = statusOf(w.id), fav = isFav(w.id), open = !!S.bookOpen[w.id];
       var stCls = st ? 'st-' + st : 'st-none';
       var stTxt = st ? STATUS_LABEL[st] : '미학습';
+      var custom = isCustomWordId(w.id);
+      var stUnknown = (st === 'unknown' || st === 'confused');
       var h = '<div class="browwrap' + (open ? ' open' : '') + '">' +
         '<div class="brow" data-act="book-toggle" data-id="' + esc(w.id) + '">' +
-        '<div><div class="bword">' + esc(w.word) + '<small>' + esc(w.pos || '') + '</small></div><div class="bmean">' + esc(w.meaning_ko) + '</div></div>' +
+        '<div><div class="bword">' + esc(w.word) + '<small>' + esc(w.pos || '') + '</small>' + (custom ? '<span class="badgeb">내가 추가</span>' : '') + '</div><div class="bmean">' + esc(w.meaning_ko) + '</div></div>' +
         '<div class="bmeta"><span class="tierb t' + tierOf(w) + '">' + tierOf(w) + '순위</span><span class="st ' + stCls + '">' + stTxt + '</span>' +
         '<button class="star' + (fav ? ' on' : '') + '" data-act="star" data-id="' + esc(w.id) + '" aria-label="즐겨찾기">' + ic('star') + '</button></div></div>';
       if (open) {
         h += '<div class="bdetailbox">' +
           (w.example_en ? '<div class="fex"><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</div>' : '') +
-          '<div class="bsrc">출처 · ' + esc(w.source || '') + (w.category ? ' · ' + esc(w.category) : '') + '</div>' +
+          (w.pron ? '<div class="bsrc">발음 · ' + esc(w.pron) + '</div>' : '') +
+          '<div class="bsrc">출처 · ' + esc(w.source || '') + (w.category && w.category !== w.source ? ' · ' + esc(w.category) : '') + (custom ? ' · 내가 추가' : (w.edited ? ' · 이 기기에서 수정됨' : '')) + '</div>' +
           '<div class="bfig">' +
-          '<button class="r0' + (st === 'unknown' ? ' cur' : '') + '" data-act="rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
-          '<button class="r1' + (st === 'confused' ? ' cur' : '') + '" data-act="rate" data-st="confused" data-id="' + esc(w.id) + '">헷갈림</button>' +
-          '<button class="r2' + (st === 'known' ? ' cur' : '') + '" data-act="rate" data-st="known" data-id="' + esc(w.id) + '">외움</button>' +
+          '<button class="r0' + (stUnknown ? ' cur' : '') + '" data-act="rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
+          '<button class="r2' + (st === 'known' ? ' cur' : '') + '" data-act="rate" data-st="known" data-id="' + esc(w.id) + '">알겠음</button>' +
           '<button class="ghost small" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + ' 발음</button>' +
-          '</div></div>';
+          '</div>' +
+          '<div class="bmgr">' +
+          '<button class="ghost small" data-act="book-edit" data-id="' + esc(w.id) + '">' + ic('pen') + '수정</button>' +
+          '<button class="ghost small danger" data-act="book-del" data-id="' + esc(w.id) + '">' + ic('trash') + '삭제</button>' +
+          '</div>' +
+          (S.bookDelConfirmId === w.id ? bookDeleteConfirmHtml(w, 'book') : '') +
+          '</div>';
       }
       return h + '</div>';
     }).join('');
@@ -3788,11 +4056,10 @@ body{
       '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="var(--green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + (C - dash).toFixed(1) + '"/>' +
       '</svg><div class="rtxt"><div><div class="rpct">' + rate + '%</div><div class="rlab">암기율</div></div></div></div>' +
       '<div class="ringside"><div class="rtitle">' + esc(S.learner) + ' 님의 학습 현황</div>' +
-      '<div class="rdesc">전체 ' + total + '단어 중 <b>' + known + '개</b>를 ‘외움’으로 기록했어요.<br>미학습 ' + (total - studied) + '개 · 출처별 진행도는 아래에서 볼 수 있어요.</div></div></div>' +
+      '<div class="rdesc">전체 ' + total + '단어 중 <b>' + known + '개</b>를 ‘알겠음’으로 기록했어요.<br>미학습 ' + (total - studied) + '개 · 출처별 진행도는 아래에서 볼 수 있어요.</div></div></div>' +
       '<div class="tiles">' +
-      '<div class="tile"><b class="t-known">' + known + '</b><span>외움</span></div>' +
-      '<div class="tile"><b class="t-confused">' + confused + '</b><span>헷갈림</span></div>' +
-      '<div class="tile"><b class="t-unknown">' + unknown + '</b><span>모름</span></div>' +
+      '<div class="tile"><b class="t-known">' + known + '</b><span>알겠음</span></div>' +
+      '<div class="tile"><b class="t-unknown">' + (confused + unknown) + '</b><span>모름</span></div>' +
       '<div class="tile"><b>' + (total - studied) + '</b><span>미학습</span></div>' +
       '</div>' +
       '<div class="kpis">' +
@@ -3805,22 +4072,22 @@ body{
     var bySrc = {};
     S.words.forEach(function (w) {
       var s = w.source || '기타';
-      if (!bySrc[s]) bySrc[s] = { t: 0, k: 0, c: 0, u: 0 };
+      if (!bySrc[s]) bySrc[s] = { t: 0, k: 0, u: 0 };
       bySrc[s].t++;
       var st = statusOf(w.id);
-      if (st === 'known') bySrc[s].k++; else if (st === 'confused') bySrc[s].c++; else if (st === 'unknown') bySrc[s].u++;
+      if (st === 'known') bySrc[s].k++; else if (st === 'confused' || st === 'unknown') bySrc[s].u++;   // confused·unknown 모두 ‘모름’
     });
     var srcs = Object.keys(bySrc).sort(function (a, b) {
       var ga = groupSortIdx(srcGroup(a)), gb = groupSortIdx(srcGroup(b));
       if (ga !== gb) return ga - gb;
       return a.localeCompare(b);
     });
-    h += '<div class="section"><h3>' + ic('layers') + '출처별 진행도</h3><div class="legend"><span><i style="background:var(--green)"></i>외움</span><span><i style="background:var(--amber)"></i>헷갈림</span><span><i style="background:var(--rose)"></i>모름</span><span><i style="background:var(--paper2);border:1px solid var(--line)"></i>미학습</span></div>';
+    h += '<div class="section"><h3>' + ic('layers') + '출처별 진행도</h3><div class="legend"><span><i style="background:var(--green)"></i>알겠음</span><span><i style="background:var(--rose)"></i>모름</span><span><i style="background:var(--paper2);border:1px solid var(--line)"></i>미학습</span></div>';
     srcs.forEach(function (s) {
       var d = bySrc[s];
-      var pk = Math.round(d.k / d.t * 100), pc = Math.round(d.c / d.t * 100), pu = Math.round(d.u / d.t * 100);
-      h += '<div class="srow"><div class="slabel"><span>' + esc(s) + '</span><small>' + d.k + ' / ' + d.t + ' 외움 (' + Math.round(d.k / d.t * 100) + '%)</small></div>' +
-        '<div class="sbar"><i class="k" style="width:' + pk + '%"></i><i class="c" style="width:' + pc + '%"></i><i class="u" style="width:' + pu + '%"></i></div></div>';
+      var pk = Math.round(d.k / d.t * 100), pu = Math.round(d.u / d.t * 100);
+      h += '<div class="srow"><div class="slabel"><span>' + esc(s) + '</span><small>' + d.k + ' / ' + d.t + ' 알겠음 (' + Math.round(d.k / d.t * 100) + '%)</small></div>' +
+        '<div class="sbar"><i class="k" style="width:' + pk + '%"></i><i class="u" style="width:' + pu + '%"></i></div></div>';
     });
     h += '</div>';
 
@@ -3846,7 +4113,7 @@ body{
       S.prayers.filter(function (x) { return x.source === '직접 추가'; }).length + '개</div></div>';
 
     h += '<div class="section"><h3>' + ic('cards') + '기본 동사 · 구동사</h3><div class="rdesc" style="font-size:13px;color:var(--ink2);line-height:1.6">' +
-      '전체 ' + (S.phrasals || []).length + '개 중 <b>' + pvCounts().known + '개</b>를 ‘외움’으로 기록했어요 · 헷갈림 ' + pvCounts().confused + ' · 모름 ' + pvCounts().unknown + ' · 미학습 ' + pvCounts().none +
+      '전체 ' + (S.phrasals || []).length + '개 중 <b>' + pvCounts().known + '개</b>를 ‘알겠음’으로 기록했어요 · 모름 ' + (pvCounts().confused + pvCounts().unknown) + ' · 미학습 ' + pvCounts().none +
       '<br><button class="ghost small" data-act="go-phrasal" style="margin-top:9px">구동사 학습으로 가기 →</button></div></div>';
 
     $('statsBody').innerHTML = h;
@@ -4662,7 +4929,7 @@ body{
       S.rev.flash = null;
       if (!S.rev.active || S.rev.queue[0] !== wid) return;
       revAdvance(wid, 'known');
-      toast('외웠어요! 이 단어는 다시 안 나와요');
+      toast('알겠어요! 이 단어는 다시 안 나와요');
     }, CARD_FLASH_MS);
   }
   function revJudge(wid, st) {   // 복습 카드 첫 화면 — 뜻 보기 전에 헷갈림 / 외웠음
@@ -4723,9 +4990,9 @@ body{
     var knownN = 0; S.words.forEach(function (w) { if (statusOf(w.id) === 'known') knownN++; });
     box.innerHTML = '<div class="section rev-setup">' +
       '<h3>' + ic('repeat') + '복습 모드</h3>' +
-      '<div class="rdesc">전체 단어를 <b>무작위로 섞어</b> 계속 보여 줍니다. <b>외웠음</b>으로 표시한 단어는 다시 나오지 않고, <b>모름·헷갈림</b>으로 표시한 단어는 대기줄 맨 뒤로 돌아가 끝없이 반복돼요. 한 바퀴를 다 돌면 다시 섞어 새 바퀴를 시작해요.</div>' +
+      '<div class="rdesc">전체 단어를 <b>무작위로 섞어</b> 계속 보여 줍니다. <b>알겠음</b>으로 표시한 단어는 다시 나오지 않고, <b>모름</b>으로 표시한 단어는 대기줄 맨 뒤로 돌아가 끝없이 반복돼요. 한 바퀴를 다 돌면 다시 섞어 새 바퀴를 시작해요.</div>' +
       '<div class="field" style="margin-top:12px"><label>출처 필터</label><select id="revSource" class="sel" style="width:100%">' + revSourceOptions() + '</select></div>' +
-      '<div class="rev-poolinfo">복습 대상 <b>' + pool.length + '개</b><br>헷갈림 ' + counts.confused + ' · 모름 ' + counts.unknown + ' · 미학습 ' + counts.none + (knownN ? '<br>외운 단어 ' + knownN + '개는 제외했어요' : '') + '</div>' +
+      '<div class="rev-poolinfo">복습 대상 <b>' + pool.length + '개</b><br>모름 ' + (counts.confused + counts.unknown) + ' · 미학습 ' + counts.none + (knownN ? '<br>알겠음 단어 ' + knownN + '개는 제외했어요' : '') + '</div>' +
       '<button class="primary rev-startbtn" data-act="rev-start"' + (pool.length ? '' : ' disabled') + '>' + ic('repeat') + '복습 시작</button>' +
       '<div class="tip">문법 연습은 ‘문법’ 탭에서 따로 합니다 — 복습에는 단어만 나옵니다.</div>' +
       '</div>';
@@ -4733,7 +5000,7 @@ body{
   function renderReviewDone(box) {
     box.innerHTML = '<div class="card empty rev-done">' +
       '<div class="rev-done-ico">' + ic('check') + '</div>' +
-      '<p><b>이번 바퀴의 단어를 모두 ‘외웠음’으로 마쳤어요!</b><br>복습 기록은 시트에 저장돼 있어요.</p>' +
+      '<p><b>이번 바퀴의 단어를 모두 ‘알겠음’으로 마쳤어요!</b><br>복습 기록은 시트에 저장돼 있어요.</p>' +
       '<div class="rev-done-btns">' +
       '<button class="primary" data-act="rev-start">전체 다시 시작</button>' +
       '<button class="ghost" data-act="rev-stop">그만두기</button>' +
@@ -4752,8 +5019,7 @@ body{
       '<div class="rev-line"><span>이번 바퀴 <b>' + pos + '</b> / ' + total + '</span><span>남은 장수 <b>' + remaining + '</b>장</span></div>' +
       '<div class="fbar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="rev-pills">' +
-        '<span class="rev-pill rp-unknown">모름 ' + wc.unknown + '</span>' +
-        '<span class="rev-pill rp-confused">헷갈림 ' + wc.confused + '</span>' +
+        '<span class="rev-pill rp-unknown">모름 ' + (wc.unknown + wc.confused) + '</span>' +
         '<span class="rev-pill">' + S.rev.round + '바퀴째</span>' +
       '</div>' +
       '<div class="rev-tools"><button data-act="rev-shuffle">' + ic('shuffle') + ' 다시 섞기</button><button data-act="rev-stop">그만두기</button></div>' +
@@ -4766,13 +5032,13 @@ body{
       '<div><button class="fspeak" data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '발음 듣기</button></div>' + rateChipsHtml();
     if (!S.rev.revealed) {
       if (S.rev.flash && S.rev.flash.id === w.id) {
-        // 외웠음 → 한국어 뜻만 잠깐 스쳐 보여 주고 자동으로 다음 카드로
+        // 알겠음 → 한국어 뜻만 잠깐 스쳐 보여 주고 자동으로 다음 카드로
         h += '<div class="fmeaning fflash" aria-live="polite">' + esc(w.meaning_ko) + '</div>' +
-          '<div class="fflash-note">외웠어요 · 다음 단어로 넘어가요</div>';
+          '<div class="fflash-note">알겠어요 · 다음 단어로 넘어가요</div>';
       } else {
         h += '<div class="jrate">' +
-          '<button class="jr jr-conf" data-act="rev-judge" data-st="confused" data-id="' + esc(w.id) + '">헷갈림<small>뜻 보고 다시 외워요</small></button>' +
-          '<button class="jr jr-known" data-act="rev-judge" data-st="known" data-id="' + esc(w.id) + '">외웠음<small>이제 다시 안 나와요</small></button>' +
+          '<button class="jr jr-conf" data-act="rev-judge" data-st="confused" data-id="' + esc(w.id) + '">모름<small>뜻 보고 다시 외워요</small></button>' +
+          '<button class="jr jr-known" data-act="rev-judge" data-st="known" data-id="' + esc(w.id) + '">알겠음<small>이제 다시 안 나와요</small></button>' +
           '</div>' +
           '<button class="fpeek" data-act="rev-reveal">' + ic('eye') + '뜻만 살짝 보기</button>';
       }
@@ -4781,7 +5047,7 @@ body{
       h += '<div class="fmeaning">' + esc(w.meaning_ko) + '</div><div class="stwrap">' + stChipHtml(w.id) + '</div>' +
         (w.example_en ? '<details class="fex-det"><summary>예문 보기</summary><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</details>' : '') +
         '<button class="primary fnextbig" data-act="rev-next">뜻 확인했어요 · 다음 단어 →</button>' +
-        '<div class="card-nextnote">' + (ratedConf ? '헷갈림으로 저장했어요 · 이 단어는 복습에 다시 나와요' : '아직 저장하지 않았어요 · 다음 카드로 넘어가요') + '</div>';
+        '<div class="card-nextnote">' + (ratedConf ? '모름으로 저장했어요 · 이 단어는 복습에 다시 나와요' : '아직 저장하지 않았어요 · 다음 카드로 넘어가요') + '</div>';
     }
     h += '</div>';
     box.innerHTML = h;
@@ -4862,8 +5128,7 @@ body{
     var f = S.pvFilter;
     if (f === 'none') return list.filter(function (x) { return !pvStatus(x.id); });
     if (f === 'known') return list.filter(function (x) { return pvStatus(x.id) === 'known'; });
-    if (f === 'confused') return list.filter(function (x) { return pvStatus(x.id) === 'confused'; });
-    if (f === 'unknown') return list.filter(function (x) { return pvStatus(x.id) === 'unknown'; });
+    if (f === 'confused' || f === 'unknown') return list.filter(function (x) { var st = pvStatus(x.id); return st === 'confused' || st === 'unknown'; });
     return list;
   }
   function pvCounts() {
@@ -4898,9 +5163,8 @@ body{
         '<div class="row"><button class="spk" data-act="speak-plain" data-t="' + esc(pv.min_en) + '">' + ic('speaker') + '듣기</button>' +
         speakCheckHtml(pv.min_en, pvSpeakKey(pv, 'min'), '신언 따라 말하기') + '</div></div>' +
       '<div class="pvrate">' +
-        '<button class="r0' + (st === 'unknown' ? ' on' : '') + '" data-act="pv-rate" data-id="' + esc(pv.id) + '" data-st="unknown">모름</button>' +
-        '<button class="r1' + (st === 'confused' ? ' on' : '') + '" data-act="pv-rate" data-id="' + esc(pv.id) + '" data-st="confused">헷갈림</button>' +
-        '<button class="r2' + (st === 'known' ? ' on' : '') + '" data-act="pv-rate" data-id="' + esc(pv.id) + '" data-st="known">외움</button>' +
+        '<button class="r0' + ((st === 'unknown' || st === 'confused') ? ' on' : '') + '" data-act="pv-rate" data-id="' + esc(pv.id) + '" data-st="unknown">모름</button>' +
+        '<button class="r2' + (st === 'known' ? ' on' : '') + '" data-act="pv-rate" data-id="' + esc(pv.id) + '" data-st="known">알겠음</button>' +
       '</div></article>';
     return h;
   }
@@ -4949,10 +5213,10 @@ body{
     var c = pvCounts();
     var h = '<div class="section"><h3>' + ic('cards') + '기본 동사 · 구동사 <small>' + c.total + '개</small></h3>' +
       '<div class="rdesc">일상 회화와 말씀·신언 양쪽에서 자주 쓰는 구동사를 <b>핵심 이미지 → 회화 예문 → 말씀·신언 예문</b> 순서로 익혀요. 예문은 <b>듣기</b>와 <b>따라 말하기</b>로 바로 연습할 수 있습니다.</div>' +
-      '<div class="pv-top"><div><b class="t-known">' + c.known + '</b><span>외움</span></div><div><b class="t-confused">' + c.confused + '</b><span>헷갈림</span></div>' +
-      '<div><b class="t-unknown">' + c.unknown + '</b><span>모름</span></div><div><b>' + c.none + '</b><span>미학습</span></div></div>';
+      '<div class="pv-top"><div><b class="t-known">' + c.known + '</b><span>알겠음</span></div>' +
+      '<div><b class="t-unknown">' + (c.confused + c.unknown) + '</b><span>모름</span></div><div><b>' + c.none + '</b><span>미학습</span></div></div>';
     h += '<div class="chips" style="margin-bottom:8px">' +
-      [['all', '전체 ' + c.total], ['none', '미학습 ' + c.none], ['confused', '헷갈림 ' + c.confused], ['known', '외움 ' + c.known]].map(function (f) {
+      [['all', '전체 ' + c.total], ['none', '미학습 ' + c.none], ['confused', '모름 ' + (c.confused + c.unknown)], ['known', '알겠음 ' + c.known]].map(function (f) {
         return '<button class="chip' + (S.pvFilter === f[0] ? ' on' : '') + '" data-act="pv-filter" data-f="' + f[0] + '">' + f[1] + '</button>';
       }).join('') + '</div>';
     h += '<button class="primary" data-act="pv-quiz" style="width:100%">' + ic('pen') + (S.pvQuiz ? '퀴즈 이어 풀기' : '구동사 퀴즈 풀기') + '</button></div>';
@@ -4971,7 +5235,7 @@ body{
     if (z.done) {
       return '<div class="pvquiz"><div class="pvq-top"><span>구동사 퀴즈</span><span>' + z.score + ' / ' + Math.max(0, z.n - 0) + '</span></div>' +
         '<div style="text-align:center;padding:14px 0 4px;font-size:15px;font-weight:800">🎉 구동사 퀴즈 끝!</div>' +
-        '<div class="pvq-fb" style="text-align:center">정답 ' + z.score + '개 · 틀린 것은 ‘모름/헷갈림’으로 표시해 두고 다시 보면 좋아요.</div>' +
+        '<div class="pvq-fb" style="text-align:center">정답 ' + z.score + '개 · 틀린 것은 ‘모름’으로 표시해 두고 다시 보면 좋아요.</div>' +
         '<div style="display:flex;gap:8px;margin-top:12px"><button class="ghost" style="flex:1" data-act="pv-quiz-close">목록으로</button>' +
         '<button class="primary" style="flex:1" data-act="pv-quiz">다시 풀기</button></div></div>';
     }
@@ -5011,7 +5275,7 @@ body{
   function renderGrammar() {
     var box = $('grammarBody'); if (!box) return;
     var sub = '<div class="seg" style="margin-bottom:12px" id="gramSubSeg">' +
-      '<button data-act="gram-sub" data-v="topic" class="' + (S.gramSub === 'topic' ? 'on' : '') + '">' + ic('pen') + '문법 15주제</button>' +
+      '<button data-act="gram-sub" data-v="topic" class="' + (S.gramSub === 'topic' ? 'on' : '') + '">' + ic('pen') + '문법 ' + ((S.grammar && S.grammar.length) || 30) + '주제</button>' +
       '<button data-act="gram-sub" data-v="phrasal" class="' + (S.gramSub === 'phrasal' ? 'on' : '') + '">' + ic('cards') + '구동사·회화동사 ' + (S.phrasals || []).length + '</button></div>';
     if (S.gramSub === 'phrasal') { box.innerHTML = sub + phrasalHtml(); return; }
     if (!S.grammar || !S.grammar.length) { box.innerHTML = sub + '<div class="card empty">문법 데이터를 불러오지 못했어요.</div>'; return; }
@@ -5243,20 +5507,6 @@ body{
     setTimeout(function () { var el = $('fLearner'); if (el) el.focus(); }, 60);
   }
 
-  function openAddWord() {
-    var catOpts = CATS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-    openModal('단어 직접 추가',
-      '<div class="help">저장하면 구글 시트의 <b>words</b> 탭에 바로 기록되고, 모든 학습자의 단어장에 나타나요.</div>' +
-      '<div class="field"><label>영어 단어/표현 <span class="req">*</span></label><input id="fwWord" type="text" placeholder="예: enjoyment"></div>' +
-      '<div class="formrow"><div class="field"><label>품사</label><input id="fwPos" type="text" placeholder="n. / v. / adj."></div>' +
-      '<div class="field"><label>분야</label><select id="fwCat">' + catOpts + '</select></div></div>' +
-      '<div class="field"><label>한글 뜻 <span class="req">*</span></label><input id="fwMean" type="text" placeholder="예: 누림, 즐김"></div>' +
-      '<div class="field"><label>예문 (영어)</label><textarea id="fwExEn" placeholder="실제 말씀이나 예문을 적어 보세요"></textarea></div>' +
-      '<div class="field"><label>예문 뜻 (한글)</label><textarea id="fwExKo" placeholder="예문의 한글 뜻"></textarea></div>' +
-      '<div class="formerr" id="fErr"></div>' +
-      '<button class="primary" style="width:100%;padding:12px" data-act="submit-word">시트에 저장하기</button>');
-  }
-
   function openAddPray() {
     openModal('나의 기도·신언 추가',
       '<div class="help">내가 만든 영어 기도문이나 신언 문장을 구글 시트의 <b>prayers</b> 탭에 저장해요. 저장한 문장은 ‘직접 추가’에서 다시 볼 수 있어요.</div>' +
@@ -5292,32 +5542,6 @@ body{
     }).withFailureHandler(function (err) {
       busy(btn, false); $('fErr').textContent = '저장하지 못했어요: ' + (err && err.message ? err.message : '오류');
     }).addLearner(name);
-  }
-
-  function submitWord(btn) {
-    var w = {
-      word: ($('fwWord').value || '').trim(),
-      pos: ($('fwPos').value || '').trim(),
-      meaning_ko: ($('fwMean').value || '').trim(),
-      category: $('fwCat').value,
-      example_en: ($('fwExEn').value || '').trim(),
-      example_ko: ($('fwExKo').value || '').trim()
-    };
-    if (!w.word) { $('fErr').textContent = '영어 단어/표현을 입력해 주세요.'; return; }
-    if (!w.meaning_ko) { $('fErr').textContent = '한글 뜻을 입력해 주세요.'; return; }
-    busy(btn, true);
-    google.script.run.withSuccessHandler(function (res) {
-      busy(btn, false);
-      if (!res || !res.ok) { $('fErr').textContent = (res && res.error === 'locked') ? '잠시 후 다시 시도해 주세요.' : '저장하지 못했어요.'; return; }
-      S.words.push(res.word);
-      closeModal();
-      S.bookFilter = 'all'; S.bookSearch = ''; $('bookSearch').value = '';
-      renderStudySourceSel(); rebuildStudyList(); renderStudy();
-      renderBookChips(); renderBook(); renderStats();
-      toast('words 시트에 저장했어요 — 이제 단어장에 나타납니다');
-    }).withFailureHandler(function (err) {
-      busy(btn, false); $('fErr').textContent = '저장하지 못했어요: ' + (err && err.message ? err.message : '오류');
-    }).addWord(w);
   }
 
   function submitPray(btn) {
@@ -5529,7 +5753,7 @@ body{
       sfx(pst === 'known' ? 'correct' : 'wrong');
       renderGrammar(); renderStats();
       awardXp(pbefore);
-      toast(pst === 'known' ? '외움으로 기록했어요' : (pst === 'confused' ? '헷갈림으로 기록했어요' : '모름으로 기록했어요'));
+      toast(pst === 'known' ? '알겠음으로 기록했어요' : '모름으로 기록했어요');
       return;
     }
     if (act === 'pv-quiz') { pvQuizStart(); return; }
@@ -5584,6 +5808,10 @@ body{
     if (act === 'ws-close') { closeWordSheet(); return; }
     if (act === 'ws-star') { var w1 = t.getAttribute('data-id'); queueProgress(w1, { favorite: !isFav(w1) }, false); renderWordPopup(); if (S.tab === 'book') renderBook(); if (S.tab === 'study') renderStudy(); renderStats(); return; }
     if (act === 'ws-rate') { rateWord(t.getAttribute('data-id'), t.getAttribute('data-st'), 'sheet'); renderWordPopup(); if (S.tab === 'book') renderBook(); renderStats(); return; }
+    if (act === 'ws-edit') { openEditWord(t.getAttribute('data-id')); return; }
+    if (act === 'ws-del') { S.wsDelConfirmId = t.getAttribute('data-id'); renderWordPopup(); return; }
+    if (act === 'ws-del-no') { S.wsDelConfirmId = null; renderWordPopup(); return; }
+    if (act === 'ws-del-yes') { deleteWordById(t.getAttribute('data-id')); return; }
 
     /* pray */
     if (act === 'pray-filter') { S.prayFilter = t.getAttribute('data-f'); renderPrayChips(); renderPray(); return; }
@@ -5601,17 +5829,26 @@ body{
     if (act === 'add-pray-open') { openAddPray(); return; }
 
     /* book */
-    if (act === 'book-filter') { S.bookFilter = t.getAttribute('data-f'); renderBookChips(); renderBook(); return; }
+    if (act === 'book-filter') { S.bookFilter = t.getAttribute('data-f'); S.bookDelConfirmId = null; renderBookChips(); renderBook(); return; }
     if (act === 'book-toggle') {
       if (e.target.closest('[data-act="star"]')) return;
-      var bid2 = t.getAttribute('data-id'); S.bookOpen[bid2] = !S.bookOpen[bid2]; renderBook(); return;
+      var bid2 = t.getAttribute('data-id'); S.bookOpen[bid2] = !S.bookOpen[bid2]; if (!S.bookOpen[bid2] || S.bookDelConfirmId !== bid2) S.bookDelConfirmId = null; renderBook(); return;
     }
     if (act === 'add-word-open') { openAddWord(); return; }
+    if (act === 'book-hidden-open') { openHiddenWords(); return; }
+    if (act === 'book-edit') { openEditWord(t.getAttribute('data-id')); return; }
+    if (act === 'book-del') { S.bookDelConfirmId = t.getAttribute('data-id'); S.wsDelConfirmId = null; renderBook(); return; }
+    if (act === 'book-del-no') { S.bookDelConfirmId = null; renderBook(); return; }
+    if (act === 'book-del-yes') { deleteWordById(t.getAttribute('data-id')); return; }
+    if (act === 'word-restore') { restoreWord(t.getAttribute('data-id')); return; }
+    if (act === 'word-restore-all') { restoreAllWords(); return; }
 
     /* modal */
     if (act === 'modal-close') { closeModal(); return; }
     if (act === 'submit-learner') { submitLearner(t); return; }
-    if (act === 'submit-word') { submitWord(t); return; }
+    if (act === 'submit-custom-word') { submitCustomWord(); return; }
+    if (act === 'submit-edit-word') { submitEditWord(t.getAttribute('data-id')); return; }
+    if (act === 'edit-word-reset') { resetWordOverride(t.getAttribute('data-id')); return; }
     if (act === 'submit-pray') { submitPray(t); return; }
 
     /* v2 actions */
