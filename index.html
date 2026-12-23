@@ -441,6 +441,7 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .vpickbtn:active{background:var(--paper2)}
 /* 영어 목소리 선택 시트 */
 .vhelp{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:12px;font-weight:500}
+.vhelp.vhelp-note{margin-top:-7px;font-size:11px;color:var(--ink3);margin-bottom:11px}
 .vlist{display:flex;flex-direction:column;gap:7px}
 .vrow{display:flex;align-items:center;gap:6px;width:100%;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:9px 10px 9px 12px;text-align:left}
 .vrow.on{border-color:var(--accent);background:var(--accent-soft)}
@@ -1957,6 +1958,7 @@ body{
     if (!voiceList.length) refreshVoices();
     openModal('영어 음성 선택',
       '<div class="vhelp">듣기에 쓸 영어 목소리예요. 기기에 내려받은 <b>프리미엄·고품질</b> 목소리를 자동으로 먼저 골라요. 직접 고르면 이 기기에 기억해요.</div>' +
+      '<div class="vhelp vhelp-note">‘자동 (고품질 우선)’이면 1·2순위 단어는 자연스러운 AI 목소리(Sulafat)로 재생돼요.</div>' +
       '<div id="voicePickerBody">' + voicePickerRowsHtml() + '</div>');
     S.voicePickerOpen = true;
   }
@@ -2013,6 +2015,79 @@ body{
     spkPulseT = setTimeout(function () { btn.classList.remove('speaking'); }, Math.max(900, dur || 1500));
   }
   function speakTap(btn, text) { var d = speak(text); if (btn) pulseSpk(btn, d); return d; }
+
+  /* ── 단어 AI 음성(Sulafat) MP3 — GitHub Release v-word-audio-1·2, 1,201개(1·2순위) ──
+     목소리가 ‘자동’이고 매핑에 단어가 있으면 MP3를 먼저 재생한다.
+     직접 고른 목소리가 있거나, 매핑에 없거나(3순위·직접 추가), 재생에 실패하면 기존 speak()로 폴백. */
+  var WORD_AUDIO = {};
+  var waEl = null, waSeq = 0, waFailUntil = {}, waTimeout = null;
+  function loadWordAudioMap() {
+    try {
+      fetch('./word_audio_urls.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) { if (m && typeof m === 'object') WORD_AUDIO = m; })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function stopWordAudio() {
+    try { clearTimeout(waTimeout); } catch (e) {}
+    try {
+      if (waEl) {
+        waEl.onplaying = null; waEl.onended = null; waEl.onerror = null;
+        waEl.pause();
+        try { waEl.currentTime = 0; } catch (e) {}
+        waEl = null;
+      }
+    } catch (e) {}
+  }
+  function playWordAudio(id, opts) {
+    opts = opts || {};
+    if (!id || savedVoiceKey()) return false;                 // 목소리를 직접 고른 경우 → 그 목소리(speak) 사용
+    var url = WORD_AUDIO && WORD_AUDIO[id];
+    if (!url) return false;                                   // 3순위·직접 추가 단어 → TTS
+    if (waFailUntil[id] && Date.now() < waFailUntil[id]) return false;   // 최근 실패한 단어는 5분간 TTS
+    if (typeof Audio === 'undefined') return false;
+    stopWordAudio();
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    var seq = ++waSeq, settled = false;
+    var el = new Audio();
+    waEl = el;
+    var rate = opts.rate || S.listenRate || 0.95;
+    var btn = opts.btn || null;
+    function fallback(cacheFail) {
+      if (settled || seq !== waSeq) return;
+      settled = true;
+      try { clearTimeout(waTimeout); } catch (e) {}
+      try { el.onplaying = el.onended = el.onerror = null; el.pause(); } catch (e) {}
+      if (cacheFail) waFailUntil[id] = Date.now() + 300000;   // 5분간 이 단어는 TTS로 폴백
+      var w = wordById(id);
+      if (w) { var d = speak(w.word, { rate: rate }); if (btn) pulseSpk(btn, d); }
+    }
+    el.onplaying = function () {
+      if (seq !== waSeq) return;
+      try { clearTimeout(waTimeout); } catch (e) {}
+      try { el.playbackRate = rate; } catch (e) {}
+      var secs = (isFinite(el.duration) && el.duration > 0) ? el.duration : 1;
+      if (btn) pulseSpk(btn, Math.max(900, Math.round(secs * 1000 / rate) + 120));
+    };
+    el.onended = function () {
+      if (seq !== waSeq) return;
+      if (btn) { try { clearTimeout(spkPulseT); btn.classList.remove('speaking'); } catch (e) {} }
+    };
+    el.onerror = function () { fallback(true); };
+    try {
+      el.preload = 'auto';
+      el.src = url;
+      el.playbackRate = rate;
+      waTimeout = setTimeout(function () { fallback(true); }, 6000);
+      var p = el.play();
+      if (p && p.catch) p.catch(function (err) {
+        // 사용자 제스처 밖 자동 재생 차단은 실패로 기억하지 않고 이번만 TTS로
+        fallback(!(err && err.name === 'NotAllowedError'));
+      });
+    } catch (e) { fallback(true); }
+    return true;
+  }
   function rateChipsHtml() {
     return '<div class="ratewrap"><div class="ratechips"><span>속도</span>' + [0.8, 0.95, 1.1].map(function (r) {
       return '<button class="rchip' + (Math.abs((S.listenRate || 0.95) - r) < 0.02 ? ' on' : '') + '" data-act="rate-set" data-r="' + r + '">' + r + 'x</button>';
@@ -2363,6 +2438,7 @@ body{
   function init() {
     bindEvents();
     refreshVoices();
+    loadWordAudioMap();
     try {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = onVoicesChanged;
@@ -2963,7 +3039,7 @@ body{
     S.quiz.lastOk = false;
     S.quiz.lastType = q ? q.type : '';
     if (q) S.quiz.lastId = q.word.id;
-    if (q && q.type === 'dictation') { try { speak(q.word.word); } catch (e) {} }
+    if (q && q.type === 'dictation') { try { if (!playWordAudio(q.word.id, { rate: S.listenRate })) speak(q.word.word); } catch (e) {} }
   }
 
   function renderQuiz() {
@@ -2994,7 +3070,7 @@ body{
       html += '</div>';
     } else if (q.type === 'dictation') {
       html += '<div class="qtag">' + ic('speaker', 'sm') + ' 단어를 듣고 철자를 입력하세요</div>' +
-        '<div class="spk-row" style="display:flex;justify-content:center;margin:12px 0 4px"><button class="spk big" data-act="quiz-say" data-t="' + esc(w.word) + '">' + ic('speaker') + '다시 듣기</button></div>' +
+        '<div class="spk-row" style="display:flex;justify-content:center;margin:12px 0 4px"><button class="spk big" data-act="quiz-say" data-t="' + esc(w.word) + '" data-id="' + esc(w.id) + '">' + ic('speaker') + '다시 듣기</button></div>' +
         '<div class="qinput-row"><input id="quizInput" class="qinput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="듣고 쓴 단어" value="' + esc(S.quiz.typed || '') + '"' + (S.quiz.answered ? ' disabled' : '') + '>' +
         (S.quiz.answered ? '' : '<button class="primary qsubmit" data-act="quiz-submit">확인</button>') + '</div>' +
         '<div class="qhint">힌트: ' + esc(w.pos || '단어') + ' · ' + String(w.word || '').replace(/[a-zA-Z]/g, '·') + '</div>';
@@ -5728,7 +5804,7 @@ body{
     if (act === 'sr-go') { srGo(t.getAttribute('data-t') || '', t.getAttribute('data-key') || ''); return; }
     if (act === 'sr-manual-fallback') { var smfEl = $('srBox'); if (smfEl) smfEl.innerHTML = srFallbackHtml(t.getAttribute('data-t') || '', t.getAttribute('data-key') || '', ''); return; }
     if (act === 'say-manual') { var smk = t.getAttribute('data-key') || '', smt = t.getAttribute('data-t') || ''; var sbefore = xpNow(); var won = !sayDone(smk); saySet(smk, won); if (won) { actAdd('speak_ok', 1); sfx('correct'); } awardXp(sbefore); var smEl = $('srBox'); if (smEl) smEl.innerHTML = srFallbackHtml(smt, smk, ''); return; }
-    if (act === 'quiz-say') { if (t.getAttribute('data-t')) { try { speakTap(t, t.getAttribute('data-t')); } catch (e) {} } return; }
+    if (act === 'quiz-say') { var qwid = t.getAttribute('data-id'); if (qwid && playWordAudio(qwid, { rate: S.listenRate, btn: t })) return; if (t.getAttribute('data-t')) { try { speakTap(t, t.getAttribute('data-t')); } catch (e) {} } return; }
     if (act === 'quiz-submit') { submitQuizText(); return; }
     if (act === 'quiz-tok') { var qti = parseInt(t.getAttribute('data-i'), 10); var qq0 = S.quiz.q; if (!qq0 || S.quiz.answered || qq0.type !== 'arrange') return; var qarr = S.quiz.chosenArr || []; if (qarr.indexOf(qti) >= 0) return; qarr.push(qti); S.quiz.chosenArr = qarr; if (qarr.length >= qq0.order.length) submitQuizArrange(); else renderQuiz(); return; }
     if (act === 'quiz-tok-reset') { S.quiz.chosenArr = []; renderQuiz(); return; }
@@ -5784,7 +5860,7 @@ body{
       if (S.wsWord) renderWordPopup();
       return;
     }
-    if (act === 'speak-word') { var sw = wordById(t.getAttribute('data-id')); if (sw) speakTap(t, sw.word); return; }
+    if (act === 'speak-word') { var sw = wordById(t.getAttribute('data-id')); if (sw) { if (!playWordAudio(sw.id, { rate: S.listenRate, btn: t })) speakTap(t, sw.word); } return; }
     if (act === 'quiz-opt') { answerQuiz(parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'quiz-next') { if (S.studyFilter === 'today' && S.quiz.total >= S.dailyCount) { S.quiz.done = true; var qd = S.today || ''; if (qd && !planDone(qd, 'words')) queueProgress(planId(qd, 'words'), { status: 'known' }, true); renderToday(); renderStats(); renderChipsSafe(); renderQuiz(); toast('🎉 오늘의 단어 ' + S.dailyCount + '개 퀴즈 끝!'); return; } newQuizQuestion(); renderQuiz(); return; }
     if (act === 'quiz-restart') { resetQuiz(); renderQuiz(); return; }
