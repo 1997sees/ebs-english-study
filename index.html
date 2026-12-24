@@ -2268,9 +2268,9 @@ body{
     } catch (e) { fallback(true); }
     return true;
   }
-  /* ── 말씀 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/passages/{id}.mp3, 155개(성경 구절 p080~p154 · p169~p198 · p381~p430) ──
+  /* ── 말씀 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/passages/{id}.mp3, 709개(성경 155 + 사역 말씀 554 전체) ──
      passage_audio_urls.json의 값은 상대 경로 ./audio/passages/{id}.mp3 (Content-Type: audio/mp3, Range 206 정상, attachment 헤더 없음).
-     말씀 카드의 듣기 버튼은 MP3를 먼저 재생하고, 매핑에 없는 구절(p001~p079·p155~p168·p199~ 등)이나 재생에 실패하면 기존 speak()로 폴백한다. */
+     말씀 카드의 듣기 버튼은 MP3를 먼저 재생하고, 매핑에 없는 구절(직접 추가 등)이나 재생에 실패하면 기존 speak()로 폴백한다. */
   var PASSAGE_AUDIO = {};
   var psaEl = null, psaSeq = 0, psaFailUntil = {}, psaTimeout = null;
   function loadPassageAudioMap() {
