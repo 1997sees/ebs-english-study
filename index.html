@@ -1591,6 +1591,21 @@ body{
 .cv-blank{display:inline-block;font-family:var(--font-en);font-size:13px;font-weight:800;color:#B84C3C;background:#FCE9E3;border-radius:8px;padding:1px 8px;margin:0 2px;vertical-align:baseline;line-height:1.5;border:1px dashed #E9B8AE}
 .cv-blank.open{background:#FBDDD2;border-style:solid}
 
+/* ════════════════════════════════════════════════════════════════
+   2026-12-25 — 단행본 말씀 필사 체크 · 어제 모름 단어 다시 보기
+   ════════════════════════════════════════════════════════════════ */
+.copy-chk{display:inline-flex;align-items:center;gap:5px;border:0;background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;line-height:1.25;box-shadow:var(--shadow-sm);transition:transform .08s}
+.copy-chk:active{transform:scale(.95)}
+.copy-chk .cbox{width:14px;height:14px;border-radius:5px;border:1.6px solid var(--ink3);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto}
+.copy-chk .cbox .ic{width:10px;height:10px;stroke-width:3;color:#FFFDFB}
+.copy-chk.on{background:var(--green2);color:var(--green-sh);box-shadow:none}
+.copy-chk.on .cbox{background:var(--green);border-color:var(--green)}
+.copy-tally{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:-2px 2px 10px;font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:-.1px}
+.copy-tally b{color:var(--accent);font-weight:800}
+.copy-tally .ghost.small{padding:6px 11px;border-radius:999px;font-size:11px;box-shadow:none;background:var(--paper2)}
+.copy-tally .ghost.small.on{background:var(--accent-soft);color:var(--accent)}
+.fx-revchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:-.2px;padding:4px 10px;border-radius:999px;background:var(--rose2);color:var(--rose-sh);white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -1663,6 +1678,7 @@ body{
       <button id="passSort" class="ghost small" data-act="pass-sort" aria-label="말씀 정렬 방식">최신순</button>
       <button id="koToggle" class="ghost small" data-act="ko-toggle">한글 가리기</button>
     </div>
+    <div id="copyTally" class="copy-tally" hidden></div>
     <div id="passList"></div>
     <div id="resCard" class="rescard"></div>
   </section>
@@ -1794,6 +1810,7 @@ body{
   var S = {
     words: [], baseWords: [], passages: [], prayers: [], learners: [],
     pMap: {},
+    copyDone: {},
     learner: '', today: '', now: '', ready: false,
     tab: 'today',
     studyMode: 'card', studyFilter: 'all', studySource: 'all', studyFilterOpen: false,
@@ -1802,7 +1819,7 @@ body{
     todayDone: false, todayWrongOnly: false,
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
-    passGroup: 'all', passSource: 'all', hideKo: false, passSort: 'new',
+    passGroup: 'all', passSource: 'all', hideKo: false, passSort: 'new', copyUnonly: false,
     prayView: 'both', prayFilter: 'all', blankMode: false, prayShow: {}, blankReveal: {},
     bookFilter: 'all', bookSearch: '', bookOpen: {}, bookDelConfirmId: null,
     wsWord: null, wsDelConfirmId: null,
@@ -2875,6 +2892,7 @@ body{
       S.learner = (saved && S.learners.indexOf(saved) >= 0) ? saved : S.learners[0];
     }
     S.prRead = prLoadRead(S.learner);
+    S.copyDone = copyLoad();
     S.shadowDone = shDoneLoad(S.learner);
     if (!isRefresh) { S.pr = { open: {}, done: {} }; S.enjChk = null; }
     S.ready = true;
@@ -2895,6 +2913,7 @@ body{
     S.learner = v;
     try { localStorage.setItem('ew_learner', v); } catch (e) {}
     S.prRead = prLoadRead(v);
+    S.copyDone = copyLoad();
     S.shadowDone = shDoneLoad(v);
     S.pr = { open: {}, done: {} };
     S.enjChk = null;
@@ -3146,7 +3165,7 @@ body{
     if (w.category) metaBits.push(esc(w.category));
     if (w.source && w.source !== w.category) metaBits.push(esc(w.source));
     var html = '<div class="fxcard">' +
-      '<div class="fx-head"><span class="fx-num"><b>' + (S.studyIdx + 1) + '</b><span> / ' + total + '</span></span></div>' +
+      '<div class="fx-head"><span class="fx-num"><b>' + (S.studyIdx + 1) + '</b><span> / ' + total + '</span></span>' + todayReviewChipHtml(w.id) + '</div>' +
       '<div class="fx-bar"><i style="width:' + pct + '%"></i></div>' +
       // 카드(앞면·뒷면 모두)를 누르면 앞↔뒤로 계속 토글된다. 안쪽 버튼은 각자 data-act로 처리돼 closest()에서 먼저 잡힌다.
       '<div class="fx-stage' + (revealed ? ' revealed' : '') + (flashing ? ' flashing' : '') + '"' + (flashing ? '' : ' data-act="reveal" role="button" tabindex="0" aria-label="' + (revealed ? '탭하면 앞면으로 돌아가요' : '탭하여 뜻 보기') + '"') + '>' +
@@ -3234,7 +3253,7 @@ body{
   }
 
   /* ───────── 오늘의 단어 완료 상태 (v4.5) ───────── */
-  function todayDoneStoreKey() { return [S.today || '', S.learner, S.dailyCount, S.planSeed || 0].join('|'); }
+  function todayDoneStoreKey() { return [S.today || '', S.learner, S.dailyCount, S.planSeed || 0, 'v2'].join('|'); }
   function todayDoneLoad() {
     try { return localStorage.getItem('ew_today_done_v1') === todayDoneStoreKey(); } catch (e) { return false; }
   }
@@ -3912,6 +3931,30 @@ body{
   function prChunkDone(id, i) { return !!S.pr.done[id + '|' + i]; }
   function prVerseDone(id) { return !!S.prRead[id]; }
 
+  /* 단행본 말씀 필사 체크 — 기기 localStorage(학습자별, 말씀 id 기준). 성경 구절(RV)·참고 영상(YT)은 제외한다. */
+  var COPY_DONE_KEY = 'ew_copy_done_v1';
+  function isCopyPassage(p) { var g = srcGroup(p && p.source); return !!p && g !== 'RV' && g !== 'YT'; }
+  function copyAllDone() { try { return JSON.parse(localStorage.getItem(COPY_DONE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function copyLoad() { var all = copyAllDone(); return all[S.learner] || {}; }
+  function copySave() { try { var all = copyAllDone(); all[S.learner] = S.copyDone || {}; localStorage.setItem(COPY_DONE_KEY, JSON.stringify(all)); } catch (e) {} }
+  function isCopyDone(id) { return !!(S.copyDone && S.copyDone[id]); }
+  function copyStats() { var total = 0, done = 0; S.passages.forEach(function (p) { if (!isCopyPassage(p)) return; total++; if (isCopyDone(p.id)) done++; }); return { done: done, total: total }; }
+  function copyChkHtml(p) {
+    var on = isCopyDone(p.id);
+    return '<button class="copy-chk' + (on ? ' on' : '') + '" data-act="copy-toggle" data-id="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="필사 완료">' +
+      '<span class="cbox">' + (on ? ic('check', 'sm') : '') + '</span><span>' + (on ? '필사 완료' : '필사') + '</span></button>';
+  }
+  function copyToggle(id) {
+    var p = passageById(id);
+    if (!p || !isCopyPassage(p)) return;
+    S.copyDone = S.copyDone || {};
+    var on = !S.copyDone[id];
+    if (on) S.copyDone[id] = S.today || planDateStr(0); else delete S.copyDone[id];
+    copySave();
+    if (S.tab === 'passages') renderPassageList(); else if (S.tab === 'today') renderToday();
+    toast(on ? '필사 완료로 체크했어요' : '필사 체크를 풀었어요');
+  }
+
   function prGuideHtml() {
     return '<details class="pr-guide"' + (S.prGuideOpen ? ' open' : '') + '><summary>' + ic('bulb') + '기도로 읽기 방법</summary><div class="pr-guide-body"><ol>' +
       '<li><b>성령의 검, 말씀을 마음 열어 환영하기</b><span class="pr-ref">엡 6:17</span></li>' +
@@ -4047,13 +4090,21 @@ body{
     S.passages.forEach(function (p) {
       if (S.passGroup !== 'all' && srcGroup(p.source) !== S.passGroup) return;
       if (S.passSource !== 'all' && p.source !== S.passSource) return;
+      if (S.copyUnonly && (!isCopyPassage(p) || isCopyDone(p.id))) return;
       if (!cur || cur.src !== p.source) { cur = { src: p.source, items: [] }; blocks.push(cur); }
       cur.items.push(p);
     });
     if (S.passSort === 'new') blocks.reverse();
     var list = [];
     blocks.forEach(function (b) { b.items.forEach(function (p) { list.push(p); }); });
-    if (!list.length) { $('passList').innerHTML = '<div class="card empty">이 출처의 말씀이 없어요.</div>'; return; }
+    var ct = $('copyTally');
+    if (ct) {
+      var cs = copyStats();
+      ct.hidden = false;
+      ct.innerHTML = '<span>단행본 필사 <b>' + cs.done + '</b> / ' + cs.total + '</span>' +
+        '<button class="ghost small' + (S.copyUnonly ? ' on' : '') + '" data-act="copy-unonly" aria-pressed="' + (S.copyUnonly ? 'true' : 'false') + '">미필사만</button>';
+    }
+    if (!list.length) { $('passList').innerHTML = '<div class="card empty">' + (S.copyUnonly ? '미필사 단행본 말씀이 없어요.' : '이 출처의 말씀이 없어요.') + '</div>'; return; }
     $('passList').innerHTML = list.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
@@ -4075,7 +4126,7 @@ body{
         (isRV ? '<div class="pr-row"><button class="pr-toggle' + (open ? ' on' : '') + '" data-act="pr-toggle" data-id="' + esc(p.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + ic('heart') + '기도로 읽기</button>' +
           '<button class="spk" data-act="pr-speak" data-id="' + esc(p.id) + '" data-i="-1" aria-label="듣기">' + ic('speaker') + '듣기</button></div>' +
           (open ? prPanelHtml(p) : '') : '') +
-        (!isRV ? '<div class="pr-row"><button class="spk" data-act="speak-plain" data-pass="' + esc(p.id) + '" data-t="' + esc(p.text_en) + '" aria-label="영어 듣기">' + ic('speaker') + '듣기</button></div>' : '') +
+        (!isRV ? '<div class="pr-row"><button class="spk" data-act="speak-plain" data-pass="' + esc(p.id) + '" data-t="' + esc(p.text_en) + '" aria-label="영어 듣기">' + ic('speaker') + '듣기</button>' + (isCopyPassage(p) ? copyChkHtml(p) : '') + '</div>' : '') +
         (isMinistryPassage(p) ? pgNoteHtml(p, {collapsed: true}) : '') +
         '</article>';
     }).join('');
@@ -4623,32 +4674,74 @@ body{
     if (!pool.length) return [];
     return shuffleCopy(pool).slice(0, Math.min(count, pool.length));
   }
+  /* 어제(또는 그 전)에 '모름'으로 남긴 단어 — 오늘의 단어에 먼저 다시 넣는다.
+     last_reviewed 날짜가 오늘이 아닌 unknown/confused 단어가 대상이고,
+     날짜 정보 없이 저장돼 있던 예전 모름 단어도 놓치지 않게 함께 포함한다. */
+  function priorUnknownWords() {
+    var out = [];
+    (S.words || []).forEach(function (w) {
+      var st = statusOf(w.id);
+      if (st !== 'unknown' && st !== 'confused') return;
+      var p = pget(w.id) || {};
+      var lr = String(p.last_reviewed || '').slice(0, 10);
+      if (lr && S.today && lr >= S.today) return;   // 오늘 이미 본 단어(오늘 모름으로 바꾼 단어 포함)는 제외
+      out.push(w);
+    });
+    out.sort(function (a, b) {
+      var pa = pget(a.id) || {}, pb = pget(b.id) || {};
+      return String(pa.last_reviewed || '').localeCompare(String(pb.last_reviewed || '')) ||
+        ((Number(pb.wrong_count) || 0) - (Number(pa.wrong_count) || 0)) ||
+        String(a.word || '').localeCompare(String(b.word || ''));
+    });
+    return out;
+  }
+  function reviewSourceDate(w) { var p = pget(w.id) || {}; return String(p.last_reviewed || '').slice(0, 10) || '이전'; }
+
   /* 오늘의 단어는 하루 동안 고정된 명단(ew_today_plan_v1)으로 뽑는다.
-     뽑을 때 이미 '외웠음'인 단어는 빼고, 남은 풀에서 무작위로 dailyCount개를 뽑는다.
-     그날 외운 단어는 학습 목록에서만 빠지며 명단 총계(예: 30개)는 그대로 유지된다.
-     다음 날이 되면 남은 단어에서 새로 뽑는다. */
+     뽑을 때 이미 '알겠음'인 단어는 빼고, 이전 날 '모름' 단어를 먼저 앞에 채운 뒤
+     남은 자리를 남은 풀에서 무작위로 채운다(dailyCount 안에서).
+     그날 알겠음으로 바꾼 단어는 학습 목록에서 빠지며 명단 총계(예: 30개)는 그대로 유지된다.
+     다음 날이 되면 남은 단어와 그날 모름 단어에서 새로 뽑는다. */
   var TODAY_PLAN_KEY = 'ew_today_plan_v1';
-  function todayPlanKey() { return [S.today || '', S.learner || '', S.dailyCount, S.planSeed || 0].join('|'); }
+  function todayPlanKey() { return [S.today || '', S.learner || '', S.dailyCount, S.planSeed || 0, 'v2'].join('|'); }
   function todayPlanStoreLoad() {
     // shuffled: true 표시가 없는 예전(빈도순) 명단은 버리고 한 번 새로 뽑는다 — 학습 기록·known 상태는 건드리지 않는다
-    // key에는 날짜·학습자·하루 분량(S.dailyCount)·추첨 씨앗이 들어 있다 — 분량이 60→30으로 바뀌면 예전 60개짜리 명단은 버리고 새로 30개를 뽑는다.
+    // key에는 날짜·학습자·하루 분량(S.dailyCount)·추첨 씨앗·명단 규칙 버전(v2: 모름 단어 먼저)이 들어 있다.
     try { var o = JSON.parse(localStorage.getItem(TODAY_PLAN_KEY) || 'null'); return (o && o.key && o.key === todayPlanKey() && o.ids && o.ids.length && o.shuffled === true) ? o : null; } catch (e) { return null; }
   }
   function drawTodayPlanIds() {
     var base = planWordsPool().filter(function (w) { return statusOf(w.id) !== 'known'; });
-    if (!base.length) return [];
-    var count = Math.min(S.dailyCount, base.length);
-    return shuffleCopy(base).slice(0, count).map(function (w) { return w.id; });
+    var count = S.dailyCount;
+    // 1) 이전 날 '모름' 단어를 먼저 (하루 분량 안에서, 오래된 순)
+    var review = priorUnknownWords(), reviewMap = {}, picked = [];
+    for (var i = 0; i < review.length && picked.length < count; i++) {
+      var rw = review[i];
+      if (statusOf(rw.id) === 'known') continue;
+      reviewMap[rw.id] = reviewSourceDate(rw);
+      picked.push(rw.id);
+    }
+    // 2) 남은 자리는 이번에 처음 보는 단어를 무작위로
+    var rest = base.filter(function (w) { return !reviewMap[w.id]; });
+    var fresh = shuffleCopy(rest).slice(0, Math.max(0, count - picked.length)).map(function (w) { return w.id; });
+    return { ids: picked.concat(fresh), review: reviewMap };
   }
   function todayPlanIds() {
     var key = todayPlanKey();
     var saved = todayPlanStoreLoad();
     if (saved) return saved.ids;
-    var ids = drawTodayPlanIds();
-    try { localStorage.setItem(TODAY_PLAN_KEY, JSON.stringify({ key: key, ids: ids, shuffled: true })); } catch (e) {}
-    return ids;
+    var plan = drawTodayPlanIds();
+    try { localStorage.setItem(TODAY_PLAN_KEY, JSON.stringify({ key: key, ids: plan.ids, review: plan.review, shuffled: true })); } catch (e) {}
+    return plan.ids;
   }
   function todayPlanWords() { return todayPlanIds().map(wordById).filter(Boolean); }
+  /* 오늘 명단에 '이전 모름'으로 다시 들어온 단어 — 카드 위 작은 칩("어제 모름") */
+  function todayReviewChipHtml(wid) {
+    var saved = todayPlanStoreLoad();
+    var m = (saved && saved.review && typeof saved.review === 'object') ? saved.review : null;
+    if (!m || !m[wid]) return '';
+    var y = dateAddDays(S.today || '', -1);
+    return '<span class="fx-revchip">' + (String(m[wid]) === y ? '어제 모름' : '모름 복습') + '</span>';
+  }
   function rvVerses() {
     return S.passages.filter(function (p) { return /^성경\s/.test(p.source) || /^회복역/.test(p.source); }).sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
   }
@@ -5240,7 +5333,7 @@ body{
         '<div class="vtitle">' + esc(mini.title) + '</div>' +
         '<p class="ven">' + esc(mini.text_en) + '</p>' +
         '<p class="vko">' + esc(mini.text_ko) + '</p>' +
-        '<div class="pr-row"><button class="spk" data-act="speak-plain" data-pass="' + esc(mini.id) + '" data-t="' + esc(mini.text_en) + '">' + ic('speaker') + '듣기</button></div></article>' +
+        '<div class="pr-row"><button class="spk" data-act="speak-plain" data-pass="' + esc(mini.id) + '" data-t="' + esc(mini.text_en) + '">' + ic('speaker') + '듣기</button>' + (isCopyPassage(mini) ? copyChkHtml(mini) : '') + '</div></article>' +
         pgNoteHtml(mini, { collapsed: true }) + '</div>';
     }
 
@@ -6440,6 +6533,8 @@ body{
     if (act === 'pr-amen') { prMarkChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'pr-speak') { prSpeakChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10), t); return; }
     if (act === 'ko-toggle') { S.hideKo = !S.hideKo; renderPassages(); return; }
+    if (act === 'copy-toggle') { copyToggle(t.getAttribute('data-id')); return; }
+    if (act === 'copy-unonly') { S.copyUnonly = !S.copyUnonly; renderPassageList(); return; }
     if (act === 'pass-ko-reveal') { t.classList.remove('hidden-ko'); return; }
     if (act === 'word-open') { openWordPopup(t.getAttribute('data-w')); return; }
     if (act === 'ws-close') { closeWordSheet(); return; }
