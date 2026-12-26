@@ -7186,7 +7186,7 @@ body{
     if (act === 'match-retry') { if (S.vmatch) { vmatchLoadRound(); renderCard(); } return; }
     if (act === 'match-finish') { if (S.vmatch) { S.vmatch.final = true; renderCard(); try { window.scrollTo(0, 0); } catch (e) {} } return; }
     if (act === 'match-again') { if (S.vmatch && vmatchStart(S.vmatch.mode)) { renderCard(); try { window.scrollTo(0, 0); } catch (e) {} } return; }
-    if (act === 'match-exit') { S.vmatch = null; renderCard(); try { window.scrollTo(0, 0); } catch (e) {} } return;
+    if (act === 'match-exit') { S.vmatch = null; renderCard(); try { window.scrollTo(0, 0); } catch (e) {} return; }
     if (act === 'today-reset') { S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); resetCardState(); S.studyList = []; S.studyIdx = 0; rebuildStudyList(); renderCard(); return; }
     if (act === 'today-more') { S.planSeed = Math.floor(Math.random() * 997) + 1; try { localStorage.setItem('ew_plan_seed', String(S.planSeed)); localStorage.setItem('ew_plan_seed_day', S.today || ''); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); resetCardState(); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderCard(); toast('새 단어 ' + S.dailyCount + '개를 뽑았어요'); return; }
     if (act === 'today-grammar-open') { var gid = t.getAttribute('data-id'); if (gid) { S.gOpen[gid] = true; if (!grammarStatus(gid)) queueProgress(gid, { status: 'seen' }, false); } switchTab('grammar'); renderGrammar(); if (gid) { var gel = document.getElementById('g-' + gid); if (gel) gel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
