@@ -321,11 +321,11 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .tsh-badge{font-family:var(--font-ui);font-size:10.5px;font-weight:800;letter-spacing:-.1px;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .tsh-badge.pry{background:var(--rose2);color:var(--rose)}
 .tsh-badge.bks{background:var(--blue2);color:var(--blue)}
-.tsh-src{font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:-.1px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsh-src{font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:-.1px;flex:1 1 0;min-width:0;line-height:1.4;overflow-wrap:anywhere}
 .tsh-en{font-family:var(--font-serif);font-size:15px;line-height:1.55;letter-spacing:-.1px}
 .tsh-ko{font-family:var(--font-ko);font-size:12.5px;color:var(--ink2);margin-top:4px;font-weight:500;line-height:1.5}
-.tsh-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
-.tsh-title{flex:1;min-width:0;font-family:var(--font-ko);font-size:11.5px;font-weight:700;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsh-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:7px}
+.tsh-title{font-family:var(--font-ko);font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.45;margin:0 0 6px;letter-spacing:-.1px;overflow-wrap:anywhere}
 .tsh-listen{padding:5px 10px}
 .tsh-chk{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);white-space:nowrap;transition:transform .08s}
 .tsh-chk .ic{width:13px;height:13px}
@@ -4792,12 +4792,17 @@ body{
   function shSplitEn(para) {
     var mp = shMaskParens(para);
     // 이니셜(D. L. Moody처럼 한 글자 이름 뒤의 마침표)은 문장 끝으로 보지 않는다
-    var masked = mp.masked.replace(/\b([A-Z])\.(?=\s+[A-Z])/g, '$1\u0002');
-    var marked = masked.replace(/([.!?][”’"]?)(\s+)(?=[A-Z0-9“"‘'\(])/g, '$1\n');
+    var masked = mp.masked.replace(/\b([A-Z])\.(?=\s+[A-Z])/g, '$1\u0002')
+      // 호칭 약어(Mr. Hu, Mrs. Solomon, Ms. Barber, Dr. Lee)도 문장 끝이 아니다
+      .replace(/\b(Mr|Mrs|Ms|Dr|St|Prof|Rev|Jr|Sr)\.(?=\s+[A-Z])/g, '$1\u0002')
+      // 성경책·장절 약어(Eph. 4:8, v. 12, ch. 4, 1 Cor. 12:13)도 뒤에 숫자가 오면 문장 끝이 아니다
+      .replace(/\b(v|vv|ch|chap|p|pp|no|vol|cf|e\.g|i\.e|Gen|Exo|Lev|Num|Deut|Josh|Judg|Sam|Kings|Chron|Neh|Esth|Ps|Prov|Eccl|Song|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Titus|Philem|Heb|Jas|Pet)\.(?=\s*\d)/g, '$1\u0002');
+    var marked = masked.replace(/([.!?][”’\"']?)(\s+)(?=[A-Z0-9“\"‘'\(])/g, '$1\n');
     return marked.split('\n').map(function (x) { return shUnmask(x, mp.spans).replace(/\u0002/g, '.').trim(); }).filter(Boolean);
   }
   function shSplitKo(para) {
-    return String(para).replace(/([.!?][”’"]?)(\s+)(?=[가-힣“"‘'0-9])/g, '$1\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    // 닫는 따옴표는 굽은 따옴표(’ ”)뿐 아니라 곧은 따옴표(' ") 뒤에서도 문장이 끝난다
+    return String(para).replace(/([.!?][”’\"']?)(\s+)(?=[가-힣“\"‘'0-9])/g, '$1\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
   }
   function shSents(text, isKo) {
     text = String(text || '').replace(/\r/g, '').replace(/…/g, '. ');
@@ -4835,59 +4840,197 @@ body{
     if (SH_CTX.test(s)) sc -= 1.4;
     return sc;
   }
-  function shBadQuote(s) { var m = String(s || '').match(/["“”]/g); return (m ? m.length : 0) % 2 === 1; }
+  /* 따옴표 짝 홀짝: 곧은/굽은 따옴표를 모두 세되 God’s·don’t의 아포스트로피는 뺀다 */
+  function shQuoteParity(s) {
+    s = String(s || '');
+    var dbl = 0, sgl = 0, open = false, i, c, prev, nxt;
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      if (c === '"' || c === '“' || c === '”') { dbl ^= 1; continue; }
+      if (c === "'" || c === '‘' || c === '’') {
+        prev = i > 0 ? s.charAt(i - 1) : ''; nxt = i + 1 < s.length ? s.charAt(i + 1) : '';
+        if (/[A-Za-z]/.test(prev) && /[A-Za-z]/.test(nxt)) continue;   // God’s, don’t
+        if (/[A-Za-z]/.test(prev) && c !== '‘') { if (open) { open = false; sgl ^= 1; } continue; }   // 닫는 따옴표 또는 복수 소유격(lions’)
+        open = !open; sgl ^= 1;
+      }
+    }
+    return dbl | (sgl << 1);
+  }
+  function shBadQuote(s) { return shQuoteParity(s) !== 0; }
   function shClean(s) {
     s = String(s || '').replace(SH_REF_PAREN, '').replace(/\s+([,.;:!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
     return s.replace(/\.\.+$/, '.');
   }
   function shNums(s) { var m = String(s || '').match(/\d+:\d+/g); var o = {}; if (m) m.forEach(function (x) { o[x] = 1; }); return o; }
+  /* 문장 짝 맞추기용 숫자 앵커 — 영어 수사와 한국어 수사를 같은 숫자로 맞춘다 (chapter three ↔ 3장, fifth ↔ 다섯 번째) */
+  var SH_NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20 };
+  var SH_NUMW_G = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b/gi;
+  var SH_NUM_HYPH = /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(one|two|three|four|five|six|seven|eight|nine)\b/gi;
+  var SH_NUM_HUND = /\b(one|two|three|four|five|six|seven|eight|nine)\s+hundred\b/gi;
+  function shNumsEn(s) {
+    var o = {}, m;
+    s = String(s || '').replace(SH_NUM_HYPH, function (_, a, b) { return String(SH_NUMW[a.toLowerCase()] + SH_NUMW[b.toLowerCase()]); });
+    s = s.replace(SH_NUM_HUND, function (_, a) { return String(SH_NUMW[a.toLowerCase()] * 100); });
+    m = s.match(/\d+/g); if (m) m.forEach(function (x) { o[x] = 1; });
+    m = s.match(SH_NUMW_G); if (m) m.forEach(function (x) { o[String(SH_NUMW[x.toLowerCase()])] = 1; });
+    return o;
+  }
+  var SH_KO_NAT = { '하나': 1, '한': 1, '둘': 2, '두': 2, '셋': 3, '세': 3, '넷': 4, '네': 4, '다섯': 5, '여섯': 6, '일곱': 7, '여덟': 8, '아홉': 9, '열': 10, '스물': 20, '스무': 20, '서른': 30, '마흔': 40, '쉰': 50, '예순': 60, '일흔': 70, '여든': 80, '아흔': 90 };
+  var SH_KO_CNT = '(?:가지|번째|번|명|사람|해|년|장|절|개|권|분|시간|달|주일|층|세|살|원|마디|항목|단계|편|벌|곳|부분|조각|쪽|줄)';
+  var SH_KO_NUM_RE = /(^|[^가-힣])(다섯|여섯|일곱|여덟|아홉|스물|스무|서른|마흔|예순|일흔|여든|아흔|하나|한|둘|두|셋|세|넷|네|열)\s*(?=가지|번째|번|명|사람|해|년|장|절|개|권|분|시간|달|주일|층|세|살|원|마디|항목|단계|편|벌|곳|부분|조각|쪽|줄)/g;
+  var SH_KO_ORD = { '첫째': 1, '둘째': 2, '셋째': 3, '넷째': 4, '다섯째': 5, '여섯째': 6, '일곱째': 7, '여덟째': 8, '아홉째': 9, '열째': 10, '첫': 1 };
+  var SH_KO_ORD_RE = /(^|[^가-힣])(다섯째|여섯째|일곱째|여덟째|아홉째|열째|첫째|둘째|셋째|넷째|첫)(?=\s*번째|\s*째)/g;
+  function shNumsKo(s) {
+    var o = {}, m;
+    s = String(s || '');
+    m = s.match(/\d+/g); if (m) m.forEach(function (x) { o[x] = 1; });
+    SH_KO_NUM_RE.lastIndex = 0;
+    while ((m = SH_KO_NUM_RE.exec(s))) { o[String(SH_KO_NAT[m[2]])] = 1; if (m.index === SH_KO_NUM_RE.lastIndex) SH_KO_NUM_RE.lastIndex++; }
+    SH_KO_ORD_RE.lastIndex = 0;
+    while ((m = SH_KO_ORD_RE.exec(s))) { o[String(SH_KO_ORD[m[2]])] = 1; if (m.index === SH_KO_ORD_RE.lastIndex) SH_KO_ORD_RE.lastIndex++; }
+    return o;
+  }
+  /* 자주 나오는 사역·성경 개념의 영↔한 낱말 짝 — 문장 짝을 맞추는 약한 단서로만 쓴다 */
+  var SH_LEX = [
+    ['God', ['하나님']], ['Lord', ['주님']], ['Christ', ['그리스도']], ['Spirit', ['영']], ['Jesus', ['예수']],
+    ['church', ['교회']], ['life', ['생명', '생활', '삶']], ['flesh', ['육체', '육신']], ['soul', ['혼']], ['body', ['몸']], ['peace', ['평안', '평화']], ['joy', ['기쁨']], ['rest', ['안식']],
+    ['cross', ['십자가']], ['resurrection', ['부활']], ['grace', ['은혜']], ['love', ['사랑']], ['word', ['말씀', '단어', '말']],
+    ['truth', ['진리']], ['blood', ['피']], ['faith', ['믿음']], ['prayer', ['기도']], ['gospel', ['복음']],
+    ['kingdom', ['왕국', '나라']], ['heaven', ['하늘']], ['earth', ['땅']], ['world', ['세상']], ['sin', ['죄']],
+    ['death', ['죽음', '사망']], ['glory', ['영광']], ['light', ['빛', '불']], ['darkness', ['어둠']], ['Satan', ['사탄']],
+    ['Father', ['아버지']], ['Son', ['아들']], ['Abraham', ['아브라함']], ['Isaac', ['이삭']], ['Jacob', ['야곱']],
+    ['Moses', ['모세']], ['David', ['다윗']], ['Paul', ['바울']], ['Peter', ['베드로']], ['John', ['요한']],
+    ['Sarah', ['사라']], ['Hagar', ['하갈']], ['Ishmael', ['이스마엘']], ['Israel', ['이스라엘']], ['Jerusalem', ['예루살렘']],
+    ['Egypt', ['애굽', '이집트']], ['Canaan', ['가나안']], ['Genesis', ['창세기']], ['Exodus', ['출애굽기']], ['Matthew', ['마태']],
+    ['Luke', ['누가']], ['Romans', ['로마서']], ['Corinthians', ['고린도']], ['Galatians', ['갈라디아']], ['Ephesians', ['에베소']],
+    ['Philippians', ['빌립보']], ['Colossians', ['골로새']], ['Hebrews', ['히브리']], ['Timothy', ['디모데']], ['Revelation', ['계시록']],
+    ['Jehovah', ['여호와']], ['Moriah', ['모리아']], ['Melchizedek', ['멜기세덱']], ['Beersheba', ['브엘세바']], ['Solomon', ['솔로몬']],
+    ['offering', ['번제', '제물', '헌물']], ['worship', ['예배', '경배']], ['economy', ['경륜']], ['dispense', ['분배']], ['dispensing', ['분배']],
+    ['enjoy', ['누리', '누림', '누릴', '누려']], ['enjoyment', ['누림']], ['transformation', ['변화']], ['glorification', ['영화']], ['regeneration', ['거듭남', '중생']],
+    ['communion', ['교통', '교제']], ['fellowship', ['교통', '교제']], ['minister', ['공급', '사역']], ['ministry', ['사역']], ['testimony', ['간증']],
+    ['saints', ['성도']], ['believers', ['믿는 이']], ['brothers', ['형제']], ['sister', ['자매']], ['man', ['사람']],
+    ['heart', ['마음']], ['mind', ['생각', '마음']], ['promise', ['약속']], ['covenant', ['언약']],
+    ['blessing', ['복', '축복']], ['bless', ['복을', '축복']], ['curse', ['저주']], ['altar', ['제단']], ['temple', ['성전']],
+    ['tabernacle', ['장막']], ['priest', ['제사장']], ['bread', ['떡']], ['cup', ['잔']], ['wine', ['포도주']],
+    ['Passover', ['유월절']], ['feast', ['절기', '만찬']], ['water', ['물']], ['fire', ['불']], ['seed', ['씨']],
+    ['vine', ['포도나무']], ['tree', ['나무']], ['garden', ['동산']], ['city', ['도시', '성읍']], ['New Jerusalem', ['새 예루살렘']],
+    ['Son of God', ['하나님의 아들']], ['Holy Spirit', ['성령']], ['Spirit of life', ['생명의 영']]
+  ];
+  var SH_LEX_RE = SH_LEX.map(function (p) { return new RegExp('\\b' + p[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + '\\b', 'i'); });
+  function shLexHits(s) {
+    var out = [], i; s = String(s || '');
+    for (i = 0; i < SH_LEX_RE.length; i++) if (SH_LEX_RE[i].test(s)) out.push(i);
+    return out;
+  }
+  /* 후보 문장의 영어↔한글이 숫자·장절·개념에서 서로 맞는지 보는 점수 (정렬이 어긋난 후보를 고르지 않게) */
+  function shAnchorScore(enText, koText) {
+    var sc = 0, x, de = {}, dk = {}, m, i, j;
+    m = String(enText || '').match(/\d+/g); if (m) m.forEach(function (v) { de[v] = 1; });
+    m = String(koText || '').match(/\d+/g); if (m) m.forEach(function (v) { dk[v] = 1; });
+    var hasE = false, hasK = false;
+    for (x in de) if (de.hasOwnProperty(x)) hasE = true;
+    for (x in dk) if (dk.hasOwnProperty(x)) hasK = true;
+    if (hasE && hasK) {
+      var sh = 0, miss = 0;
+      for (x in de) if (de.hasOwnProperty(x)) { if (dk[x]) sh++; else miss++; }
+      sc += 0.6 * Math.min(2, sh) - 0.9 * miss;
+      for (x in dk) if (dk.hasOwnProperty(x) && !de[x]) sc -= 0.45;
+    } else if (hasE || hasK) sc -= 0.15;
+    var hits = shLexHits(enText), hit = 0;
+    if (hits.length) {
+      for (i = 0; i < hits.length; i++) {
+        var kwl = SH_LEX[hits[i]][1];
+        for (j = 0; j < kwl.length; j++) if (String(koText || '').indexOf(kwl[j]) >= 0) { hit++; break; }
+      }
+      if (hit) sc += 0.35 * Math.min(3, hit); else sc -= 1.2;
+    }
+    return sc;
+  }
+  function shCharCount(s, isKo) {
+    var m = String(s || '').match(isKo ? /[가-힣0-9]/g : /[A-Za-z0-9]/g);
+    return m ? m.length : 0;
+  }
+  /* 영어 문장 ↔ 한글 문장 정렬: 1:1뿐 아니라 1:2·1:3(한 문장이 두세 문장으로)과 2:1·2:2(두 문장이 한 문장으로
+     옮겨진 인용·찬송)도 묶음으로 맞춘다. 글자 수 비율·숫자/장절·물음표·따옴표 짝·개념 낱말을 함께 본다. */
   function shAlign(en, ko) {
     var n = en.length, m = ko.length;
     if (!n || !m) return [];
-    var we = en.map(function (x) { return Math.max(1, shWc(x.s)); });
-    var wk = ko.map(function (x) { return Math.max(1, String(x.s).split(/\s+/).length); });
-    var totW = 0, totK = 0, i, j, k, q;
-    for (i = 0; i < n; i++) totW += we[i];
-    for (j = 0; j < m; j++) totK += wk[j];
-    var r = totK / Math.max(1, totW);
+    var ce = [], ck = [], de = [], dk = [], qe = [], qk = [], pe = [], pk = [], le = [];
+    var totE = 0, totK = 0, i, j, a, b, k, q, x, t;
+    for (i = 0; i < n; i++) {
+      t = shCharCount(en[i].s, false); ce.push(t); totE += t;
+      de.push(shNumsEn(en[i].s)); qe.push(/\?/.test(en[i].s)); pe.push(shQuoteParity(en[i].s)); le.push(shLexHits(en[i].s));
+    }
+    for (j = 0; j < m; j++) { t = shCharCount(ko[j].s, true); ck.push(t); totK += t; dk.push(shNumsKo(ko[j].s)); qk.push(/\?/.test(ko[j].s)); pk.push(shQuoteParity(ko[j].s)); }
+    var rc = (totK || 1) / (totE || 1);
     var INF = 1e15, dp = [], back = [];
     for (i = 0; i <= n; i++) { dp.push([]); back.push([]); for (j = 0; j <= m; j++) { dp[i].push(INF); back[i].push(null); } }
     dp[0][0] = 0;
-    for (i = 0; i < n; i++) {
-      var enN = shNums(en[i].s);
+    var STEPS = [[1, 0], [0, 1], [1, 1], [1, 2], [1, 3], [2, 1], [2, 2]];
+    for (i = 0; i <= n; i++) {
       for (j = 0; j <= m; j++) {
         if (dp[i][j] >= INF) continue;
-        for (k = 0; k <= 3; k++) {
-          if (j + k > m) break;
-          var remM = m - (j + k), remN = n - 1 - i;
-          if (remM < remN) break;
-          if (remM > remN * 3) continue;
+        for (k = 0; k < STEPS.length; k++) {
+          a = STEPS[k][0]; b = STEPS[k][1];
+          if (i + a > n || j + b > m) continue;
+          if (a === 2 && en[i].para !== en[i + 1].para) continue;
           var cost;
-          if (k === 0) cost = 0.5;
+          if (!a || !b) cost = 0.65;
           else {
-            var kw = 0, kn = {};
-            for (q = 0; q < k; q++) { kw += wk[j + q]; var nj = shNums(ko[j + q].s); for (var key in nj) if (nj.hasOwnProperty(key)) kn[key] = 1; }
-            var exp = we[i] * r;
-            cost = Math.abs(kw - exp) / (exp + 4) + 0.08 * (k - 1);
-            var shared = 0; for (var kk in enN) if (enN.hasOwnProperty(kk) && kn[kk]) shared++;
-            if (shared) cost -= 0.5 * shared;
+            var E = 0, K = 0;
+            for (q = 0; q < a; q++) E += ce[i + q];
+            for (q = 0; q < b; q++) K += ck[j + q];
+            var exp = E * rc;
+            cost = Math.abs(K - exp) / (exp + 25) + 0.10 * ((a - 1) + (b - 1));
+            var deSet = {}, dkSet = {}, hasE = false, hasK = false;
+            for (q = 0; q < a; q++) for (x in de[i + q]) if (de[i + q].hasOwnProperty(x)) { deSet[x] = 1; hasE = true; }
+            for (q = 0; q < b; q++) for (x in dk[j + q]) if (dk[j + q].hasOwnProperty(x)) { dkSet[x] = 1; hasK = true; }
+            if (hasE && hasK) {
+              for (x in deSet) if (deSet.hasOwnProperty(x)) cost += dkSet[x] ? -0.35 : 0.25;
+              for (x in dkSet) if (dkSet.hasOwnProperty(x) && !deSet[x]) cost += 0.25;
+            } else if (hasE || hasK) cost += 0.075;
+            var anyQe = false, anyQk = false;
+            for (q = 0; q < a; q++) if (qe[i + q]) anyQe = true;
+            for (q = 0; q < b; q++) if (qk[j + q]) anyQk = true;
+            if (anyQe !== anyQk) cost += 0.35;
+            var peX = 0, pkX = 0;
+            for (q = 0; q < a; q++) peX ^= pe[i + q];
+            for (q = 0; q < b; q++) pkX ^= pk[j + q];
+            if (peX !== pkX) cost += 0.25;
+            var hits = {}, anyH = false, q2;
+            for (q = 0; q < a; q++) for (q2 = 0; q2 < le[i + q].length; q2++) { hits[le[i + q][q2]] = 1; anyH = true; }
+            if (anyH) {
+              var kt = [];
+              for (q = 0; q < b; q++) kt.push(ko[j + q].s);
+              kt = kt.join(' ');
+              for (x in hits) if (hits.hasOwnProperty(x)) {
+                var kwl = SH_LEX[+x][1], kh = false;
+                for (q2 = 0; q2 < kwl.length; q2++) if (kt.indexOf(kwl[q2]) >= 0) { kh = true; break; }
+                cost += kh ? -0.08 : 0.06;
+              }
+            }
           }
-          if (dp[i + 1][j + k] > dp[i][j] + cost) { dp[i + 1][j + k] = dp[i][j] + cost; back[i + 1][j + k] = [j, k]; }
+          if (dp[i + a][j + b] > dp[i][j] + cost) { dp[i + a][j + b] = dp[i][j] + cost; back[i + a][j + b] = [i, j, a, b]; }
         }
       }
     }
+    var out = []; for (i = 0; i < n; i++) out.push([]);
     if (dp[n][m] >= INF) {
-      var fb = [];
-      for (i = 0; i < n; i++) fb.push([Math.min(m - 1, Math.round(i * m / Math.max(1, n)))]);
-      return fb;
+      for (i = 0; i < n; i++) out[i] = [Math.min(m - 1, Math.round(i * m / Math.max(1, n)))];
+      return out;
     }
-    var res = []; i = n; j = m;
-    while (i > 0) {
-      var bk = back[i][j]; var j0 = bk ? bk[0] : 0, k2 = bk ? bk[1] : 0;
-      var arr = []; for (q = 0; q < k2; q++) arr.push(j0 + q);
-      res.push(arr); i--; j = j0;
+    var ci = n, cj = m;
+    while (ci > 0 || cj > 0) {
+      var bk = back[ci][cj];
+      if (!bk) break;
+      var i0 = bk[0], j0 = bk[1], aa = bk[2], bb = bk[3];
+      if (aa && bb) {
+        var arr = []; for (q = 0; q < bb; q++) arr.push(j0 + q);
+        for (q = 0; q < aa; q++) out[i0 + q] = arr;   // 같은 묶음에 속한 영어 문장들은 같은 한글 배열을 공유
+      }
+      ci = i0; cj = j0;
     }
-    return res.reverse();
+    return out;
   }
   function shExcerpt(p) {
     var ck = p.cacheKey || p.id || ('t' + shWc(p.text_en));
@@ -4908,17 +5051,22 @@ body{
         out.sort(function (a, b) { return a - b; });
         return out.map(function (j2) { return ko[j2] ? ko[j2].s : ''; }).join(' ');
       }
+      function hasKo(i2) { return !!(al[i2] && al[i2].length); }
+      function sharedNext(i2) { return i2 + 1 < n && hasKo(i2) && al[i2] === al[i2 + 1]; }
+      function sharedPrev(i2) { return i2 > 0 && hasKo(i2) && al[i2] === al[i2 - 1]; }
       var singles = [];
       for (i = 0; i < n; i++) singles.push(shSentScore(en[i].s, p.key_words, i === 0, en[i].first, i));
       for (i = 0; i < n; i++) {
         var kt = grpKo([i]);
-        if (shBadQuote(en[i].s) || shBadQuote(kt) || !(al[i] && al[i].length)) singles[i] -= 8.0;
+        if (shBadQuote(en[i].s) || shBadQuote(kt) || !hasKo(i) || sharedNext(i) || sharedPrev(i)) singles[i] -= 8.0;
+        else singles[i] += shAnchorScore(en[i].s, kt);
       }
       var bi = 0; for (i = 1; i < n; i++) if (singles[i] > singles[bi]) bi = i;
       var bestSc = singles[bi], bestIx = [bi];
       function pairScore(ix) {
+        if (sharedPrev(ix[0]) || sharedNext(ix[1])) return -99;   // 두 문장 묶음의 일부만 잘라 쓰지 않는다
         if (SH_CTX.test(en[ix[1]].s) && shWc(en[ix[0]].s) >= 8 && shWc(en[ix[1]].s) >= 8) return -99;
-        if (shBadQuote(en[ix[0]].s + ' ' + en[ix[1]].s) || shBadQuote(grpKo(ix)) || !(al[ix[0]] && al[ix[0]].length) || !(al[ix[1]] && al[ix[1]].length)) return -99;
+        if (shBadQuote(en[ix[0]].s + ' ' + en[ix[1]].s) || shBadQuote(grpKo(ix)) || !hasKo(ix[0]) || !hasKo(ix[1])) return -99;
         var sx = en[ix[0]].s + ' ' + en[ix[1]].s, w = shWc(sx);
         if (w < 10 || w > 28) return -99;
         var sc = shLenScore(w) + 1.5 * Math.min(2, shKeyHits(sx, p.key_words));
@@ -4926,6 +5074,8 @@ body{
         if (ix[0] === 0) sc += 0.6;
         if (en[ix[0]].first) sc += 0.3;
         if (SH_CTX.test(en[ix[0]].s)) sc -= 1.4;
+        if (sharedNext(ix[0]) && sharedPrev(ix[1])) sc += 0.3;
+        sc += shAnchorScore(sx, grpKo(ix));
         return sc;
       }
       for (i = 0; i < n - 1; i++) {
@@ -5383,9 +5533,10 @@ body{
         var dn = !!shDone[k];
         h += '<div class="tsh' + (dn ? ' done' : '') + '">' +
           '<div class="tsh-top"><span class="tsh-badge ' + (it.kind === 'prayer' ? 'pry' : 'bks') + '">' + esc(it.badge) + '</span><span class="tsh-src">' + esc(it.source) + '</span></div>' +
+          (it.title ? '<div class="tsh-title">' + esc(it.title) + '</div>' : '') +
           '<div class="tsh-en">' + esc(it.text_en) + '</div>' +
           '<div class="tsh-ko">' + esc(it.text_ko) + '</div>' +
-          '<div class="tsh-foot"><span class="tsh-title">' + esc(it.title) + '</span>' +
+          '<div class="tsh-foot">' +
           '<button class="spk tsh-listen" data-act="speak-plain"' + (it.kind === 'prayer' ? ' data-pid="' + esc(it.id) + '"' : '') + ' data-t="' + esc(it.text_en) + '" aria-label="듣기">' + ic('speaker') + '듣기</button>' +
           '<button class="tsh-chk' + (dn ? ' on' : '') + '" data-act="shadow-check" data-key="' + esc(k) + '" aria-pressed="' + (dn ? 'true' : 'false') + '">' + ic('check', 'sm') + (dn ? '따라 읽음 ✓' : '따라 읽음') + '</button></div></div>';
       });
