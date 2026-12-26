@@ -555,6 +555,17 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .pen{font-family:var(--font-serif);font-size:16.5px;line-height:1.72;margin:0 0 9px;letter-spacing:-.1px;color:var(--ink)}
 .pko{font-family:var(--font-ko);font-size:13.5px;line-height:1.7;color:var(--ink2);margin:0;font-weight:500}
 .pko.hidden-ko{filter:blur(4.5px);user-select:none;cursor:pointer}
+/* 영한 줄 대조 — 영어 한 문장 아래에 그 문장의 한글 */
+.pairlist{display:flex;flex-direction:column;gap:10px;margin:2px 0 0}
+.pair{display:flex;flex-direction:column;gap:2px}
+.pair + .pair{padding-top:10px;border-top:1px dashed var(--line)}
+.pen-s{font-family:var(--font-serif);font-size:17px;line-height:1.56;margin:0;letter-spacing:-.1px;color:var(--ink);overflow-wrap:anywhere}
+.pko-s{font-family:var(--font-ko);font-size:13.5px;line-height:1.56;color:var(--ink2);margin:0;font-weight:500;overflow-wrap:anywhere}
+.pair.hide-ko .pko-s{display:none}
+.pair.hide-ko.peek .pko-s{display:block}
+.pair.hide-ko .pen-s{cursor:pointer}
+.pairhint{font-size:11.5px;color:var(--ink2);text-align:center;font-weight:600;padding:2px 4px 10px;line-height:1.5}
+.pairhint .ic{vertical-align:-2px;margin-right:2px}
 .kw{border-bottom:2px dotted #FFB84D;cursor:pointer;padding-bottom:1px;font-weight:700}
 .kw:active{background:var(--gold2)}
 .kwrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
@@ -4085,6 +4096,79 @@ body{
     renderPassageList();
   }
 
+  /* ── 말씀 탭 영한 줄 대조 — 섀도잉(shSents·shAlign)의 문장 나누기·정렬을 그대로 써서
+        영어 한 문장 바로 아래에 그 문장의 한글을 붙인다. 단어 강조(highlightPassage)는 문장마다 적용한다. ── */
+  var PASS_ABBR_RE = /(?:^|[\s“"‘'(])(?:Mt|Mk|Lk|Jn|St|Mr|Mrs|Ms|Dr|Prof|Rev|Jr|Sr|Gen|Exo|Lev|Num|Deut|Josh|Judg|Sam|Kings|Chron|Neh|Esth|Ps|Prov|Eccl|Song|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Titus|Philem|Heb|Jas|Pet|cf|etc)\.\s*[”’"')]*$/;
+  var passPairCache = {};
+  function passSents(text, isKo) {
+    // shSents와 같은 문단·문장 나누기다. 다만 말줄임표(… )는 문장 끝으로 바꾸지 않고 원문 그대로 둔다.
+    var raw2 = String(text || '').replace(/\r/g, ''), arr = [];
+    raw2.split(/\n+/).forEach(function (raw, pi) {
+      var para = raw.trim(); if (!para) return;
+      (isKo ? shSplitKo(para) : shSplitEn(para)).forEach(function (s, si) { arr.push({ s: s, para: pi, first: si === 0 }); });
+    });
+    arr = arr.map(function (x) {
+      // 괄호를 가렸다 되돌린 자리(' (Eph. 1:10) .')의 군더더기 공백 정리
+      return { s: x.s.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])(?=\s|$)/g, '$1'), para: x.para, first: x.first };
+    });
+    if (isKo) return arr;
+    // 'Mt. Carmel'처럼 약어 뒤에서 끊긴 문장은 다음 문장과 다시 잇는다
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var cur = arr[i];
+      while (i + 1 < arr.length && PASS_ABBR_RE.test(cur.s)) { i++; cur = { s: cur.s + ' ' + arr[i].s, para: cur.para, first: cur.first }; }
+      out.push(cur);
+    }
+    return out;
+  }
+  function passPairs(p) {
+    var ck = p.id + '|' + String(p.text_en || '').length + '|' + String(p.text_ko || '').length;
+    if (passPairCache[ck]) return passPairCache[ck];
+    var pairs = passPairsBuild(p);
+    passPairCache[ck] = pairs;
+    return pairs;
+  }
+  function passPairsBuild(p) {
+    var whole = [{ en: String(p.text_en || ''), ko: String(p.text_ko || '') }];
+    var en = passSents(p.text_en, false), ko = passSents(p.text_ko, true);
+    if (!en.length || !ko.length) return whole;
+    var al = shAlign(en, ko), blocks = [], used = {}, enOnly = 0, orphan = 0, i, j;
+    for (i = 0; i < en.length; i++) {
+      var ks = al[i] || [];
+      var last = blocks.length ? blocks[blocks.length - 1] : null;
+      if (last && ks.length && last.ref === ks) last.en.push(i);   // 2:1·2:2 묶음은 영어 문장들이 같은 한글 묶음을 함께 쓴다
+      else blocks.push({ en: [i], ko: ks.slice(), ref: ks });
+      for (j = 0; j < ks.length; j++) used[ks[j]] = 1;
+    }
+    for (j = 0; j < ko.length; j++) if (!used[j]) orphan++;
+    blocks.forEach(function (b) { if (!b.ko.length) enOnly++; });
+    // 문장이 한쪽뿐이거나(짧은 성경 구절) 정렬이 붙지 못한 문장이 많으면 통짜 영어 문단 → 한글 문단으로
+    if (en.length === 1 || ko.length === 1 || (orphan + enOnly) > Math.max(1, Math.round(Math.max(en.length, ko.length) * 0.15))) return whole;
+    // 정렬에서 빠진 한글 문장은 원래 순서 자리에 한글만 따로 둔다
+    for (j = 0; j < ko.length; j++) if (!used[j]) {
+      var at = blocks.length;
+      for (var b2 = 0; b2 < blocks.length; b2++) {
+        if (blocks[b2].ko.length && blocks[b2].ko[0] > j) { at = b2; break; }
+      }
+      blocks.splice(at, 0, { en: [], ko: [j], ref: null });
+    }
+    return blocks.map(function (b) {
+      return {
+        en: b.en.map(function (x) { return en[x].s; }).join(' '),
+        ko: b.ko.map(function (x) { return ko[x].s; }).join(' ')
+      };
+    });
+  }
+  function passPairsHtml(p) {
+    return passPairs(p).map(function (pr) {
+      var enHtml = pr.en ? '<p class="pen-s">' + highlightPassage(pr.en, p.key_words) + '</p>' : '';
+      var koHtml = pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '';
+      // 한글 가리기 상태 — 한글 줄은 꽁꽁 숨기고, 영어 문장을 누르면(pass-ko-peek) 그 문장의 한글만 나온다
+      if (S.hideKo) return '<div class="pair hide-ko" data-act="pass-ko-peek">' + enHtml + koHtml + '</div>';
+      return '<div class="pair">' + enHtml + koHtml + '</div>';
+    }).join('');
+  }
+
   function renderPassageList() {
     var blocks = [], cur = null;
     S.passages.forEach(function (p) {
@@ -4105,7 +4189,7 @@ body{
         '<button class="ghost small' + (S.copyUnonly ? ' on' : '') + '" data-act="copy-unonly" aria-pressed="' + (S.copyUnonly ? 'true' : 'false') + '">미필사만</button>';
     }
     if (!list.length) { $('passList').innerHTML = '<div class="card empty">' + (S.copyUnonly ? '미필사 단행본 말씀이 없어요.' : '이 출처의 말씀이 없어요.') + '</div>'; return; }
-    $('passList').innerHTML = list.map(function (p) {
+    $('passList').innerHTML = (S.hideKo ? '<div class="pairhint">' + ic('eyeoff') + '한글을 가렸어요 — 영어 문장을 누르면 그 문장의 뜻만 볼 수 있어요</div>' : '') + list.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -4116,10 +4200,7 @@ body{
         '<div class="card-top"><span class="badge' + badgeCls + '">' + esc(p.source) + '</span>' +
           (read ? '<span class="pr-readtag">' + ic('check', 'sm') + ' 읽음</span>' : '') + '</div>' +
         '<h3 class="ptitle">' + esc(p.title) + '</h3>' +
-        '<p class="pen">' + highlightPassage(p.text_en, p.key_words) + '</p>' +
-        (S.hideKo
-          ? '<p class="pko hidden-ko" data-act="pass-ko-reveal" data-id="' + esc(p.id) + '">' + esc(p.text_ko) + '</p>'
-          : '<p class="pko">' + esc(p.text_ko) + '</p>') +
+        '<div class="pairlist">' + passPairsHtml(p) + '</div>' +
         (chips.length ? '<div class="kwrow">' + chips.map(function (k) {
           return '<button class="kwchip" data-act="word-open" data-w="' + esc(k.toLowerCase()) + '">' + esc(k) + '</button>';
         }).join('') + '</div>' : '') +
@@ -6687,9 +6768,9 @@ body{
     if (act === 'pr-amen') { prMarkChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'pr-speak') { prSpeakChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10), t); return; }
     if (act === 'ko-toggle') { S.hideKo = !S.hideKo; renderPassages(); return; }
+    if (act === 'pass-ko-peek') { t.classList.add('peek'); return; }
     if (act === 'copy-toggle') { copyToggle(t.getAttribute('data-id')); return; }
     if (act === 'copy-unonly') { S.copyUnonly = !S.copyUnonly; renderPassageList(); return; }
-    if (act === 'pass-ko-reveal') { t.classList.remove('hidden-ko'); return; }
     if (act === 'word-open') { openWordPopup(t.getAttribute('data-w')); return; }
     if (act === 'ws-close') { closeWordSheet(); return; }
     if (act === 'ws-star') { var w1 = t.getAttribute('data-id'); queueProgress(w1, { favorite: !isFav(w1) }, false); renderWordPopup(); if (S.tab === 'book') renderBook(); if (S.tab === 'study') renderStudy(); renderStats(); return; }
