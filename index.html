@@ -1655,10 +1655,11 @@ body{
   --shadow-sm:0 1px 2px rgba(50,43,40,.06), 0 2px 8px rgba(50,43,40,.03);
   --r:20px; --r-sm:14px;
   --font-ui:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
-  --font-en:'Cormorant Garamond','Gowun Batang',Georgia,serif;
+  --font-en:'Inter','Noto Sans KR',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --font-ko:'Gowun Batang','Noto Serif KR',Georgia,serif;
-  --font-serif:'Cormorant Garamond','Gowun Batang',Georgia,serif;
+  --font-serif:'Inter','Noto Sans KR',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --font-hand:'Gowun Batang','Noto Serif KR',Georgia,serif;
+  --font-deco:'Cormorant Garamond','Gowun Batang',Georgia,serif;
   --tabbar-h:64px;
   color-scheme:light;
 }
@@ -1686,15 +1687,15 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .eyebrow{font-size:10.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink3);line-height:1.4}
 .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:2px}
 .head-title{font-family:var(--font-ko);font-weight:700;font-size:25px;line-height:1.15;letter-spacing:-.6px;color:var(--ink)}
-.head-sub{font-family:var(--font-en);font-style:italic;font-weight:500;font-size:13.5px;line-height:1.15;color:var(--ink2);margin-top:1px}
-.head-note{font-family:var(--font-en);font-style:italic;font-size:13px;color:var(--ink2);margin-bottom:3px;white-space:nowrap}
+.head-sub{font-family:var(--font-deco);font-style:italic;font-weight:500;font-size:13.5px;line-height:1.15;color:var(--ink2);margin-top:1px}
+.head-note{font-family:var(--font-deco);font-style:italic;font-size:13px;color:var(--ink2);margin-bottom:3px;white-space:nowrap}
 
 /* ── 상단 바 ── */
 .top{background:rgba(242,232,225,.9);border-bottom:0;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 18px 6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .top-in{max-width:760px}
 .brand-ic{width:32px;height:32px;flex:0 0 32px;border-radius:10px;box-shadow:0 4px 10px -6px rgba(50,43,40,.35);transform:rotate(-3deg)}
 .top .brand{gap:9px}
-.top .brand .sub{font-family:var(--font-en);font-style:italic;font-size:13px;color:var(--ink2);font-weight:500;letter-spacing:0}
+.top .brand .sub{font-family:var(--font-deco);font-style:italic;font-size:13px;color:var(--ink2);font-weight:500;letter-spacing:0}
 .learner{background-color:var(--ivory);color:var(--clay-2);border:0;box-shadow:var(--shadow-sm);padding:7px 26px 7px 12px;font-size:12px;font-weight:600;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2383776E' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
 .sfxbtn{width:34px;height:34px;background:var(--ivory);box-shadow:var(--shadow-sm);color:var(--clay-2);border:0}
 .sfxbtn .ic{width:16px;height:16px}
@@ -1707,7 +1708,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .section h3,.rescard h3,.sheethead h2,.rev-head h3,.ptitle,.gtitle,.tv-title,.td-title,.card-title,.wt,.min-title,.rtitle,.m-done-t{font-family:var(--font-ko);font-weight:700;letter-spacing:-.3px}
 .section h3{font-size:16px;margin-bottom:8px;color:var(--ink)}
 .section h3 .ic,.rescard h3 .ic{color:var(--clay-2)}
-.section h3 small{font-family:var(--font-en);font-style:italic;font-weight:500;font-size:11.5px;color:var(--ink3);letter-spacing:0;margin-left:2px}
+.section h3 small{font-family:var(--font-deco);font-style:italic;font-weight:500;font-size:11.5px;color:var(--ink3);letter-spacing:0;margin-left:2px}
 .rsub,.rdesc,.help,.hint,.tip{color:var(--ink2)}
 .tip{font-weight:400;font-size:11.5px;line-height:1.6}
 .today-sub{font-size:11.5px;color:var(--ink2);font-weight:500;margin-top:4px}
@@ -1765,9 +1766,9 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .goal-top{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(246,237,230,.6);font-weight:600}
 .goal-top .k{font-family:var(--font-ko);letter-spacing:.5px;font-size:11px;text-transform:none;color:rgba(246,237,230,.72)}
 .goal-mid{display:flex;align-items:baseline;justify-content:space-between;margin-top:-1px}
-.goal-num{font-family:var(--font-en);font-weight:600;font-size:40px;line-height:1.02;letter-spacing:-.5px;color:#FAF2EB}
+.goal-num{font-family:var(--font-en);font-weight:700;font-size:40px;line-height:1.02;letter-spacing:-.02em;color:#FAF2EB}
 .goal-num small{font-size:21px;font-weight:500;margin-left:1px;color:rgba(250,242,235,.8)}
-.goal-frac{font-family:var(--font-en);font-size:18px;font-weight:600;color:#FAF2EB}
+.goal-frac{font-family:var(--font-en);font-size:18px;font-weight:700;color:#FAF2EB}
 .goal-frac small{font-family:var(--font-ui);font-size:11.5px;font-weight:500;color:rgba(246,237,230,.65);margin-left:4px;letter-spacing:0}
 .goal-bar{height:6px;border-radius:99px;background:rgba(246,237,230,.16);overflow:hidden;margin-top:5px}
 .goal-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D5886D,#E0A188);box-shadow:0 0 10px rgba(213,136,109,.45)}
@@ -1778,7 +1779,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .routine{background:var(--ivory);padding:10px 10px 9px}
 .routine-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 5px}
 .card-title{font-size:16px}
-.card-meta{font-family:var(--font-en);font-style:italic;font-size:12.5px;color:var(--ink3)}
+.card-meta{font-family:var(--font-deco);font-style:italic;font-size:12.5px;color:var(--ink3)}
 .rows{display:flex;flex-direction:column;gap:3px}
 .rows .row{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px 0 12px;border-radius:10px;font-size:13px;background:var(--ivory-2);border:1px solid rgba(50,43,40,.06);width:100%;text-align:left}
 .rows .row.done{background:var(--sage);border-color:transparent}
@@ -1814,9 +1815,9 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;letter-spacing:.2px;padding:3px 8px;border-radius:99px;background:var(--sand);color:#7A6557;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
 .tag.sage{background:var(--sage);color:#475549}
 .tag.clay{background:rgba(213,136,109,.16);color:var(--clay-2)}
-.min-src{font-family:var(--font-en);font-style:italic;font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.min-src{font-family:var(--font-deco);font-style:italic;font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .min-title{font-family:var(--font-ko);font-size:14.5px;font-weight:700;margin-top:4px;line-height:1.3;color:var(--ink);letter-spacing:-.3px}
-.min-en{font-family:var(--font-en);font-size:15px;font-weight:600;line-height:1.3;color:#403833;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.min-en{font-family:var(--font-en);font-size:15px;font-weight:500;line-height:1.55;color:#403833;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .min-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
 .min-en2{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .min-acts{display:flex;gap:6px;flex:0 0 auto;align-items:center}
@@ -1832,7 +1833,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .min-more summary::-webkit-details-marker{display:none}
 .min-more summary::before{content:"▸ ";color:var(--clay-2)}
 .min-more[open] summary::before{content:"▾ "}
-.min-full{font-family:var(--font-en);font-size:16px;font-weight:600;line-height:1.45;color:#403833;margin:8px 0 4px}
+.min-full{font-family:var(--font-en);font-size:16px;font-weight:500;line-height:1.6;color:#403833;margin:8px 0 4px}
 .min-fullko{font-family:var(--font-ui);font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0}
 
 /* 오늘 카드(말씀·기도·문법·섀도잉·누림) */
@@ -1840,14 +1841,14 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .today-fold{padding:0}
 .today-fold > summary{font-family:var(--font-ko);font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.3px;padding:14px 16px}
 .today-fold > summary .ic{color:var(--clay-2)}
-.today-fold > summary small{font-family:var(--font-en);font-style:italic;font-size:12px;font-weight:500;color:var(--ink3);letter-spacing:0}
+.today-fold > summary small{font-family:var(--font-deco);font-style:italic;font-size:12px;font-weight:500;color:var(--ink3);letter-spacing:0}
 .today-fold > .fold-body{padding:0 16px 15px}
 .vcard{border-radius:var(--r);background:var(--ivory);border:0;padding:14px 0 4px;margin-bottom:0;box-shadow:none}
 .vcard.ministry,.vcard.prayer{border-left:0}
 .vhead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .vsrc{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;letter-spacing:.2px;padding:3px 9px;border-radius:99px;background:var(--sage);color:#475549;line-height:1.45}
 .vtitle{font-family:var(--font-ko);font-size:15px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.4;letter-spacing:-.3px}
-.ven{font-family:var(--font-en);font-size:19px;font-weight:600;line-height:1.32;color:#352E2A;margin:6px 0 3px;letter-spacing:0;overflow-wrap:anywhere}
+.ven{font-family:var(--font-en);font-size:18px;font-weight:500;line-height:1.55;color:#352E2A;margin:6px 0 3px;letter-spacing:0;overflow-wrap:anywhere}
 .vko,.tv-ko{font-family:var(--font-ui);font-size:12.5px;line-height:1.55;color:var(--ink2);margin:0;overflow-wrap:anywhere;font-weight:400}
 .tv-pron{font-size:11px;color:var(--ink3);margin-top:5px;font-weight:500}
 .pr-row{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -1861,7 +1862,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .gpat{font-size:12px;color:var(--clay-2);margin:9px 0 2px;padding:8px 11px;background:rgba(213,136,109,.13);border-radius:11px;line-height:1.55;font-weight:600}
 .gpat b{font-weight:700}
 .gex{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
-.gex-body{font-family:var(--font-en);font-size:17px;font-weight:600;line-height:1.55;letter-spacing:0;color:#352E2A}
+.gex-body{font-family:var(--font-en);font-size:16px;font-weight:500;line-height:1.6;letter-spacing:0;color:#352E2A}
 .grole{padding:1px 4px;border-radius:5px}
 .gr-s{background:var(--sage-2);color:var(--sage-ink)}
 .gr-v{background:var(--clay-soft);color:var(--clay-2)}
@@ -1911,10 +1912,10 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .fx-star{color:var(--ink3)}
 .fx-star.on{color:var(--clay)}
 .fx-star.on .ic{fill:var(--clay);stroke:var(--clay)}
-.fx-word{font-family:var(--font-en);font-size:72px;font-weight:600;line-height:1.05;letter-spacing:.2px;text-align:center;color:#2F2925;margin-top:6px;overflow-wrap:anywhere;word-break:break-word;max-width:100%;font-variant-numeric:lining-nums}
-.fx-word.long{font-size:44px;line-height:1.12;letter-spacing:-.2px}
-.fx-word.xlong{font-size:28px;line-height:1.22;letter-spacing:-.2px}
-.fx-stage.revealed .fx-word,.fx-stage.flashing .fx-word{font-size:40px;letter-spacing:0;margin-top:0}
+.fx-word{font-family:var(--font-en);font-size:72px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-align:center;color:#2F2925;margin-top:6px;overflow-wrap:anywhere;word-break:break-word;max-width:100%;font-variant-numeric:lining-nums}
+.fx-word.long{font-size:44px;line-height:1.12;letter-spacing:-.02em}
+.fx-word.xlong{font-size:28px;line-height:1.22;letter-spacing:-.02em}
+.fx-stage.revealed .fx-word,.fx-stage.flashing .fx-word{font-size:40px;letter-spacing:-.02em;margin-top:0}
 .fx-stage.revealed .fx-word.long,.fx-stage.flashing .fx-word.long{font-size:30px}
 .fx-stage.revealed .fx-word.xlong,.fx-stage.flashing .fx-word.xlong{font-size:23px}
 .fx-pron{text-align:center;font-size:12.5px;color:var(--ink3);letter-spacing:.3px;margin-top:4px;font-weight:500}
@@ -1925,7 +1926,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .fx-meta{margin-top:5px;font-size:11px;font-weight:500;color:var(--ink3);text-align:center;line-height:1.5;overflow-wrap:anywhere}
 .fx-div{width:100%;height:1px;background:rgba(50,43,40,.09);margin:16px 2px 12px}
 .fx-ex{position:relative;width:100%;margin-top:0;background:transparent;border-radius:0;padding:0;text-align:center}
-.fx-ex .en{font-family:var(--font-en);font-weight:600;font-style:italic;font-size:18px;line-height:1.3;color:#403833;text-align:center;letter-spacing:0;overflow-wrap:anywhere;padding:0 14px}
+.fx-ex .en{font-family:var(--font-en);font-weight:500;font-style:normal;font-size:16.5px;line-height:1.55;color:#403833;text-align:center;letter-spacing:0;overflow-wrap:anywhere;padding:0 14px}
 .fx-ex .ko{font-size:12px;line-height:1.55;color:var(--ink2);text-align:center;margin-top:6px;font-weight:400}
 .fx-ex u.kw{font-style:normal;text-decoration:underline;text-decoration-color:var(--clay);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
 .fx-exspk{position:absolute;right:0;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--ivory-2);box-shadow:var(--shadow-sm);color:var(--clay-2);display:inline-flex;align-items:center;justify-content:center}
@@ -1975,11 +1976,16 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .passage{padding:14px 16px 12px;border-radius:var(--r);background:var(--ivory);border:0;box-shadow:var(--shadow);margin-bottom:8px}
 .passage .card-top{display:flex;align-items:center;gap:7px;margin-bottom:0;flex-wrap:wrap}
 .passage .card-top .badge{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.45}
+.passage .card-top .badge{flex:0 1 auto;min-width:0;max-width:calc(100% - 88px)}
+.passage .card-top .pko-btn{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:transparent;border:1px solid var(--line2);color:var(--ink2);font-family:var(--font-ui);font-size:10.5px;font-weight:600;letter-spacing:-.1px;white-space:nowrap}
+.passage .card-top .pko-btn .ic{width:12px;height:12px;stroke-width:1.8}
+.passage .card-top .pko-btn.on{background:var(--sage);border-color:transparent;color:#36423A}
+.passage .card-top .pko-btn:active{transform:scale(.97)}
 .ptitle{font-family:var(--font-ko);font-size:16.5px;font-weight:700;line-height:1.4;letter-spacing:-.4px;color:var(--ink);margin:7px 0 2px}
 .pairlist{display:flex;flex-direction:column;gap:0;margin:2px 0 0}
 .passage .pair{padding:5px 0 6px;border-radius:12px;position:relative;display:flex;flex-direction:column;gap:2px}
 .passage .pair + .pair{padding-top:5px;border-top:1px solid rgba(50,43,40,.07)}
-.pen-s{position:relative;font-family:var(--font-en);font-weight:600;font-size:19px;line-height:1.3;color:#352E2A;letter-spacing:0;margin:0 -8px;padding:5px 8px;border-radius:12px;cursor:pointer;overflow-wrap:anywhere;transition:background .18s}
+.pen-s{position:relative;font-family:var(--font-en);font-weight:500;font-size:17px;line-height:1.6;color:#352E2A;letter-spacing:-.1px;margin:0 -8px;padding:5px 8px;border-radius:12px;cursor:pointer;overflow-wrap:anywhere;transition:background .18s}
 .pen-s:active{background:rgba(234,219,208,.6)}
 .pen-s.speaking{background:var(--sand);margin:2px -8px;padding:8px 36px 8px 8px;box-shadow:inset 3px 0 0 var(--clay)}
 .pen-s.speaking::after{content:"";position:absolute;right:7px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ivory-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23AE5F43' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.3L11.5 18V6L7.3 9.5z'/%3E%3Cpath d='M15 9a4.2 4.2 0 0 1 0 6'/%3E%3C/svg%3E") center/12px 12px no-repeat}
@@ -2004,9 +2010,9 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 #praySeg{margin-bottom:10px}
 .pray{background:var(--ivory);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px 13px;margin-bottom:8px}
 .pray .card-top{display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap}
-.pray .card-top .src{font-family:var(--font-en);font-style:italic;font-size:12.5px;color:var(--ink3);font-weight:500}
+.pray .card-top .src{font-family:var(--font-deco);font-style:italic;font-size:12.5px;color:var(--ink3);font-weight:500}
 .pray .ptitle{margin-top:5px}
-.phex{font-family:var(--font-en);font-size:21px;font-weight:600;line-height:1.32;letter-spacing:0;color:#352E2A;margin:5px 0 4px;overflow-wrap:anywhere}
+.phex{font-family:var(--font-en);font-size:18px;font-weight:500;line-height:1.6;letter-spacing:0;color:#352E2A;margin:5px 0 4px;overflow-wrap:anywhere}
 .phex .pko{display:none}
 .pko2{font-family:var(--font-ui);font-size:13px;line-height:1.6;font-weight:400;color:var(--ink2);margin-top:4px}
 .hidebox{background:var(--paper2);border-radius:12px;padding:14px 12px;text-align:center;font-size:12px;color:var(--ink2);margin:4px 0 8px;line-height:1.6;border:1px dashed var(--line2);font-weight:500}
@@ -2036,17 +2042,17 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .pr-chunk{background:var(--ivory);border:0;border-radius:14px;box-shadow:var(--shadow-sm);padding:11px 12px 10px}
 .pr-chunk.cur{border-color:transparent;box-shadow:0 0 0 2px rgba(213,136,109,.45)}
 .pr-chunk.done{background:var(--sage);border-color:transparent}
-.pr-en{font-family:var(--font-en);font-size:20px;font-weight:600;line-height:1.35;letter-spacing:0;color:#352E2A}
+.pr-en{font-family:var(--font-en);font-size:17px;font-weight:500;line-height:1.55;letter-spacing:0;color:#352E2A}
 .pr-chunk.done .pr-en{color:#36423A}
 .pr-listen{background:var(--clay);color:#FFF9F4;font-weight:700;border:0;height:30px}
 .pr-amen{background:var(--clay);color:#FFF9F4;box-shadow:0 4px 10px -5px rgba(174,95,67,.55);font-weight:700;border-radius:999px;padding:7px 13px}
 .pr-amen:active{transform:none;box-shadow:none}
 .pr-chunk.done .pr-amen{background:var(--ivory);color:var(--sage-ink);border:1.5px solid var(--sage-ink);box-shadow:none}
-.pr-pray-en{font-family:var(--font-en);font-size:16px;font-weight:600;line-height:1.4;color:var(--clay-2);border-top:1px dashed rgba(50,43,40,.12)}
+.pr-pray-en{font-family:var(--font-en);font-size:16px;font-weight:500;line-height:1.55;color:var(--clay-2);border-top:1px dashed rgba(50,43,40,.12)}
 .pr-chunk.done .pr-pray-en{color:var(--sage-ink)}
 .pr-pray-ko{color:var(--ink2);font-weight:400}
 .pr-done{color:var(--sage-ink);background:var(--ivory);border:1.5px dashed var(--sage-ink);border-radius:12px;font-weight:600}
-.pl-en{font-family:var(--font-en);font-size:22px;font-weight:600;line-height:1.35;color:#352E2A}
+.pl-en{font-family:var(--font-en);font-size:18px;font-weight:500;line-height:1.6;color:#352E2A}
 .pl-ko{font-family:var(--font-ui);font-size:13px;font-weight:400;line-height:1.65;color:var(--ink2)}
 .pl-ctrls button{border:1px solid var(--line2);background:var(--ivory-2);border-radius:999px;font-weight:600;font-size:12px}
 .pl-ctrls .pl-main{background:var(--clay);color:#FFF9F4;border-color:var(--clay);box-shadow:0 4px 10px -5px rgba(174,95,67,.55)}
@@ -2073,7 +2079,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .gq-tokens{display:flex;flex-wrap:wrap;gap:6px}
 .gtok,.qtok{border:1px solid var(--line);background:var(--ivory-2);box-shadow:none;border-radius:12px;font-family:var(--font-en);font-size:16px;font-weight:600;color:#2F2925;padding:8px 11px}
 .gtok.used,.qtok.used{opacity:.3}
-.gorder-ans,.qarr-ans{font-family:var(--font-en);font-size:17px;font-weight:600;background:var(--paper2);border-radius:12px;color:#352E2A}
+.gorder-ans,.qarr-ans{font-family:var(--font-en);font-size:17px;font-weight:500;line-height:1.55;background:var(--paper2);border-radius:12px;color:#352E2A}
 .gmuted{color:var(--ink2);font-family:var(--font-ui);font-size:11.5px;font-weight:500}
 .gq-fb{font-size:12.5px;font-weight:500;border-radius:12px;border:1px solid transparent}
 .gq-fb.ok{background:var(--sage);color:#36423A;border-color:transparent}
@@ -2088,7 +2094,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .pvimg{font-size:12px;line-height:1.65;color:#6E5A4B;margin-top:8px;background:var(--sand);border-radius:12px;padding:9px 11px;font-weight:400}
 .pvex .lab{color:var(--clay-2);font-weight:600;font-size:10px}
 .pvex .lab.mn{color:var(--sage-ink)}
-.pvex .en{font-family:var(--font-en);font-size:16px;line-height:1.45;font-weight:600;color:#352E2A}
+.pvex .en{font-family:var(--font-en);font-size:16px;line-height:1.55;font-weight:500;color:#352E2A}
 .pvex .ko{font-size:12px;color:var(--ink2);font-weight:400}
 .pvex .src{font-size:10px;color:var(--ink3);font-weight:500}
 .pvrate button{border:1px solid var(--line);background:var(--ivory-2);border-radius:12px;font-weight:600;font-size:12px;color:var(--ink2)}
@@ -2106,7 +2112,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .cv-day.rev{background:var(--clay-soft);color:var(--clay-2)}
 .cv-theme{color:var(--ink);font-weight:600}
 .cv-keywrap{padding:2px 16px 14px}
-.cv-key-en{font-family:var(--font-en);font-size:22px;font-weight:600;line-height:1.28;letter-spacing:0;color:#352E2A}
+.cv-key-en{font-family:var(--font-en);font-size:19px;font-weight:500;line-height:1.55;letter-spacing:0;color:#352E2A}
 .cv-key-ko{color:var(--ink2);font-weight:400;font-size:12.5px}
 .cv-body{padding:0 16px 16px}
 .cv-point{background:var(--paper2);border-radius:14px}
@@ -2119,7 +2125,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .cv-exn{background:var(--sand);color:var(--clay-2);font-family:var(--font-en);font-weight:700}
 .cv-who.a{background:var(--sand);color:#7A6557}
 .cv-who.b{background:var(--clay-soft);color:var(--clay-2)}
-.cv-en{font-family:var(--font-en);font-size:17px;font-weight:600;line-height:1.35;color:#352E2A;letter-spacing:0}
+.cv-en{font-family:var(--font-en);font-size:16.5px;font-weight:500;line-height:1.55;color:#352E2A;letter-spacing:0}
 .cv-ko{font-size:12px;color:var(--ink2);font-weight:400}
 .cv-hl{background:linear-gradient(180deg,transparent 58%,var(--clay-soft) 58%);color:var(--clay-2);font-weight:700}
 .cv-spk{background:rgba(213,136,109,.13);color:var(--clay-2);font-weight:600;border-radius:999px}
@@ -2151,7 +2157,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 #bookHiddenLink{background:var(--sand);color:#77665B;text-align:left;padding:10px 14px;border-radius:12px;font-size:11.5px;font-weight:600}
 .brow{border:0;background:var(--ivory);box-shadow:var(--shadow-sm);border-radius:16px;padding:12px 13px}
 .brow:active{background:var(--ivory-2)}
-.bword{font-family:var(--font-en);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:0;color:#2F2925}
+.bword{font-family:var(--font-en);font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:#2F2925}
 .bword small{font-family:var(--font-en);font-style:italic;font-weight:500;font-size:12.5px;color:var(--ink3)}
 .bmean{font-size:12.5px;color:var(--ink2);font-weight:400;margin-top:2px}
 .bdetailbox{border:0;background:var(--ivory);border-radius:0 0 16px 16px;box-shadow:var(--shadow)}
@@ -2174,11 +2180,11 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .bsrc{font-size:11px;color:var(--ink2);font-weight:400}
 .bmgr .ghost.small{background:var(--ivory-2);border:1px solid var(--line);border-radius:999px}
 .hrow{background:var(--ivory);border:0;border-radius:14px;box-shadow:var(--shadow-sm)}
-.hword{font-family:var(--font-en);font-size:19px;font-weight:600}
+.hword{font-family:var(--font-en);font-size:19px;font-weight:700}
 .hmean{font-weight:400;color:var(--ink2)}
 
 /* ── 진도 ── */
-.ring .rpct{font-family:var(--font-en);font-weight:600;font-size:34px;letter-spacing:-1px;color:var(--ink)}
+.ring .rpct{font-family:var(--font-en);font-weight:700;font-size:34px;letter-spacing:-.02em;color:var(--ink)}
 .ring .rlab{color:var(--ink3);font-weight:500}
 .ringside .rtitle{font-family:var(--font-ko);font-size:16px;font-weight:700}
 .ringside .rdesc{font-weight:400;color:var(--ink2)}
@@ -2188,14 +2194,14 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .tiles .tile:nth-child(2){background:var(--clay-soft)}
 .tiles .tile:nth-child(3){background:var(--sand)}
 .tiles .tile:nth-child(4){background:var(--ivory)}
-.tile b{font-family:var(--font-en);font-weight:600;font-size:25px;letter-spacing:0}
+.tile b{font-family:var(--font-en);font-weight:700;font-size:25px;letter-spacing:-.01em}
 .tile span{color:var(--ink2);font-weight:500;background:transparent}
 .tile .t-known{color:var(--sage-ink)} .tile .t-confused,.tile .t-unknown{color:var(--clay-2)}
 .kpis .kpi,.kpi{background:var(--paper2);border-radius:14px}
 .kpis .kpi:nth-child(1){background:var(--paper2)}
 .kpis .kpi:nth-child(2){background:var(--paper2)}
 .kpis .kpi:nth-child(3){background:var(--paper2)}
-.kpi b{font-family:var(--font-en);font-weight:600;font-size:25px;letter-spacing:0}
+.kpi b{font-family:var(--font-en);font-weight:700;font-size:25px;letter-spacing:-.01em}
 .kpi span{font-weight:500;color:var(--ink2)}
 .srow .slabel{font-weight:500;color:var(--ink);font-size:12px}
 .srow .slabel small{font-weight:400;color:var(--ink3)}
@@ -2205,15 +2211,15 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 
 /* ── 퀴즈 · 배열 · 복습 · 완료 화면 ── */
 .qtag{color:var(--ink2);font-weight:500}
-.qword{font-family:var(--font-en);font-size:44px;font-weight:600;letter-spacing:0;color:#2F2925}
+.qword{font-family:var(--font-en);font-size:44px;font-weight:700;letter-spacing:-.02em;color:#2F2925}
 .qword .qko{font-family:var(--font-ko);font-size:17px;font-weight:400;color:var(--ink2)}
-.qsen{font-family:var(--font-en);font-size:21px;font-weight:600;line-height:1.45;color:#352E2A;letter-spacing:0}
+.qsen{font-family:var(--font-en);font-size:17.5px;font-weight:500;line-height:1.58;color:#352E2A;letter-spacing:0}
 .qscore{color:var(--ink2);font-weight:500}
 .qopt .num{background:var(--sand);color:#77665B;font-weight:700;border-radius:8px}
 .qopt.correct .num{background:var(--sage-ink);color:#FFF9F4}
 .qopt.wrong .num{background:var(--clay-2);color:#FFF9F4}
 .qexplain{background:var(--paper2);border-radius:14px;font-weight:400}
-.qexplain .en{font-family:var(--font-en);font-size:17px;font-weight:600;color:#352E2A}
+.qexplain .en{font-family:var(--font-en);font-size:16.5px;font-weight:500;color:#352E2A}
 .qnext{width:100%;margin-top:14px;padding:14px;border-radius:999px;background:var(--clay);color:#FFF9F4;font-size:14px;font-weight:700;box-shadow:0 4px 10px -5px rgba(174,95,67,.55)}
 .qnext:active{transform:translateY(1px);box-shadow:0 2px 6px -4px rgba(174,95,67,.55)}
 .blank{color:transparent;border-bottom:2.5px solid var(--clay);background:rgba(213,136,109,.13)}
@@ -2235,7 +2241,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .a-ph{color:var(--ink3);font-weight:500}
 .achip{font-family:var(--font-en);font-size:18px;font-weight:600;color:#2F2925;background:var(--ivory-2);border:1px solid var(--line);border-radius:12px;padding:8px 13px;box-shadow:0 2px 6px -4px rgba(120,84,64,.3);letter-spacing:0}
 .achip.in{background:var(--sand);color:#352E2A;box-shadow:none;font-size:17px}
-.a-ans{font-family:var(--font-en);font-size:18px;font-weight:600;color:#2F2925}
+.a-ans{font-family:var(--font-en);font-size:18px;font-weight:500;line-height:1.55;color:#2F2925}
 .a-submit{background:var(--paper2);color:var(--ink3);border-radius:999px;font-weight:600}
 .a-submit.on{background:var(--clay);color:#FFF9F4;box-shadow:0 4px 10px -5px rgba(174,95,67,.55)}
 .a-fb{background:var(--ivory-2);border:1px solid var(--line);border-radius:16px;box-shadow:none}
@@ -2243,7 +2249,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .a-fb.no{box-shadow:0 0 0 1.5px var(--clay-2)}
 .a-verdict{color:var(--sage-ink);font-weight:700}
 .a-fb.no .a-verdict{color:var(--clay-2)}
-.a-ans-line{font-family:var(--font-en);font-size:18px;font-weight:600;color:#352E2A}
+.a-ans-line{font-family:var(--font-en);font-size:18px;font-weight:500;line-height:1.55;color:#352E2A}
 .a-expl{color:var(--ink)}
 .a-expl b{font-family:var(--font-en);font-weight:700}
 .a-expl-ko{color:var(--ink2);font-weight:400}
@@ -2262,7 +2268,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .rev-poolinfo b{font-family:var(--font-en);font-weight:700}
 .srbox{background:var(--ivory);border:1.5px solid rgba(213,136,109,.45);border-radius:22px;box-shadow:0 16px 36px -16px rgba(50,43,40,.4)}
 .sr-x{background:var(--paper2);color:var(--ink2)}
-.sr-target{background:var(--paper2);border-radius:12px;font-family:var(--font-en);font-size:17px;font-weight:600;color:#352E2A}
+.sr-target{background:var(--paper2);border-radius:12px;font-family:var(--font-en);font-size:17px;font-weight:500;line-height:1.55;color:#352E2A}
 .sr-manual{border-radius:999px;font-weight:700;background:var(--sage);color:#36423A}
 .sr-manual.on{background:var(--sage-ink);color:#FFF9F4}
 .sr-result.ok{background:var(--sage);color:#36423A}
@@ -2274,7 +2280,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .srbar i{background:linear-gradient(90deg,#D5886D,#E2A48C)}
 .srvt b{font-weight:700}
 .srvt span{font-weight:400}
-.srpct{font-family:var(--font-en);font-weight:600}
+.srpct{font-family:var(--font-en);font-weight:700}
 .srpct.ok{color:var(--sage-ink)}
 .srpct.no{color:var(--clay-2)}
 .srwords{font-family:var(--font-en);font-size:15px;font-weight:600}
@@ -2287,7 +2293,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .fb.no .fb-verdict{color:var(--clay-2)}
 .fb-word b{font-family:var(--font-en);font-weight:700;font-size:19px}
 .fb-word i{font-family:var(--font-en)}
-.fb-ex{font-family:var(--font-en);font-size:16px;line-height:1.4;color:var(--ink2);font-weight:600}
+.fb-ex{font-family:var(--font-en);font-size:16px;line-height:1.55;color:var(--ink2);font-weight:500}
 .fb-next{background:var(--clay);color:#FFF9F4;border-radius:999px;font-weight:700;box-shadow:0 4px 10px -5px rgba(174,95,67,.55)}
 .fb.no .fb-next{background:var(--clay-2);box-shadow:none}
 .fb-next:active{transform:translateY(1px);box-shadow:none}
@@ -2298,7 +2304,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .td-sub{color:var(--ink2);font-weight:400}
 .td-stats{gap:8px}
 .td-stat{background:var(--ivory-2);border:1px solid var(--line);box-shadow:none;border-radius:14px}
-.td-stat b{font-family:var(--font-en);font-weight:600;color:var(--clay-2);font-size:21px}
+.td-stat b{font-family:var(--font-en);font-weight:700;color:var(--clay-2);font-size:21px}
 .td-stat span{color:var(--ink2);font-weight:500;font-size:11px}
 .td-prog{background:var(--sand);color:#6E5A4B;border-radius:12px;font-weight:500}
 .td-btns{gap:8px}
@@ -2312,7 +2318,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .vfa-tip{color:var(--ink3);font-weight:500}
 .vf-chip{background:var(--ivory);border:1px solid var(--line2);color:var(--ink2);font-weight:600}
 .vf-chip.on{background:var(--sand);border-color:transparent;color:#6E5A4B}
-.vf-word{font-family:var(--font-en);font-size:20px;font-weight:600;color:#2F2925;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:8px 12px 7px}
+.vf-word{font-family:var(--font-en);font-size:20px;font-weight:700;color:#2F2925;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:8px 12px 7px}
 .vf-word.open{background:var(--sand);border-color:transparent}
 .vf-word .vf-ko{font-family:var(--font-ko);font-size:12px;font-weight:700;color:var(--clay-2)}
 .vf-dot{background:var(--line2)}
@@ -2345,7 +2351,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .sheetbox{background:var(--ivory);border-radius:24px 24px 0 0;box-shadow:0 -12px 36px -18px rgba(50,43,40,.45)}
 .sheethead h2{font-family:var(--font-ko);font-size:18px;font-weight:700;letter-spacing:-.3px}
 .xbtn{background:var(--paper2);color:var(--ink2)}
-.ws-word{font-family:var(--font-en);font-size:36px;font-weight:600;letter-spacing:0;color:#2F2925}
+.ws-word{font-family:var(--font-en);font-size:36px;font-weight:700;letter-spacing:-.02em;color:#2F2925}
 .ws-pos{font-family:var(--font-en);font-style:italic;color:var(--ink3)}
 .ws-mean{font-family:var(--font-ko);font-size:18px;font-weight:700;color:var(--ink)}
 .ws-meta{color:var(--ink2);font-weight:400}
@@ -2367,17 +2373,17 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .loading{color:var(--ink2);font-weight:500;font-size:12.5px}
 .kwbox{background:var(--paper2);border-radius:14px}
 .kwbox h4{color:var(--ink2);font-weight:600}
-.pg-sent{background:var(--paper2);font-family:var(--font-en);font-size:17px;font-weight:600;color:#352E2A}
+.pg-sent{background:var(--paper2);font-family:var(--font-en);font-size:17px;font-weight:500;line-height:1.6;color:#352E2A}
 .pg-sent mark{background:var(--clay-soft);color:var(--clay-2)}
 .pg-ko{font-size:12.5px;color:var(--ink2);font-weight:400}
 .pg-tip{background:rgba(213,136,109,.13);color:var(--clay-2);font-weight:600}
 .pg-why{color:var(--ink2);font-weight:400}
 .pg-frame{background:var(--ivory-2);border:1px solid var(--line);border-radius:12px;box-shadow:none}
-.pg-frame .en{font-family:var(--font-en);font-size:16px;font-weight:600;color:#352E2A}
+.pg-frame .en{font-family:var(--font-en);font-size:16px;font-weight:500;line-height:1.55;color:#352E2A}
 .pg-frame .ko{color:var(--ink2);font-weight:400}
 .pg-truth{background:var(--paper2);color:var(--ink2);font-weight:400}
 .pg-truth b{color:var(--clay-2);font-weight:700}
-.pg-chunk{border-bottom:1px solid var(--line);font-family:var(--font-en);font-size:16px;font-weight:600;color:#352E2A}
+.pg-chunk{border-bottom:1px solid var(--line);font-family:var(--font-en);font-size:16px;font-weight:500;line-height:1.55;color:#352E2A}
 .pg-chunk i{background:var(--sand);color:var(--clay-2)}
 .pgnote{border-top:1px dashed var(--line2)}
 .pgnote .pn-t{font-family:var(--font-ko);font-weight:700;color:var(--ink)}
@@ -2396,7 +2402,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 .enjoy-text{font-family:var(--font-en);font-size:16px;color:#352E2A}
 .enjoy-hint{font-weight:400;color:var(--ink3)}
 .tsh{font-family:var(--font-ui);border-bottom:1px solid var(--line)}
-.tsh-en{font-family:var(--font-en);font-size:18px;font-weight:600;line-height:1.35;color:#352E2A;letter-spacing:0}
+.tsh-en{font-family:var(--font-en);font-size:16.5px;font-weight:500;line-height:1.55;color:#352E2A;letter-spacing:0}
 .tsh-ko{font-family:var(--font-ui);font-size:12px;color:var(--ink2);font-weight:400}
 .tsh-badge{font-weight:600;font-size:10px;border-radius:999px;padding:3px 9px}
 .tsh-badge.pry{background:var(--clay-soft);color:var(--clay-2)}
@@ -2505,7 +2511,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     <header class="head w-head">
       <div class="eyebrow">Passages · 영한 대조</div>
       <div class="head-row"><h1 class="head-title">말씀</h1>
-        <button id="koToggle" class="w-switch" data-act="ko-toggle" aria-pressed="false"><span>한글 가리기</span><i class="sw"></i></button>
+        <button id="koToggle" class="w-switch" data-act="ko-toggle" aria-pressed="false"><span>해석 가리기</span><i class="sw"></i></button>
       </div>
     </header>
     <div class="chips" id="passGroup"></div>
@@ -2604,7 +2610,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
 
   var CATS = ['신학·경륜', '삼일신·그리스도', '교회·몸', '영적 생활', '믿음·구원', '성경 동사·표현', '사람·변화', '영단어 370', '빈출 기초', '직접 추가'];
   var GROUP_ORDER = ['RV', 'FTT', 'HWMR', 'HWMR25', 'HV', 'ATWL', 'NGB', 'MS', 'TH26', '370', 'YT', 'Hymns', '빈출 기초', '직접 추가', '기타'];
-  var GROUP_LABEL = { RV: '성경 구절', FTT: 'FTT', HWMR: 'HWMR (2026 가을)', HWMR25: 'HWMR 2025 여름', HV: '천상의 이상 3장', ATWL: 'A Time with the Lord', NGB: 'Unique Mind·Walk', MS: 'Ministry Samples', '370': '영단어 370', YT: '참고 영상', Hymns: '찬송', '빈출 기초': '빈출 기초 어휘', '직접 추가': '직접 추가', '기타': '기타' };
+  var GROUP_LABEL = { RV: '성경 구절', FTT: 'FTT', HWMR: '아브라함, 이삭, 야곱의 하나님', HWMR25: '그리스도를 누리고 체험함', HV: '하늘에 속한 이상 3장', ATWL: 'A Time with the Lord', NGB: 'Unique Mind·Walk', MS: 'Ministry', '370': '영단어 370', YT: '참고 영상', Hymns: '찬송', '빈출 기초': '빈출 기초 어휘', '직접 추가': '직접 추가', '기타': '기타' };
   var STATUS_LABEL = { known: '알겠음', confused: '모름', unknown: '모름' };
   var TYPE_LABEL = { prayer: ['기도', 'g-rose'], prophesy: ['신언', 'g-blue'], hymn: ['찬송', 'g-green'] };
 
@@ -2648,7 +2654,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
       { t: 'What is the Meaning of Life?', ch: 'Bibles for America', len: '2:49', url: 'https://youtu.be/nlvOrTq4Bes', desc: '사람은 몸·혼·영 세 부분으로 지어졌고, 영이 하나님을 접촉·영접·체험한다 — ‘a God-shaped vacuum’ (The Third Part 전도지 기반)' },
       { t: 'Love Prevails: Being Broken by the Lord’s Word', ch: 'HeavenlyFoods Js', len: '1:17:48', url: 'https://youtu.be/h5-nPxmrKd4', desc: '목양하시는 그리스도(cherishing · nourishing), 교회의 증가와 성장, 하나님의 마음에 관한 메시지' }
     ],
-    channel: { t: 'HeavenlyFoods Js (@heavenlyfoodsjs)', url: 'https://youtube.com/@heavenlyfoodsjs', desc: '“Food for God’s people” — 창세기 41:56. 이번 HWMR 「The God of Abraham, Isaac, and Jacob」 주제와 같은 제목의 영상들이 올라와 있습니다 (01 Knowing and Experiencing the God of Abraham…, 02 The God of Abraham Seen in His Dealings with Abraham, 02 The Offering of Isaac…, 03 Chosen, Dealt With, and Broken, 04 The Process of Maturity 등).' },
+    channel: { t: 'HeavenlyFoods Js (@heavenlyfoodsjs)', url: 'https://youtube.com/@heavenlyfoodsjs', desc: '“Food for God’s people” — 창세기 41:56. 이번 「아브라함, 이삭, 야곱의 하나님」 주제와 같은 제목의 영상들이 올라와 있습니다 (01 Knowing and Experiencing the God of Abraham…, 02 The God of Abraham Seen in His Dealings with Abraham, 02 The Offering of Isaac…, 03 Chosen, Dealt With, and Broken, 04 The Process of Maturity 등).' },
     sites: [
       { t: 'Hymnal.net', url: 'https://www.hymnal.net/en/home', desc: '영어 찬송 가사·악보·오디오 (Hymns #1003, #295, #535, #960, #910, #608 수록)' },
       { t: 'Living Stream Ministry', url: 'https://www.lsm.org', desc: '워치만 니 · 위트니스 리 사역 출판사' },
@@ -2670,7 +2676,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     todayDone: false, todayWrongOnly: false, vocabFinal: null, vmatch: null,
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
-    passGroup: 'all', passSource: 'all', hideKo: false, passSort: 'new', copyUnonly: false,
+    passGroup: 'all', passSource: 'all', hideKo: false, hideKoCards: {}, passSort: 'new', copyUnonly: false,
     prayView: 'both', prayFilter: 'all', blankMode: false, prayShow: {}, blankReveal: {},
     bookFilter: 'all', bookSearch: '', bookOpen: {}, bookDelConfirmId: null,
     wsWord: null, wsDelConfirmId: null,
@@ -2703,7 +2709,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     if (/^HV/.test(src) || /^Heavenly Vision/.test(src)) return 'HV';
     if (/^A Time with the Lord/.test(src)) return 'ATWL';
     if (/^The Unique Mind/.test(src)) return 'NGB';
-    if (/^MS/.test(src) || /^사역 말씀/.test(src)) return 'MS';
+    if (/^MS/.test(src) || /^사역 말씀/.test(src) || /^사역의 말씀/.test(src)) return 'MS';
     if (/^2026 추수감사절/.test(src)) return 'TH26';
     if (/^영단어 370/.test(src)) return '370';
     if (/^YT/.test(src)) return 'YT';
@@ -2717,6 +2723,17 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   function stripRV(src) {
     // '회복역'은 화면에서 쓰지 않는다 — 같은 뜻의 중립 표기 '성경'으로 바꾼다
     return String(src === null || src === undefined ? '' : src).replace(/회복역/g, '성경');
+  }
+
+  /* 화면 표시용 출처·라벨 변환 — 원본 source 문자열은 필터·카운트·정렬에 그대로 쓰고, 보여 줄 때만 바꾼다.
+     긴 문자열 우선: 'HWMR 2025 ...' → '그리스도를 누리고 체험함', 나머지 HWMR → '아브라함, 이삭, 야곱의 하나님'. */
+  function dispSrc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/사역\s*말씀/g, '사역의 말씀')
+      .replace(/\bMinistry\s*Samples?\b/gi, 'Ministry')
+      .replace(/HWMR\s*2025(?:\s*Summer|\s*여름)?/g, '그리스도를 누리고 체험함')
+      .replace(/HWMR(?:\s*2026)?(?:\s*가을)?/g, '아브라함, 이삭, 야곱의 하나님')
+      .replace(/천상의 이상/g, '하늘에 속한 이상');
   }
 
   /* ‘회복 안의 영단어 370’ — 하루 10개(10주 완성) 루틴: 날짜에 따라 37개 세트(각 10개)를 돌려준다 */
@@ -4088,7 +4105,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     if (w.pos) metaBits.push(esc(w.pos));
     if (freqOf(w)) metaBits.push('빈도 ' + freqOf(w) + '회');
     if (w.category) metaBits.push(esc(w.category));
-    if (w.source && w.source !== w.category) metaBits.push(esc(w.source));
+    if (w.source && w.source !== w.category) metaBits.push(esc(dispSrc(w.source)));
     var capTxt = S.studyFilter === 'today' ? ('오늘 단어 ' + total + '개') : ('학습 목록 ' + total + '개');
     var html = '<div class="fxcard">' +
       '<div class="progrow"><span class="fx-num"><b>' + (S.studyIdx + 1) + '</b> / ' + total + '</span>' +
@@ -4117,7 +4134,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
           '<button class="fx-exspk" data-act="speak-plain" data-t="' + esc(w.example_en) + '" aria-label="예문 듣기">' + ic('speaker') + '</button>' +
           '<p class="en">' + highlightExample(w.example_en, w.word) + '</p>' +
           (w.example_ko ? '<p class="ko">' + esc(w.example_ko) + '</p>' : '') +
-          '<div class="fx-src">' + esc(w.source || '') + '</div>' +
+          '<div class="fx-src">' + esc(dispSrc(w.source || '')) + '</div>' +
         '</div>' : '') +
       '</div>';
     }
@@ -5183,7 +5200,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   }
 
   /* ───────── 탭2: 말씀 대조 ───────── */
-  var PASS_GROUPS = [['all', '전체'], ['RV', '성경'], ['FTT', 'FTT'], ['HWMR', 'HWMR'], ['HWMR25', 'HWMR 2025'], ['HV', '천상의 이상 3장'], ['ATWL', 'A Time with the Lord'], ['NGB', 'Unique Mind·Walk'], ['MS', 'Ministry Samples'], ['TH26', '추수감사절 2026'], ['YT', '참고 영상']];
+  var PASS_GROUPS = [['all', '전체'], ['RV', '성경'], ['FTT', 'FTT'], ['HWMR', '아브라함, 이삭, 야곱의 하나님'], ['HWMR25', '그리스도를 누리고 체험함'], ['HV', '하늘에 속한 이상 3장'], ['ATWL', 'A Time with the Lord'], ['NGB', 'Unique Mind·Walk'], ['MS', 'Ministry'], ['TH26', '추수감사절 2026'], ['YT', '참고 영상']];
 
   /* 말씀 정렬 — 시트 행 순서가 곧 추가된 순서다. 최신순(new)이면 나중에 올라온 출처 묶음부터 보여 주고,
      같은 출처 안(한 편·한 장의 이어지는 말씀)은 원래 순서를 지킨다. */
@@ -5212,7 +5229,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     });
     if (S.passSort === 'new') sources.sort(function (a, b) { return srcLast[b] - srcLast[a]; });
     var sel = $('passSource');
-    sel.innerHTML = '<option value="all">전체 출처</option>' + sources.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+    sel.innerHTML = '<option value="all">전체 출처</option>' + sources.map(function (s) { return '<option value="' + esc(s) + '">' + esc(dispSrc(s)) + '</option>'; }).join('');
     if (S.passSource !== 'all' && sources.indexOf(S.passSource) < 0) S.passSource = 'all';
     sel.value = S.passSource;
     $('passSort').classList.toggle('on', S.passSort === 'new');
@@ -5285,12 +5302,20 @@ h1,h2,h3,h4{letter-spacing:-.3px}
       };
     });
   }
+  /* 카드별 해석 가리기 — S.hideKo(맨 위 전체 스위치)가 기본값이고, 카드에서 따로 누르면 S.hideKoCards[id]가 그 카드만 덮어쓴다.
+     맨 위 스위치(ko-toggle)를 누르면 S.hideKoCards를 비워 모든 카드가 다시 같은 상태로 맞춰진다. */
+  function passKoHidden(p) {
+    var pid = p && p.id;
+    if (pid && Object.prototype.hasOwnProperty.call(S.hideKoCards, pid)) return !!S.hideKoCards[pid];
+    return !!S.hideKo;
+  }
   function passPairsHtml(p) {
+    var hidden = passKoHidden(p);
     return passPairs(p).map(function (pr) {
       var enHtml = pr.en ? '<p class="pen-s" data-act="pass-en-speak" data-s="' + esc(pr.en) + '">' + highlightPassage(pr.en, p.key_words) + '</p>' : '';
       var koHtml = pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '';
-      // 한글 가리기 상태 — 한글 줄은 꽁꽁 숨기고, 영어 문장을 누르면(pass-ko-peek) 그 문장의 한글만 나온다
-      if (S.hideKo) return '<div class="pair hide-ko" data-act="pass-ko-peek">' + enHtml + koHtml + '</div>';
+      // 해석 가리기 상태 — 해석 줄은 꽁꽁 숨기고, 영어 문장을 누르면(pass-ko-peek) 그 문장의 해석만 나온다
+      if (hidden) return '<div class="pair hide-ko" data-act="pass-ko-peek">' + enHtml + koHtml + '</div>';
       return '<div class="pair">' + enHtml + koHtml + '</div>';
     }).join('');
   }
@@ -5315,16 +5340,19 @@ h1,h2,h3,h4{letter-spacing:-.3px}
         '<button class="ghost small' + (S.copyUnonly ? ' on' : '') + '" data-act="copy-unonly" aria-pressed="' + (S.copyUnonly ? 'true' : 'false') + '">미필사만</button>';
     }
     if (!list.length) { $('passList').innerHTML = '<div class="card empty">' + (S.copyUnonly ? '미필사 단행본 말씀이 없어요.' : '이 출처의 말씀이 없어요.') + '</div>'; return; }
-    $('passList').innerHTML = (S.hideKo ? '<div class="pairhint">' + ic('eyeoff') + '한글을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 뜻만 볼 수 있어요</div>' : '') + list.map(function (p) {
+    var anyHidden = list.some(passKoHidden);
+    $('passList').innerHTML = '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + list.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
       var isRV = g === 'RV';
       var open = isRV && prIsOpen(p.id);
       var read = isRV && prVerseDone(p.id);
+      var hid = passKoHidden(p);
       return '<article class="card passage">' +
-        '<div class="card-top"><span class="badge' + badgeCls + '">' + esc(p.source) + '</span>' +
-          (read ? '<span class="pr-readtag">' + ic('check', 'sm') + ' 읽음</span>' : '') + '</div>' +
+        '<div class="card-top"><span class="badge' + badgeCls + '">' + esc(dispSrc(p.source)) + '</span>' +
+          (read ? '<span class="pr-readtag">' + ic('check', 'sm') + ' 읽음</span>' : '') +
+          '<button class="pko-btn' + (hid ? ' on' : '') + '" data-act="pass-ko-toggle" data-id="' + esc(p.id) + '" aria-pressed="' + (hid ? 'true' : 'false') + '" aria-label="해석 ' + (hid ? '보기' : '가리기') + '">' + ic(hid ? 'eyeoff' : 'eye', 'sm') + '<span>' + (hid ? '해석 보기' : '해석 가리기') + '</span></button></div>' +
         '<h3 class="ptitle">' + esc(p.title) + '</h3>' +
         '<div class="pairlist">' + passPairsHtml(p) + '</div>' +
         (chips.length ? '<div class="kwrow">' + chips.map(function (k) {
@@ -5371,7 +5399,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
       '<div class="ws-word">' + esc(w.word) + '</div><div class="ws-pos">' + esc(w.pos || '') + '</div>' +
       (w.pron ? '<div class="ws-pron">발음 · ' + esc(w.pron) + '</div>' : '') +
       '<div class="ws-mean">' + esc(w.meaning_ko) + '</div>' +
-      '<div class="ws-meta">출처 · ' + esc(w.source || '') + (w.category && w.category !== w.source ? ' · ' + esc(w.category) : '') + (custom ? ' · 내가 추가' : (w.edited ? ' · 이 기기에서 수정됨' : '')) + '</div>' +
+      '<div class="ws-meta">출처 · ' + esc(dispSrc(w.source || '')) + (w.category && w.category !== w.source ? ' · ' + esc(w.category) : '') + (custom ? ' · 내가 추가' : (w.edited ? ' · 이 기기에서 수정됨' : '')) + '</div>' +
       '<div class="ws-btnrow">' +
       '<button data-act="speak-word" data-id="' + esc(w.id) + '">' + ic('speaker') + '발음 듣기</button>' +
       '<button class="' + (fav ? 'on' : '') + '" data-act="ws-star" data-id="' + esc(w.id) + '">' + ic('star') + (fav ? '즐겨찾기됨' : '즐겨찾기') + '</button>' +
@@ -5448,12 +5476,12 @@ h1,h2,h3,h4{letter-spacing:-.3px}
         (p.url ? '<a class="hlink" href="' + esc(p.url) + '" target="_blank" rel="noopener">hymnal.net에서 보기 ↗</a>' : '') +
         '</div>';
       return '<article class="card pray">' +
-        '<div class="card-top"><span class="badge ' + tl[1] + '">' + tl[0] + '</span><span class="src">' + esc(p.source || '') + '</span></div>' +
+        '<div class="card-top"><span class="badge ' + tl[1] + '">' + tl[0] + '</span><span class="src">' + esc(dispSrc(p.source || '')) + '</span></div>' +
         '<h3 class="ptitle">' + esc(p.title) + '</h3>' +
         (p.type === 'prophesy' && p.pattern_en ? '<div class="pat"><b>패턴</b> · ' + esc(p.pattern_en) + '</div>' : '') +
         (p.type === 'hymn' && p.pattern_en ? '<div class="pat">' + esc(p.pattern_en) + '</div>' : '') +
         enBody + koBody + (p.pron_ko ? '<div class="tv-pron">발음 · ' + esc(p.pron_ko) + '</div>' : '') + btns +
-        (p.tip_ko ? '<div class="tip">' + ic('bulb') + ' ' + esc(p.tip_ko) + '</div>' : '') +
+        (p.tip_ko ? '<div class="tip">' + ic('bulb') + ' ' + esc(dispSrc(p.tip_ko)) + '</div>' : '') +
         '</article>';
     }).join('');
     $('prayList').innerHTML = html;
@@ -5727,7 +5755,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
         h += '<div class="bdetailbox">' +
           (w.example_en ? '<div class="fex"><div class="en">' + esc(w.example_en) + '</div>' + (w.example_ko ? '<div class="ko">' + esc(w.example_ko) + '</div>' : '') + '</div>' : '') +
           (w.pron ? '<div class="bsrc">발음 · ' + esc(w.pron) + '</div>' : '') +
-          '<div class="bsrc">출처 · ' + esc(w.source || '') + (w.category && w.category !== w.source ? ' · ' + esc(w.category) : '') + (custom ? ' · 내가 추가' : (w.edited ? ' · 이 기기에서 수정됨' : '')) + '</div>' +
+          '<div class="bsrc">출처 · ' + esc(dispSrc(w.source || '')) + (w.category && w.category !== w.source ? ' · ' + esc(w.category) : '') + (custom ? ' · 내가 추가' : (w.edited ? ' · 이 기기에서 수정됨' : '')) + '</div>' +
           '<div class="bfig">' +
           '<button class="r0' + (stUnknown ? ' cur' : '') + '" data-act="rate" data-st="unknown" data-id="' + esc(w.id) + '">모름</button>' +
           '<button class="r2' + (st === 'known' ? ' cur' : '') + '" data-act="rate" data-st="known" data-id="' + esc(w.id) + '">알겠음</button>' +
@@ -5796,7 +5824,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     srcs.forEach(function (s) {
       var d = bySrc[s];
       var pk = Math.round(d.k / d.t * 100), pu = Math.round(d.u / d.t * 100);
-      h += '<div class="srow"><div class="slabel"><span>' + esc(s) + '</span><small>' + d.k + ' / ' + d.t + ' 알겠음 (' + Math.round(d.k / d.t * 100) + '%)</small></div>' +
+      h += '<div class="srow"><div class="slabel"><span>' + esc(dispSrc(s)) + '</span><small>' + d.k + ' / ' + d.t + ' 알겠음 (' + Math.round(d.k / d.t * 100) + '%)</small></div>' +
         '<div class="sbar"><i class="k" style="width:' + pk + '%"></i><i class="u" style="width:' + pu + '%"></i></div></div>';
     });
     h += '</div>';
@@ -5832,7 +5860,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   /* ───────── v2: 오늘의 학습 · 복습 · 문법 · 기도 세트 플레이어 ───────── */
   var PLAN_START = '2026-12-16';
   var PLAN_KEYS = ['words', 'verses', 'ministry', 'prayer', 'grammar'];
-  var PLAN_LABEL = { words: '단어 30개', verses: '말씀 기도로 먹기 (1구절)', ministry: '사역 말씀 1', prayer: '기도문 1', grammar: '문법 1주제' };
+  var PLAN_LABEL = { words: '단어 30개', verses: '말씀 기도로 먹기 (1구절)', ministry: '사역의 말씀 1', prayer: '기도문 1', grammar: '문법 1주제' };
   var TIER_LABEL = { 1: '1순위', 2: '2순위', 3: '3순위' };
   var ROLE_LABEL = { s: '주어', v: '동사·서술어', o: '목적어', m: '수식어(구·절)', c: '접속·관계사', x: '기타' };
 
@@ -6620,7 +6648,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   function todayVerseHtml(v) {
     var open = prIsOpen(v.id), read = prVerseDone(v.id);
     return '<article class="vcard tverse" data-vid="' + esc(v.id) + '">' +
-      '<div class="vhead"><div class="vsrc">' + esc(v.source) + '</div><div class="vhead-btns">' +
+      '<div class="vhead"><div class="vsrc">' + esc(dispSrc(v.source)) + '</div><div class="vhead-btns">' +
         '<button class="spk sq" data-act="speak-plain" data-pass="' + esc(v.id) + '" data-t="' + esc(v.text_en) + '" aria-label="듣기">' + ic('speaker') + '</button>' +
         '<button class="pr-toggle' + (open ? ' on' : '') + '" data-act="pr-toggle" data-id="' + esc(v.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + ic('heart') + '기도로 읽기</button>' +
         (read ? '<span class="pr-readtag">' + ic('check', 'sm') + ' 읽음</span>' : '') +
@@ -6667,7 +6695,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     var t0 = Date.parse(dateStr + 'T00:00:00Z');
     var off = (new Date(t0).getUTCDay() + 6) % 7;   // 월요일이 첫 칸
     var days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-    var rows = [['words', '단어'], ['verses', '말씀'], ['ministry', '사역'], ['prayer', '기도'], ['grammar', '문법']];
+    var rows = [['words', '단어'], ['verses', '말씀'], ['ministry', '사역의 말씀'], ['prayer', '기도'], ['grammar', '문법']];
     var h = '<div class="card week"><div class="week-grid">' +
       '<div class="wt">이번 주 공부</div>' +
       days.map(function (d, i) { return '<div class="wd' + (i === off ? ' now' : '') + '">' + d + '</div>'; }).join('');
@@ -6737,7 +6765,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
       '<div class="rows">' +
       wabiRoutineRow('words', '단어 ' + planWordN + '개', '<span class="c">' + wordsDone + '</span> / ' + planWordN, planDone(dateStr, 'words'), dateStr, '<button class="row-go" data-act="go-today-words">학습 →</button>') +
       wabiRoutineRow('verses', '말씀 기도로 먹기', esc(verses.length ? String(verses[0].title || '').split(' — ')[0] : ''), planDone(dateStr, 'verses'), dateStr) +
-      wabiRoutineRow('ministry', '사역 말씀 발췌 1', esc(mini ? mini.title : ''), planDone(dateStr, 'ministry'), dateStr) +
+      wabiRoutineRow('ministry', '사역의 말씀 발췌 1', esc(mini ? mini.title : ''), planDone(dateStr, 'ministry'), dateStr) +
       wabiRoutineRow('prayer', '기도문 1', esc(pray ? pray.title : ''), planDone(dateStr, 'prayer'), dateStr) +
       wabiRoutineRow('grammar', '문법 1주제', esc(gr ? gr.title : ''), planDone(dateStr, 'grammar'), dateStr, gr ? '<button class="row-go" data-act="today-grammar-open" data-id="' + esc(gr.id) + '">연습 →</button>' : '') +
       '</div>' +
@@ -6755,7 +6783,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     if (mini) {
       var miniKo = String(mini.text_ko || '').replace(/\s+/g, ' ').trim();
       h += '<div class="card ministry" id="today-ministry-card">' +
-        '<div class="min-top"><span class="tag">오늘의 사역 말씀 · 발췌 1</span><span class="min-src">' + esc(mini.source) + '</span></div>' +
+        '<div class="min-top"><span class="tag">오늘의 사역의 말씀 · 발췌 1</span><span class="min-src">' + esc(dispSrc(mini.source)) + '</span></div>' +
         '<div class="min-title">' + esc(mini.title) + '</div>' +
         '<p class="min-en">' + esc(mini.text_en) + '</p>' +
         '<div class="min-foot"><span class="min-en2">' + esc(miniKo) + '</span><span class="min-acts">' +
@@ -6784,7 +6812,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     if (pray) {
       h += '<div class="section" id="today-prayer-card"><h3>' + ic('heart') + '오늘의 기도 <small>기도문 1</small></h3>' +
         '<article class="vcard prayer"><div class="card-top"><span class="badge g-rose">' + esc(pray.type === 'hymn' ? '찬송' : (pray.type === 'prophesy' ? '신언' : '기도')) + '</span>' +
-        (pray.set_name ? '<span class="rsub">' + esc(pray.set_name) + '</span>' : '') + '</div>' +
+        (pray.set_name ? '<span class="rsub">' + esc(dispSrc(pray.set_name)) + '</span>' : '') + '</div>' +
         '<div class="vtitle">' + esc(pray.title) + '</div>' +
         '<p class="ven">' + fmtLines(pray.text_en) + '</p>' +
         '<p class="vko">' + fmtLines(pray.text_ko) + '</p>' +
@@ -6806,7 +6834,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
           (gr.pattern ? '<div class="gpat"><b>패턴</b> · ' + esc(gr.pattern) + '</div>' : '') +
           (gEx0 ? '<div class="gex"><div class="gex-body">' + (gEx0.structure && gEx0.structure.length ? renderStructure(gEx0.structure) : esc(gEx0.en)) + '</div>' +
             (gEx0.ko ? '<div class="gex-ko">' + esc(gEx0.ko) + '</div>' : '') +
-            '<div class="gex-src"><span>' + esc(gEx0.source || '') + '</span>' +
+            '<div class="gex-src"><span>' + esc(dispSrc(gEx0.source || '')) + '</span>' +
             '<button class="ghost mini" data-act="speak-plain" data-gp="' + esc(gr.id + '_ex1') + '" data-t="' + esc(gEx0.en) + '">' + ic('speaker') + '듣기</button></div></div>' : '') +
           '<div class="pr-row">' +
             '<button class="pr-toggle" data-act="today-grammar-open" data-id="' + esc(gr.id) + '">' + ic('pen') + '문법 탭에서 더 보기</button>' +
@@ -6822,7 +6850,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
         var k = dateStr + '|' + it.kind + ':' + it.id;
         var dn = !!shDone[k];
         h += '<div class="tsh' + (dn ? ' done' : '') + '">' +
-          '<div class="tsh-top"><span class="tsh-badge ' + (it.kind === 'prayer' ? 'pry' : 'bks') + '">' + esc(it.badge) + '</span><span class="tsh-src">' + esc(it.source) + '</span></div>' +
+          '<div class="tsh-top"><span class="tsh-badge ' + (it.kind === 'prayer' ? 'pry' : 'bks') + '">' + esc(it.badge) + '</span><span class="tsh-src">' + esc(dispSrc(it.source)) + '</span></div>' +
           (it.title ? '<div class="tsh-title">' + esc(it.title) + '</div>' : '') +
           '<div class="tsh-en">' + esc(it.text_en) + '</div>' +
           '<div class="tsh-ko">' + esc(it.text_ko) + '</div>' +
@@ -7011,7 +7039,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
       '<div class="rev-tools"><button data-act="rev-shuffle">' + ic('shuffle') + ' 다시 섞기</button><button data-act="rev-stop">그만두기</button></div>' +
       '</div>' +
       '<div class="card flash rev-card">' +
-      '<div class="card-top"><span class="badge">' + esc(w.category || '단어') + '</span><span class="src">' + esc(w.source) + '</span>' +
+      '<div class="card-top"><span class="badge">' + esc(w.category || '단어') + '</span><span class="src">' + esc(dispSrc(w.source)) + '</span>' +
       stChipHtml(w.id) + '<button class="star' + (fav ? ' on' : '') + '" data-act="rev-star" data-id="' + esc(w.id) + '" aria-label="즐겨찾기">' + ic('star') + '</button></div>' +
       '<div class="fword">' + esc(w.word) + '</div>' +
       '<div class="fpos">' + esc(w.pos || '') + ' <span class="fmeta">· ' + tierOf(w) + '순위 · 빈도 ' + freqOf(w) + '회' + (isTopPriority(w) ? ' · 우선암기' : '') + '</span></div>' +
@@ -7479,7 +7507,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
       h += '<div class="gex"><div class="gex-body">' + renderStructure(ex.structure) + '</div>' +
         (ex.structure && ex.structure.length ? '<div class="glegend">' + structureLegend(ex.structure) + '</div>' : '') +
         '<div class="gex-ko">' + esc(ex.ko) + '</div>' +
-        '<div class="gex-src">' + esc(ex.source) + ' <button class="ghost mini" data-act="speak-plain"' + (exi < 4 ? ' data-gp="' + esc(g.id + '_ex' + (exi + 1)) + '"' : '') + ' data-t="' + esc(ex.en) + '">' + ic('speaker') + '듣기</button></div></div>';
+        '<div class="gex-src">' + esc(dispSrc(ex.source)) + ' <button class="ghost mini" data-act="speak-plain"' + (exi < 4 ? ' data-gp="' + esc(g.id + '_ex' + (exi + 1)) + '"' : '') + ' data-t="' + esc(ex.en) + '">' + ic('speaker') + '듣기</button></div></div>';
     });
     h += '<div class="gquizhead">' + ic('pen') + '연습 문제</div>';
     qs.forEach(function (q, qi) {
@@ -7642,7 +7670,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
         : '<div class="pl-en">' + esc(p.text_en) + '</div>') +
       '<div class="pl-ko">' + esc(p.text_ko) + '</div>' +
       (p.pron_ko ? '<div class="pl-pron">발음 · ' + esc(p.pron_ko) + '</div>' : '') +
-      '<div class="pl-src">' + esc(p.source || '') + (p.set_name ? ' · ' + esc(p.set_name) : '') + '</div>' +
+      '<div class="pl-src">' + esc(dispSrc(p.source || '')) + (p.set_name ? ' · ' + esc(dispSrc(p.set_name)) : '') + '</div>' +
       '</div>' +
       '<div class="pl-ctrls">' +
       '<button data-act="player-prev">' + ic('chevL') + '이전</button>' +
@@ -7974,7 +8002,26 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     if (act === 'pr-toggle') { prToggleHar(t.getAttribute('data-id')); return; }
     if (act === 'pr-amen') { prMarkChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'pr-speak') { prSpeakChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10), t); return; }
-    if (act === 'ko-toggle') { if (passSpeakEl) stopPassageSpeak(); S.hideKo = !S.hideKo; renderPassages(); return; }
+    if (act === 'ko-toggle') { if (passSpeakEl) stopPassageSpeak(); S.hideKo = !S.hideKo; S.hideKoCards = {}; renderPassages(); return; }
+    if (act === 'pass-ko-toggle') {
+      var kpid = t.getAttribute('data-id') || '', kcard = t.closest('.passage');
+      var kn = !(Object.prototype.hasOwnProperty.call(S.hideKoCards, kpid) ? S.hideKoCards[kpid] : S.hideKo);
+      if (kn === !!S.hideKo) delete S.hideKoCards[kpid]; else S.hideKoCards[kpid] = kn;
+      if (kcard) {
+        var kps = kcard.querySelectorAll('.pair');
+        for (var ki = 0; ki < kps.length; ki++) {
+          kps[ki].classList.toggle('hide-ko', kn);
+          kps[ki].classList.remove('peek');
+          if (kn) kps[ki].setAttribute('data-act', 'pass-ko-peek'); else kps[ki].removeAttribute('data-act');
+        }
+      }
+      t.classList.toggle('on', kn);
+      t.setAttribute('aria-pressed', kn ? 'true' : 'false');
+      t.setAttribute('aria-label', '해석 ' + (kn ? '보기' : '가리기'));
+      t.innerHTML = ic(kn ? 'eyeoff' : 'eye', 'sm') + '<span>' + (kn ? '해석 보기' : '해석 가리기') + '</span>';
+      var kHint = $('pairHint'); if (kHint) kHint.hidden = !$('passList').querySelector('.pair.hide-ko');
+      return;
+    }
     if (act === 'pass-ko-peek') { t.classList.add('peek'); return; }
     if (act === 'pass-en-speak') {
       var pkp = t.closest('.pair.hide-ko'); if (pkp) pkp.classList.add('peek');   // 한글 가리기 중이면 뜻도 함께 살짝 보여 준다
