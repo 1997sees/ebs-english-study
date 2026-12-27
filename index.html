@@ -2609,8 +2609,8 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   'use strict';
 
   var CATS = ['신학·경륜', '삼일신·그리스도', '교회·몸', '영적 생활', '믿음·구원', '성경 동사·표현', '사람·변화', '영단어 370', '빈출 기초', '직접 추가'];
-  var GROUP_ORDER = ['RV', 'FTT', 'HWMR', 'HWMR25', 'HV', 'ATWL', 'NGB', 'MS', 'TH26', '370', 'YT', 'Hymns', '빈출 기초', '직접 추가', '기타'];
-  var GROUP_LABEL = { RV: '성경 구절', FTT: 'FTT', HWMR: '아브라함, 이삭, 야곱의 하나님', HWMR25: '그리스도를 누리고 체험함', HV: '하늘에 속한 이상 3장', ATWL: 'A Time with the Lord', NGB: 'Unique Mind·Walk', MS: 'Ministry', '370': '영단어 370', YT: '참고 영상', Hymns: '찬송', '빈출 기초': '빈출 기초 어휘', '직접 추가': '직접 추가', '기타': '기타' };
+  var GROUP_ORDER = ['RV', 'FTT', 'HWMR', 'HWMR25', 'HV', 'ATWL', 'NGB', 'MS', 'TH26', 'FE26', '370', 'YT', 'Hymns', '빈출 기초', '직접 추가', '기타'];
+  var GROUP_LABEL = { RV: '성경 구절', FTT: 'FTT', HWMR: '아브라함, 이삭, 야곱의 하나님', HWMR25: '그리스도를 누리고 체험함', HV: '하늘에 속한 이상 3장', ATWL: 'A Time with the Lord', NGB: 'Unique Mind·Walk', MS: 'Ministry', FE26: '가을 장로훈련 2026', '370': '영단어 370', YT: '참고 영상', Hymns: '찬송', '빈출 기초': '빈출 기초 어휘', '직접 추가': '직접 추가', '기타': '기타' };
   var STATUS_LABEL = { known: '알겠음', confused: '모름', unknown: '모름' };
   var TYPE_LABEL = { prayer: ['기도', 'g-rose'], prophesy: ['신언', 'g-blue'], hymn: ['찬송', 'g-green'] };
 
@@ -2711,6 +2711,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
     if (/^The Unique Mind/.test(src)) return 'NGB';
     if (/^MS/.test(src) || /^사역 말씀/.test(src) || /^사역의 말씀/.test(src)) return 'MS';
     if (/^2026 추수감사절/.test(src)) return 'TH26';
+    if (/^2026 가을 장로·책임형제 훈련집회/.test(src)) return 'FE26';
     if (/^영단어 370/.test(src)) return '370';
     if (/^YT/.test(src)) return 'YT';
     if (/^Hymns/.test(src)) return 'Hymns';
@@ -5200,7 +5201,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   }
 
   /* ───────── 탭2: 말씀 대조 ───────── */
-  var PASS_GROUPS = [['all', '전체'], ['RV', '성경'], ['FTT', 'FTT'], ['HWMR', '아브라함, 이삭, 야곱의 하나님'], ['HWMR25', '그리스도를 누리고 체험함'], ['HV', '하늘에 속한 이상 3장'], ['ATWL', 'A Time with the Lord'], ['NGB', 'Unique Mind·Walk'], ['MS', 'Ministry'], ['TH26', '추수감사절 2026'], ['YT', '참고 영상']];
+  var PASS_GROUPS = [['all', '전체'], ['RV', '성경'], ['FTT', 'FTT'], ['HWMR', '아브라함, 이삭, 야곱의 하나님'], ['HWMR25', '그리스도를 누리고 체험함'], ['HV', '하늘에 속한 이상 3장'], ['ATWL', 'A Time with the Lord'], ['NGB', 'Unique Mind·Walk'], ['MS', 'Ministry'], ['TH26', '추수감사절 2026'], ['FE26', '가을 장로훈련 2026'], ['YT', '참고 영상']];
 
   /* 말씀 정렬 — 시트 행 순서가 곧 추가된 순서다. 최신순(new)이면 나중에 올라온 출처 묶음부터 보여 주고,
      같은 출처 안(한 편·한 장의 이어지는 말씀)은 원래 순서를 지킨다. */
@@ -7264,7 +7265,7 @@ h1,h2,h3,h4{letter-spacing:-.3px}
   }
   function isMinistryPassage(p) {
     var g = srcGroup(p && p.source);
-    return g === 'FTT' || g === 'HWMR' || g === 'HWMR25' || g === 'HV' || g === 'ATWL' || g === 'NGB' || g === 'MS' || g === 'TH26';
+    return g === 'FTT' || g === 'HWMR' || g === 'HWMR25' || g === 'HV' || g === 'ATWL' || g === 'NGB' || g === 'MS' || g === 'TH26' || g === 'FE26';
   }
   function pgSentHtml(n) {
     var s = String(n.sent || ''), h = String(n.hl || '');
