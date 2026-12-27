@@ -559,7 +559,9 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
 .pairlist{display:flex;flex-direction:column;gap:10px;margin:2px 0 0}
 .pair{display:flex;flex-direction:column;gap:2px}
 .pair + .pair{padding-top:10px;border-top:1px dashed var(--line)}
-.pen-s{font-family:var(--font-serif);font-size:17px;line-height:1.56;margin:0;letter-spacing:-.1px;color:var(--ink);overflow-wrap:anywhere}
+.pen-s{font-family:var(--font-serif);font-size:17px;line-height:1.56;margin:-2px -6px;padding:2px 6px;border-radius:10px;letter-spacing:-.1px;color:var(--ink);overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s}
+.pen-s:active{background:var(--paper2)}
+.pen-s.speaking{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .pko-s{font-family:var(--font-ko);font-size:13.5px;line-height:1.56;color:var(--ink2);margin:0;font-weight:500;overflow-wrap:anywhere}
 .pair.hide-ko .pko-s{display:none}
 .pair.hide-ko.peek .pko-s{display:block}
@@ -2180,6 +2182,7 @@ body{
         var release = function () {
           try { var ix = _speechKeep.indexOf(u); if (ix >= 0) _speechKeep.splice(ix, 1); } catch (e) {}
           if (u.__btn) { try { clearTimeout(u.__btn.__spkT); u.__btn.classList.remove('speaking'); u.__btn.__spkT = null; } catch (e) {} }
+          if (u.__btn && u.__btn === passSpeakEl) { passSpeakEl = null; if (passSpeakTimer) { clearTimeout(passSpeakTimer); passSpeakTimer = null; } }
         };
         u.onend = release; u.onerror = release;
         _speechKeep.push(u);
@@ -2207,6 +2210,7 @@ body{
       if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) { toast('이 브라우저는 소리 내어 읽기를 지원하지 않아요'); return null; }
       var chunks = sentenceChunks(text);
       if (!chunks.length) return null;
+      if (passSpeakEl && (!opts || opts.btn !== passSpeakEl)) clearPassageSpeakMark();   // 다른 발화를 시작하면 말씀 문장 하이라이트는 지운다
       var v = bestEnVoice();
       var rate = (opts && opts.rate) || S.listenRate || 0.95;
       var dur = 0, utts = [];
@@ -2228,6 +2232,31 @@ body{
     spkPulseT = btn.__spkT = setTimeout(function () { btn.classList.remove('speaking'); btn.__spkT = null; }, Math.max(900, dur || 1500));
   }
   function speakTap(btn, text) { return speak(text, btn ? { btn: btn } : null); }
+
+  /* ── 말씀 탭 영한 줄 대조 — 영어 문장 한 줄을 탭하면 그 문장만 speak()(브라우저 내장 영어 음성)로 읽어 준다(2026-12-27).
+     재생 중인 같은 문장을 다시 탭하면 정지(토글). 다른 문장·전체 듣기·단어 MP3가 시작되면 이전 하이라이트를 지우고
+     발췌 전체 MP3(psaEl)는 멈춰 겹쳐 재생되지 않게 한다. ── */
+  var passSpeakEl = null, passSpeakTimer = null;
+  function clearPassageSpeakMark() {
+    if (passSpeakTimer) { clearTimeout(passSpeakTimer); passSpeakTimer = null; }
+    if (passSpeakEl) { try { passSpeakEl.classList.remove('speaking'); } catch (e) {} passSpeakEl = null; }
+  }
+  function stopPassageSpeak() {
+    clearPassageSpeakMark();
+    ssCancel();
+    try { _speechGen++; } catch (e) {}
+  }
+  function togglePassageSentence(el, text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!el || !clean) return;
+    if (passSpeakEl === el) { stopPassageSpeak(); return; }   // 재생 중인 같은 문장을 다시 탭 → 정지
+    try { stopPassageAudio(); stopWordAudio(); stopPrayerAudio(); stopGpAudio(); stopConvAudio(); } catch (e) {}
+    clearPassageSpeakMark();
+    var dur = speak(clean, { rate: S.listenRate, btn: el });
+    if (!dur) return;
+    passSpeakEl = el;
+    passSpeakTimer = setTimeout(function () { if (passSpeakEl === el) { passSpeakEl = null; passSpeakTimer = null; } }, Math.max(900, dur) + 1500);
+  }
 
   /* ── 단어 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/words/*.mp3, 1,201개(1·2순위) ──
      word_audio_urls.json의 값은 상대 경로 ./audio/words/{id}.mp3 (Content-Type: audio/mp3, Range 206 정상 → iOS Safari 재생 OK, attachment 헤더 없음).
@@ -2434,6 +2463,7 @@ body{
     stopPassageAudio();
     try { stopWordAudio(); stopConvAudio(); stopPrayerAudio(); stopGpAudio(); } catch (e) {}
     ssCancel();
+    clearPassageSpeakMark();
     var seq = ++psaSeq, settled = false;
     var el = new Audio();
     try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
@@ -4471,7 +4501,7 @@ body{
   }
   function passPairsHtml(p) {
     return passPairs(p).map(function (pr) {
-      var enHtml = pr.en ? '<p class="pen-s">' + highlightPassage(pr.en, p.key_words) + '</p>' : '';
+      var enHtml = pr.en ? '<p class="pen-s" data-act="pass-en-speak" data-s="' + esc(pr.en) + '">' + highlightPassage(pr.en, p.key_words) + '</p>' : '';
       var koHtml = pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '';
       // 한글 가리기 상태 — 한글 줄은 꽁꽁 숨기고, 영어 문장을 누르면(pass-ko-peek) 그 문장의 한글만 나온다
       if (S.hideKo) return '<div class="pair hide-ko" data-act="pass-ko-peek">' + enHtml + koHtml + '</div>';
@@ -4499,7 +4529,7 @@ body{
         '<button class="ghost small' + (S.copyUnonly ? ' on' : '') + '" data-act="copy-unonly" aria-pressed="' + (S.copyUnonly ? 'true' : 'false') + '">미필사만</button>';
     }
     if (!list.length) { $('passList').innerHTML = '<div class="card empty">' + (S.copyUnonly ? '미필사 단행본 말씀이 없어요.' : '이 출처의 말씀이 없어요.') + '</div>'; return; }
-    $('passList').innerHTML = (S.hideKo ? '<div class="pairhint">' + ic('eyeoff') + '한글을 가렸어요 — 영어 문장을 누르면 그 문장의 뜻만 볼 수 있어요</div>' : '') + list.map(function (p) {
+    $('passList').innerHTML = (S.hideKo ? '<div class="pairhint">' + ic('eyeoff') + '한글을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 뜻만 볼 수 있어요</div>' : '') + list.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -7076,8 +7106,13 @@ body{
     if (act === 'pr-toggle') { prToggleHar(t.getAttribute('data-id')); return; }
     if (act === 'pr-amen') { prMarkChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'pr-speak') { prSpeakChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10), t); return; }
-    if (act === 'ko-toggle') { S.hideKo = !S.hideKo; renderPassages(); return; }
+    if (act === 'ko-toggle') { if (passSpeakEl) stopPassageSpeak(); S.hideKo = !S.hideKo; renderPassages(); return; }
     if (act === 'pass-ko-peek') { t.classList.add('peek'); return; }
+    if (act === 'pass-en-speak') {
+      var pkp = t.closest('.pair.hide-ko'); if (pkp) pkp.classList.add('peek');   // 한글 가리기 중이면 뜻도 함께 살짝 보여 준다
+      togglePassageSentence(t, t.getAttribute('data-s') || '');
+      return;
+    }
     if (act === 'copy-toggle') { copyToggle(t.getAttribute('data-id')); return; }
     if (act === 'copy-unonly') { S.copyUnonly = !S.copyUnonly; renderPassageList(); return; }
     if (act === 'word-open') { openWordPopup(t.getAttribute('data-w')); return; }
