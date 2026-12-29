@@ -2988,6 +2988,91 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 .pr-en.speaking{background:#FCEAEA;box-shadow:inset 3px 0 0 var(--clay)}
 .sfxbtn.on{background:#FCEAEA;box-shadow:0 0 0 1.5px rgba(234,130,126,.32), 0 2px 10px rgba(234,130,126,.14)}
 .sfxbtn.off{background:#FFF5F5;color:#B49E9E;box-shadow:none}
+
+/* ════════════════════════════════════════════════════════════════
+   2026-12-29 — 홈 오늘의 정해진 코스 · 문법 문장 만들기 (조각 맞추기 · 틀 바꿔 끼우기)
+   ════════════════════════════════════════════════════════════════ */
+.home-course{background:#fff;border:1px solid rgba(234,130,126,.14);border-radius:22px;padding:14px 15px 11px;box-shadow:0 8px 24px rgba(234,130,126,.10),0 1px 2px rgba(234,130,126,.05);margin:0 0 18px}
+.home-course.all-done{background:linear-gradient(135deg,#FFF7F6 0%,#FCEAEA 100%);border-color:rgba(234,130,126,.34);box-shadow:0 10px 26px rgba(234,130,126,.16)}
+.hc-head{display:flex;align-items:center;gap:7px}
+.hc-title{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ko);font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.hc-title .ic{width:17px;height:17px;color:#EA827E}
+.hc-streak{margin-left:auto;font-size:11.5px;font-weight:800;color:#DE716D;background:#FCEAEA;border-radius:999px;padding:4px 9px;line-height:1.15;white-space:nowrap;letter-spacing:-.1px}
+.home-course.all-done .hc-streak{background:#EA827E;color:#fff}
+.hc-presets{display:flex;gap:4px;margin:9px 0 0;background:#FCEAEA;border-radius:12px;padding:3px}
+.hc-preset{flex:1;height:28px;border-radius:9px;font-size:11.5px;font-weight:700;color:#A98C8C;letter-spacing:-.1px;white-space:nowrap}
+.hc-preset.on{background:#fff;color:#DE716D;font-weight:800;box-shadow:0 1px 4px rgba(234,130,126,.16)}
+.hc-bar{height:7px;border-radius:99px;background:#FBE6E6;overflow:hidden;margin:10px 0 3px}
+.hc-bar i{display:block;height:100%;min-width:0;border-radius:99px;background:linear-gradient(90deg,#EA827E,#F39C98);transition:width .3s}
+.hc-rows{display:flex;flex-direction:column}
+.hc-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 1px;border-bottom:1px solid rgba(234,130,126,.09)}
+.hc-row:last-child{border-bottom:0}
+.hc-row:active{opacity:.7}
+.hc-dot{flex:0 0 19px;width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(234,130,126,.34);background:#FFF7F7;display:grid;place-items:center;color:#fff}
+.hc-dot svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hc-row.done .hc-dot{background:#EA827E;border-color:#EA827E}
+.hc-lbl{flex:1;min-width:0;font-family:var(--font-ko);font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-row.done .hc-lbl{color:#B47674}
+.hc-num{font-size:11.5px;font-weight:600;color:#A98C8C;white-space:nowrap;letter-spacing:-.1px}
+.hc-num b{font-family:var(--font-en);font-size:13px;font-weight:800;color:#DE716D}
+.hc-row:not(.done) .hc-num b{color:var(--ink)}
+.hc-chev{width:13px;height:13px;color:#E4C4C4;display:grid;place-items:center}
+.hc-chev .ic{width:12px;height:12px}
+.hc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:7px;border-top:1px solid rgba(234,130,126,.09)}
+.hc-sum{font-size:11.5px;font-weight:600;color:#A98C8C}
+.hc-done{font-family:var(--font-ko);font-size:13px;font-weight:800;color:#DE716D;letter-spacing:-.2px}
+.hc-more{font-size:11.5px;font-weight:700;color:#B08A8A;white-space:nowrap;padding:4px 2px}
+.hc-more:active{opacity:.7}
+
+/* ── 문법 서브탭(4개) · 문장 만들기 ── */
+#gramSubSeg{gap:2px;padding:4px}
+#gramSubSeg button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:11.5px;gap:3px;letter-spacing:-.3px}
+#gramSubSeg button .ic{width:13px;height:13px}
+.sb-seg{margin:0 0 10px}
+.sb-prog{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#A98C8C;margin:0 3px 9px}
+.sb-prog b{font-family:var(--font-en);color:#DE716D;font-weight:800;font-size:12.5px}
+.sb-dots{display:inline-flex;gap:3px;margin-left:3px}
+.sb-dot{width:7px;height:7px;border-radius:50%;background:#F6DADA;display:inline-block}
+.sb-dot.on{background:#EA827E}
+.sb-card{background:#fff;border:1px solid rgba(234,130,126,.14);border-radius:22px;padding:15px 16px 14px;box-shadow:0 8px 24px rgba(234,130,126,.10),0 1px 2px rgba(234,130,126,.05);margin:0 0 12px}
+.sb-card.solved{border-color:rgba(234,130,126,.34);background:linear-gradient(180deg,#FFF9F8 0%,#FFFFFF 62%)}
+.sb-top{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.sb-tag{font-size:10.5px;font-weight:800;color:#DE716D;background:#FCEAEA;border-radius:999px;padding:3px 9px;letter-spacing:-.1px;white-space:nowrap;flex:0 0 auto}
+.sb-tag.enj{background:#EA827E;color:#fff}
+.sb-src{flex:1;min-width:0;font-size:11px;font-weight:600;color:#B79A9A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-spk{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#FFF5F5;border:1px solid rgba(234,130,126,.2);color:#DE716D;display:grid;place-items:center}
+.sb-spk .ic{width:15px;height:15px}
+.sb-spk:active{transform:scale(.94)}
+.sb-ko{font-family:var(--font-ko);font-size:15.5px;font-weight:700;line-height:1.5;color:var(--ink);letter-spacing:-.3px;margin:0 0 12px;word-break:keep-all}
+.sb-answer{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;align-items:center;padding:9px 10px;border-radius:16px;background:#FFF7F7;border:1.5px dashed rgba(234,130,126,.3);margin-bottom:11px}
+.sb-answer.done{border-style:solid;border-color:rgba(234,130,126,.36);background:#FDF1F0}
+.sb-pchip{font-family:var(--font-en);font-size:14.5px;font-weight:600;color:#5A4444;background:#fff;border:1px solid rgba(234,130,126,.24);border-radius:11px;padding:6px 10px;line-height:1.3;letter-spacing:-.1px}
+.sb-pchip:active{transform:scale(.97)}
+.sb-pchip.lock{background:#FCEAEA;border-color:transparent;color:#3A2C2C;opacity:1}
+.sb-slot{width:34px;height:26px;border-radius:9px;background:rgba(234,130,126,.13)}
+.sb-tip{font-size:12px;font-weight:600;color:#C46763;margin:-4px 2px 9px}
+.sb-ok{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#DE716D;margin:-2px 2px 10px}
+.sb-ok .ic{width:14px;height:14px}
+.sb-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.sb-chip{font-family:var(--font-en);font-size:14.5px;font-weight:600;color:#5A3F3F;background:#FCEAEA;border-radius:999px;padding:8px 14px;line-height:1.25;letter-spacing:-.1px;transition:transform .08s}
+.sb-chip:active{transform:scale(.95);background:#F6BFBD}
+.sb-actions{display:flex;gap:7px;flex-wrap:wrap}
+.sb-actions .ghost.mini{flex:1;height:40px;font-size:12.5px;border-radius:13px;gap:4px;padding:0 6px}
+.sb-nextbtn{flex:1.4;height:40px;border-radius:13px;font-size:13px;font-weight:800;padding:0 10px}
+.sb-tpl-en{font-family:var(--font-en);font-size:18.5px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.2px;margin:2px 0 6px;word-break:normal;overflow-wrap:anywhere}
+.sb-tpl-ko{font-family:var(--font-ko);font-size:12.5px;font-weight:600;color:#9A8484;margin-bottom:13px;word-break:keep-all}
+.sb-blank{display:inline-block;min-width:62px;padding:0 8px;border-bottom:2px solid #EA827E;color:#DE716D;text-align:center;font-weight:700}
+.sb-blank.sm{min-width:44px;margin:0 2px;padding:0 4px;font-size:12.5px;border-bottom-width:1.5px}
+.sb-fill{background:linear-gradient(180deg,transparent 58%,#F6BFBD 58%);color:#C15F5B;font-weight:800;padding:0 2px}
+.sb-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.sb-opt{text-align:left;background:#FFF7F7;border:1.5px solid rgba(234,130,126,.2);border-radius:15px;padding:9px 11px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sb-opt b{font-family:var(--font-en);font-size:14px;font-weight:700;color:#3A2C2C;letter-spacing:-.1px;line-height:1.3}
+.sb-opt small{font-family:var(--font-ko);font-size:11px;font-weight:600;color:#A98C8C;line-height:1.35}
+.sb-opt.on{background:#FCEAEA;border-color:#EA827E}
+.sb-opt.on b{color:#DE716D}
+.sb-opt:active{transform:scale(.98)}
+.sb-built{background:#FFF7F7;border:1px solid rgba(234,130,126,.18);border-radius:16px;padding:10px 10px 9px;margin-top:2px}
+.sb-save.on{background:#FCEAEA;border-color:rgba(234,130,126,.4);color:#DE716D}
 </style>
 </head>
 <body>
@@ -3283,7 +3368,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     convFilter: 'all', convOpen: { 1: true }, convRev: {}, convSet: 'kim', conv30Filter: 'all',
     top300: null, todayIdSet: null,
     rev: { active: false, done: false, source: 'all', queue: [], round: 0, roundTotal: 0, roundShown: 0, wrongIds: {}, revealed: false, pending: null, flash: null },
-    player: { open: false, ids: [], idx: 0, mode: 'seq', playing: false, timer: null, hideEn: false, title: '' }
+    player: { open: false, ids: [], idx: 0, mode: 'seq', playing: false, timer: null, hideEn: false, title: '' },
+    sb: null
   };
 
   /* ───────── 유틸 ───────── */
@@ -5003,6 +5089,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     var w = S.studyList[S.studyIdx];
     if (!w) return;
     S.studyRevealed = !S.studyRevealed;
+    dailyAdd('words', w.id);
     if (!playWordAudio(w.id, { rate: S.listenRate })) speak(w.word, { rate: S.listenRate });
     renderCard();
   }
@@ -5476,6 +5563,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     S.quiz.lastOk = !!ok;
     S.quiz.total++; if (ok) S.quiz.score++;
     actAdd('quiz_total', 1); if (ok) actAdd('quiz_correct', 1);
+    dailyAdd('words', q.word.id);
     var st = ok ? 'known' : 'confused';
     var sp = srsNextPatch(q.word.id, st);
     queueProgress(q.word.id, { status: st, interval_days: sp.interval_days, next_review_at: sp.next_review_at, wrong_count: sp.wrong_count }, true);
@@ -5653,6 +5741,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     A.lastOk = ok;
     if (ok) A.score = (A.score || 0) + 1;
     actAdd('quiz_total', 1); if (ok) actAdd('quiz_correct', 1);
+    dailyAdd('words', q.word.id);
     var st = ok ? 'known' : 'confused';
     var sp = srsNextPatch(q.word.id, st);
     queueProgress(q.word.id, { status: st, interval_days: sp.interval_days, next_review_at: sp.next_review_at, wrong_count: sp.wrong_count }, true);
@@ -6039,7 +6128,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     chunks.forEach(function (_, k) { if (!S.pr.done[id + '|' + k]) all = false; });
     var msg = '';
     if (all) {
-      if (!S.prRead[id]) { S.prRead[id] = S.today || ''; prSaveRead(); S.readCounts = S.readCounts || {}; S.readCounts[id] = readCountOf(id) + 1; readSave(); refreshReadBadges(id); }
+      if (!S.prRead[id]) { S.prRead[id] = S.today || ''; prSaveRead(); S.readCounts = S.readCounts || {}; S.readCounts[id] = readCountOf(id) + 1; readSave(); refreshReadBadges(id); dailyAdd('bible', id); }
       // v4.3: 기도로 읽기는 오늘 1구절만 — 조각을 모두 아멘하면 곧바로 안내
       var dateStr = S.today || planDateStr(0);
       var pick = planDayIndex(dateStr) + (S.planSeed || 0);
@@ -6109,6 +6198,11 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     readSave();
     refreshReadBadges(id);
     refreshHomeReadTiles();
+    if (op !== 'auto') {   // 수동 읽음만 오늘 코스에 반영 — 오디오 재생(auto)은 세지 않는다
+      var mrdP = passageById(id);
+      if (mrdP) { var mrdG = srcGroup(mrdP.source); if (mrdG === 'RV') dailyAdd('bible', id); else if (passIsMinistry(mrdP)) dailyAdd('ministry', id); }
+      else if (prayById(id)) dailyAdd('prayer', id);
+    }
     return S.readCounts[id];
   }
   function readPlus(id) {
@@ -6623,6 +6717,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     var st = bibleReadStore(), k = num + '-' + ch;
     st[k] = Number(st[k] || 0) + 1;
     try { localStorage.setItem(BIBLE_READ_KEY, JSON.stringify(st)); } catch (e) {}
+    dailyAdd('bible', 'ch:' + num + '-' + ch);
     return st[k];
   }
   function bibleIndexOf(num) {
@@ -8504,18 +8599,494 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       (done ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.6 2.6 5-5.4"/></svg>' : '') + '</span></button>';
   }
 
+  /* ════════════════════════════════════════════════════════════════
+     2026-12-29 — 오늘의 정해진 코스 + 문장 만들기
+     · 오늘의 정해진 코스: localStorage ebs_daily_plan_v1(분량) · ebs_daily_done_v1(날짜별·학습자별)
+       수동 '읽었어요'·단어 카드·회화 듣기·문장 완성 같은 사용자 동작만 센다. 오디오 재생만으로는 늘지 않는다.
+     · 문장 만들기(문법 탭): 조각 맞추기(기존 시트 문장) · 틀 바꿔 끼우기(기도·신언 표현 틀) — 100% 로컬
+     ════════════════════════════════════════════════════════════════ */
+  var DAILY_PLAN_KEY = 'ebs_daily_plan_v1';
+  var DAILY_DONE_KEY = 'ebs_daily_done_v1';
+  var DAILY_PRESETS = {
+    light: { label: '5분', words: 3, bible: 1, ministry: 0, prayer: 0, conv: 1, sentence: 1 },
+    easy: { label: '10분', words: 5, bible: 1, ministry: 1, prayer: 1, conv: 1, sentence: 1 },
+    standard: { label: '15~20분', words: 10, bible: 2, ministry: 2, prayer: 2, conv: 1, sentence: 2 }
+  };
+  var DAILY_PLAN_ORDER = ['light', 'easy', 'standard'];
+  var DAILY_KEYS = ['words', 'bible', 'ministry', 'prayer', 'conv', 'sentence'];
+  var DAILY_NAMES = { words: ['단어', '개'], bible: ['성경', '절'], ministry: ['사역의 말씀', '장'], prayer: ['기도', '개'], conv: ['회화', '문장'], sentence: ['문장 만들기', '개'] };
+
+  function koreaTodayStr() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function dailyPlanKey() {
+    try { var p = localStorage.getItem(DAILY_PLAN_KEY); if (p === 'light' || p === 'easy' || p === 'standard') return p; } catch (e) {}
+    return 'standard';
+  }
+  function dailyStore() {
+    try { var o = JSON.parse(localStorage.getItem(DAILY_DONE_KEY) || 'null'); if (o && typeof o === 'object' && o.days && typeof o.days === 'object') return o; } catch (e) {}
+    return { v: 1, days: {} };
+  }
+  function dailyStoreSave(st) { try { localStorage.setItem(DAILY_DONE_KEY, JSON.stringify(st)); } catch (e) {} }
+  function dailyRecOf(st, date) {
+    var d = st && st.days ? st.days[date] : null; if (!d) return null;
+    var rec = d[S.learner || '']; if (!rec || typeof rec !== 'object') return null;
+    DAILY_KEYS.forEach(function (k) { if (!Array.isArray(rec[k])) rec[k] = []; });
+    return rec;
+  }
+  function dailyCountOf(rec, k) { return (rec && Array.isArray(rec[k])) ? rec[k].length : 0; }
+  function dailyTargetsFor(date, st) {
+    var pk = (date === koreaTodayStr()) ? dailyPlanKey() : ((st && st.days && st.days[date] && st.days[date]._plan) || 'standard');
+    return DAILY_PRESETS[pk] || DAILY_PRESETS.standard;
+  }
+  function dailyRecDone(rec, preset) {
+    if (!rec) return false;
+    for (var i = 0; i < DAILY_KEYS.length; i++) {
+      var k = DAILY_KEYS[i], t = Number(preset[k]) || 0;
+      if (t > 0 && dailyCountOf(rec, k) < t) return false;
+    }
+    return true;
+  }
+  function dailyStreak(st) {
+    var d0 = Date.parse(koreaTodayStr() + 'T00:00:00Z');
+    var recToday = dailyRecOf(st, koreaTodayStr());
+    var off = dailyRecDone(recToday, dailyTargetsFor(koreaTodayStr(), st)) ? 0 : 1;
+    var n = 0;
+    for (var k = off; k < 400; k++) {
+      var ds = new Date(d0 - k * 86400000).toISOString().slice(0, 10);
+      if (dailyRecDone(dailyRecOf(st, ds), dailyTargetsFor(ds, st))) n++;
+      else break;
+    }
+    return n;
+  }
+  function dailyCourseState() {
+    var date = koreaTodayStr();
+    var st = dailyStore();
+    var pk = dailyPlanKey();
+    var preset = DAILY_PRESETS[pk] || DAILY_PRESETS.standard;
+    var rec = dailyRecOf(st, date);
+    var items = [], total = 0, doneTotal = 0;
+    DAILY_KEYS.forEach(function (k) {
+      var t = Number(preset[k]) || 0; if (t <= 0) return;
+      var d = Math.min(t, dailyCountOf(rec, k));
+      items.push({ key: k, done: d, target: t });
+      total += t; doneTotal += d;
+    });
+    return { date: date, plan: pk, label: preset.label, preset: preset, items: items, total: total, doneTotal: doneTotal, pct: total ? Math.round(doneTotal / total * 100) : 0, allDone: total > 0 && doneTotal >= total, streak: dailyStreak(st) };
+  }
+  function dailyPlanSet(p) {
+    if (p !== 'light' && p !== 'easy' && p !== 'standard') return;
+    try { localStorage.setItem(DAILY_PLAN_KEY, p); } catch (e) {}
+    var st = dailyStore(), d = st.days[koreaTodayStr()] || (st.days[koreaTodayStr()] = {});
+    d._plan = p; dailyStoreSave(st);
+    if (S.tab === 'today') renderToday();
+  }
+  function dailyAdd(key, id) {
+    if (DAILY_KEYS.indexOf(key) < 0) return { added: false, completed: false };
+    var date = koreaTodayStr();
+    var st = dailyStore();
+    var d = st.days[date] || (st.days[date] = {});
+    if (!d._plan) d._plan = dailyPlanKey();
+    var lk = S.learner || '';
+    var rec = d[lk] || (d[lk] = {});
+    DAILY_KEYS.forEach(function (k) { if (!Array.isArray(rec[k])) rec[k] = []; });
+    var val = String((id === undefined || id === null || id === '') ? ('x_' + Date.now() + '_' + Math.floor(Math.random() * 9999)) : id);
+    if (key !== 'sentence' && rec[key].indexOf(val) >= 0) return { added: false, completed: false };
+    var beforeAll = dailyRecDone(rec, dailyTargetsFor(date, st));
+    rec[key].push(key === 'sentence' ? ('s_' + Date.now() + '_' + Math.floor(Math.random() * 9999)) : val);
+    dailyStoreSave(st);
+    var afterAll = dailyRecDone(rec, dailyTargetsFor(date, st));
+    return { added: true, completed: afterAll && !beforeAll };
+  }
+  function dailyCourseHtml() {
+    var cs = dailyCourseState();
+    var h = '<section class="home-course' + (cs.allDone ? ' all-done' : '') + '" aria-label="오늘의 정해진 코스">';
+    h += '<div class="hc-head"><span class="hc-title">' + ic('check') + '오늘의 정해진 코스</span>' +
+      (cs.streak > 0 ? '<span class="hc-streak">🔥 ' + cs.streak + '일째</span>' : '') + '</div>';
+    h += '<div class="hc-presets" role="tablist" aria-label="코스 분량 고르기">' + DAILY_PLAN_ORDER.map(function (pk) {
+      var p = DAILY_PRESETS[pk];
+      return '<button class="hc-preset' + (cs.plan === pk ? ' on' : '') + '" data-act="hc-plan" data-p="' + pk + '" role="tab" aria-selected="' + (cs.plan === pk ? 'true' : 'false') + '">' + p.label + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="hc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + cs.pct + '"><i style="width:' + cs.pct + '%"></i></div>';
+    h += '<div class="hc-rows">';
+    cs.items.forEach(function (it) {
+      var nm = DAILY_NAMES[it.key] || [it.key, ''];
+      var dn = it.done >= it.target;
+      h += '<button class="hc-row' + (dn ? ' done' : '') + '" data-act="hc-go" data-k="' + it.key + '">' +
+        '<span class="hc-dot">' + (dn ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.6 2.6 5-5.4"/></svg>' : '') + '</span>' +
+        '<span class="hc-lbl">' + nm[0] + '</span>' +
+        '<span class="hc-num"><b>' + it.done + '</b> / ' + it.target + nm[1] + '</span>' +
+        '<span class="hc-chev">' + ic('chevR') + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="hc-foot">' +
+      (cs.allDone ? '<span class="hc-done">오늘 코스 완료! ✨</span>' : '<span class="hc-sum">' + cs.doneTotal + ' / ' + cs.total + ' · ' + cs.label + '</span>') +
+      '<button class="hc-more" data-act="goto-tab" data-tab="stats">진도 보기 →</button></div>';
+    return h + '</section>';
+  }
+
+  /* ── 문장 만들기: 조각 맞추기 + 틀 바꿔 끼우기 ── */
+  var SB_CACHE = { day: '', sig: '', pool: [] };
+  var SB_CONN = { and: 1, but: 1, 'or': 1, that: 1, which: 1, who: 1, whom: 1, whose: 1, when: 1, 'if': 1, because: 1, 'for': 1, to: 1, 'in': 1, of: 1, with: 1, by: 1, on: 1, at: 1, from: 1, into: 1, as: 1, so: 1, then: 1, through: 1, according: 1, yet: 1, 'while': 1, since: 1, until: 1, though: 1, although: 1, whether: 1, nor: 1, upon: 1, about: 1, than: 1 };
+  var SB_NO_BREAK = { the: 1, a: 1, an: 1, this: 1, these: 1, those: 1, his: 1, her: 1, their: 1, our: 1, your: 1, my: 1, its: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1, am: 1, will: 1, would: 1, shall: 1, should: 1, can: 1, could: 1, may: 1, might: 1, must: 1, do: 1, does: 1, did: 1, has: 1, have: 1, had: 1, not: 1, no: 1, any: 1, every: 1, some: 1, more: 1, most: 1, much: 1, many: 1, very: 1, too: 1, such: 1 };
+  var SB_FUNC = { it: 1, i: 1, you: 1, he: 1, she: 1, we: 1, they: 1, me: 1, him: 1, us: 1, them: 1 };
+
+  function sbNorm(s) { return String(s === null || s === undefined ? '' : s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(); }
+  function sbWords(s) { var m = String(s || '').match(/[A-Za-z0-9'\u2019\-]+/g); return m ? m.length : 0; }
+  function sbSentenceEnd(s) { s = sbNorm(s); if (!s) return ''; return /[.!?]$/.test(s) ? s : (s + '.'); }
+  function sbConvKey(cid) {
+    cid = String(cid || '');
+    var m = /^d(\d+)/.exec(cid); if (m) return 'd' + m[1];
+    if (/^c30-\d+$/.test(cid)) return cid;
+    if (/^rev\d+$/.test(cid)) return cid;
+    return cid || 'conv';
+  }
+  function sbEligible(en, ko) {
+    en = sbNorm(en); ko = sbNorm(ko);
+    if (!en || !ko || ko.length < 4) return false;
+    var n = sbWords(en); if (n < 6 || n > 16) return false;
+    if (/[|<>\/\\{}\[\]()*_=~^]/.test(en)) return false;
+    if (/…|—|–|--/.test(en)) return false;
+    if (/\d/.test(en)) return false;
+    if (/[^\x20-\x7E\u2018\u2019\u201C\u201D]/.test(en)) return false;
+    if (!/[.!?]$/.test(en)) return false;
+    if (/[.!?]\s+["'\u201C]?[A-Z]/.test(en.slice(0, -1))) return false;
+    return true;
+  }
+  function sbChunk(en) {
+    var words = sbNorm(en).split(' ').filter(Boolean);
+    var n = words.length;
+    if (n <= 5) return words.slice();
+    var k = Math.round(n / 2.5); if (k < 4) k = 4; if (k > 7) k = 7; if (k >= n) k = n - 1;
+    function strip(w) { return String(w || '').toLowerCase().replace(/[^a-z'\u2019]/g, ''); }
+    function bscore(i) {
+      var prevRaw = words[i - 1], prev = strip(prevRaw), cur = strip(words[i]), s = 0;
+      if (/[,;:][”’"')]*$/.test(prevRaw)) s += 6;
+      if (SB_CONN[cur]) s += 2;
+      if (SB_NO_BREAK[prev]) s -= 7;
+      if (/'s$/.test(prev) || /\u2019s$/.test(prev)) s -= 3;
+      if (SB_NO_BREAK[cur] && !SB_CONN[cur]) s -= 1.5;
+      return s;
+    }
+    var avg = n / k, INF = 1e9, dp = [], par = [], c, i, j;
+    for (c = 0; c <= k; c++) { dp.push([]); par.push([]); for (i = 0; i <= n; i++) { dp[c].push(INF); par[c].push(-1); } }
+    dp[0][0] = 0;
+    for (c = 1; c <= k; c++) {
+      for (i = c; i <= n; i++) {
+        for (j = c - 1; j < i; j++) {
+          if (dp[c - 1][j] >= INF) continue;
+          var L = i - j, cost = 0.6 * Math.pow(L - avg, 2) + (L === 1 ? 1.0 : 0) + (L > 5 ? 2.5 : 0);
+          if (L === 1 && (SB_FUNC[strip(words[j])] || SB_NO_BREAK[strip(words[j])])) cost += 2.5;
+          if (j > 0) cost -= bscore(j);
+          if (dp[c - 1][j] + cost < dp[c][i]) { dp[c][i] = dp[c - 1][j] + cost; par[c][i] = j; }
+        }
+      }
+    }
+    var cuts = [], ii = n;
+    for (c = k; c >= 1; c--) { var jj = par[c][ii]; if (jj < 0) return words.slice(); cuts.push([jj, ii]); ii = jj; }
+    cuts.reverse();
+    return cuts.map(function (ab) { return words.slice(ab[0], ab[1]).join(' '); });
+  }
+  function sbSeedRand(seed) {
+    var t = seed >>> 0;
+    return function () { t += 0x6D2B79F5; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  }
+  function sbShuffle(arr, rnd) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function sbDateNum(ds) { return parseInt(String(ds).replace(/-/g, ''), 10) || 1; }
+  function sbShuffleOrder(m) {
+    var a = []; for (var i = 0; i < m; i++) a.push(i);
+    for (var t = 0; t < 6; t++) {
+      sbShuffle(a, Math.random);
+      var same = true; for (var x = 0; x < m; x++) if (a[x] !== x) { same = false; break; }
+      if (!same) break;
+    }
+    return a;
+  }
+  function sbBuildPool() {
+    var day = koreaTodayStr();
+    var sig = '';
+    try { sig = String(enjoyMine().length) + '|' + String((S.passages || []).length) + '|' + String((S.prayers || []).length); } catch (e) {}
+    if (SB_CACHE.day === day && SB_CACHE.sig === sig && SB_CACHE.pool && SB_CACHE.pool.length) return SB_CACHE.pool;
+    var rnd = sbSeedRand(sbDateNum(day) * 7 + 13);
+    var pool = [], seen = {};
+    function push(it) { var k = String(it.en || '').toLowerCase(); if (!k || seen[k]) return; seen[k] = 1; pool.push(it); }
+    /* 1) 빛비춤에 담아 둔 카드 먼저 */
+    try {
+      enjoyMine().slice().sort(function (a, b) { return (Number(b.created) || 0) - (Number(a.created) || 0); }).forEach(function (x) {
+        if (!x || !x.refId) return;
+        if (x.type === 'prayer') {
+          var pp = prayById(x.refId);
+          var pt = sbNorm(x.text_en || (pp && pp.text_en) || '');
+          if (!pt || /[\/|…—]/.test(pt)) return;
+          var pEn = sbSentenceEnd(pt), pKo = sbNorm(x.text_ko || (pp && pp.text_ko) || '');
+          if (sbEligible(pEn, pKo)) push({ key: 'enj:' + x.id, en: pEn, ko: pKo, kind: 'prayer', pid: x.refId, whole: true, src: dispSrc(x.source || (pp && pp.source) || '기도'), grp: 'prayer', enjoy: true });
+        } else if (x.type === 'verse' || x.type === 'ministry') {
+          var p = passageById(x.refId); if (!p) return;
+          var pairs = passPairs(p);
+          pairs.forEach(function (pr, ix) {
+            var en = sbNorm(pr.en), ko = sbNorm(pr.ko);
+            if (sbEligible(en, ko)) push({ key: 'enj:' + x.id + ':' + ix, en: en, ko: ko, kind: 'passage', pid: p.id, whole: pairs.length === 1, src: dispSrc(p.source || ''), grp: srcGroup(p.source) === 'RV' ? 'RV' : 'MIN', enjoy: true });
+          });
+        } else if (x.type === 'bible') {
+          var bEn = sbSentenceEnd(x.text_en), bKo = sbNorm(x.text_ko);
+          if (sbEligible(bEn, bKo)) push({ key: 'enj:' + x.id, en: bEn, ko: bKo, kind: 'tts', pid: null, whole: false, src: '성경', grp: 'RV', enjoy: true });
+        }
+      });
+    } catch (e) {}
+    var enjoyN = pool.length;
+    /* 2) 성경(RV) · 사역의 말씀 · 기도 랜덤 후보 */
+    var rvList = [], minList = [], prList = [];
+    (S.passages || []).forEach(function (p) { var g = srcGroup(p.source); if (g === 'RV') rvList.push(p); else if (passIsMinistry(p)) minList.push(p); });
+    (S.prayers || []).forEach(function (p) { if (p && p.type === 'prayer') prList.push(p); });
+    sbShuffle(rvList, rnd); sbShuffle(minList, rnd); sbShuffle(prList, rnd);
+    var added = 0, i, j;
+    for (i = 0; i < rvList.length && added < 16; i++) {
+      var rps = passPairs(rvList[i]);
+      for (j = 0; j < rps.length && added < 16; j++) {
+        if (sbEligible(rps[j].en, rps[j].ko)) { push({ key: 'rv:' + rvList[i].id + ':' + j, en: sbNorm(rps[j].en), ko: sbNorm(rps[j].ko), kind: 'passage', pid: rvList[i].id, whole: rps.length === 1, src: dispSrc(rvList[i].source || ''), grp: 'RV' }); added++; }
+      }
+    }
+    added = 0;
+    for (i = 0; i < minList.length && added < 16; i++) {
+      var mps = passPairs(minList[i]);
+      for (j = 0; j < mps.length && added < 16; j++) {
+        if (sbEligible(mps[j].en, mps[j].ko)) { push({ key: 'mn:' + minList[i].id + ':' + j, en: sbNorm(mps[j].en), ko: sbNorm(mps[j].ko), kind: 'passage', pid: minList[i].id, whole: mps.length === 1, src: dispSrc(minList[i].source || ''), grp: 'MIN' }); added++; }
+      }
+    }
+    added = 0;
+    for (i = 0; i < prList.length && added < 14; i++) {
+      var raw = sbNorm(prList[i].text_en || '');
+      if (!raw || /[\/|…—]/.test(raw)) continue;
+      var pen = sbSentenceEnd(raw), pko = sbNorm(prList[i].text_ko || '');
+      if (!sbEligible(pen, pko)) continue;
+      push({ key: 'pr:' + prList[i].id, en: pen, ko: pko, kind: 'prayer', pid: prList[i].id, whole: true, src: dispSrc(prList[i].set_name || prList[i].source || '기도'), grp: 'prayer' });
+      added++;
+    }
+    var rest = pool.slice(enjoyN);
+    sbShuffle(rest, rnd);
+    pool = pool.slice(0, Math.min(enjoyN, 6)).concat(rest);
+    SB_CACHE = { day: day, sig: sig, pool: pool };
+    return pool;
+  }
+  function sbState() {
+    var day = koreaTodayStr();
+    if (!S.sb || S.sb.day !== day) {
+      S.sb = { day: day, sub: (S.sb && S.sb.sub === 'frames') ? 'frames' : 'pieces', idx: 0, key: '', chunks: [], order: [], placed: [], revealed: false, solved: false, wrongTry: false, hintN: 0, fIdx: 0, fOrder: null, fOrderDay: '', fPicked: -1, fCounted: false };
+    }
+    if (!S.sb.sub) S.sb.sub = 'pieces';
+    return S.sb;
+  }
+  function sbLoadPiece(it) {
+    var st = sbState();
+    st.key = it.key; st.chunks = sbChunk(it.en); st.order = sbShuffleOrder(st.chunks.length);
+    st.placed = []; st.revealed = false; st.solved = false; st.wrongTry = false; st.hintN = 0;
+  }
+  function sbPiece() {
+    var pool = sbBuildPool(); if (!pool.length) return null;
+    var st = sbState();
+    st.idx = ((st.idx % pool.length) + pool.length) % pool.length;
+    var it = pool[st.idx];
+    if (st.key !== it.key || !st.chunks || !st.chunks.length) sbLoadPiece(it);
+    return it;
+  }
+  function sbPlacedCorrect() {
+    var st = sbState(); if (st.placed.length !== st.chunks.length) return false;
+    for (var i = 0; i < st.chunks.length; i++) if (st.placed[i] !== i) return false;
+    return true;
+  }
+  function sbPlayPiece(btn) {
+    var pool = sbBuildPool(); if (!pool.length) return;
+    var st = sbState(); var it = pool[st.idx % pool.length]; if (!it) return;
+    try { stopWordAudio(); stopConvAudio(); stopGpAudio(); stopBibleAudio(); stopPassageSpeak(); } catch (e) {}
+    if (it.kind === 'passage' && it.pid && it.whole) { playPassageAudio(it.pid, it.en, { rate: S.listenRate, btn: btn }); }
+    else if (it.kind === 'prayer' && it.pid) { playPrayerAudio(it.pid, it.en, { rate: S.listenRate, btn: btn }); }
+    else { speak(it.en, { rate: S.listenRate, btn: btn }); }
+  }
+  function sbCompletePiece(revealed) {
+    var st = sbState(); var m = st.chunks.length;
+    st.placed = []; for (var i = 0; i < m; i++) st.placed.push(i);
+    st.solved = true; st.revealed = !!revealed; st.wrongTry = false;
+    if (!revealed) { try { sfx('sparkle'); } catch (e) {} }
+    dailyAdd('sentence', 'sb_' + Date.now() + '_' + Math.round(Math.random() * 9999));
+    sbPlayPiece(null);
+    toast(revealed ? '정답을 확인했어요' : '정확해요! 문장을 완성했어요 ✨');
+  }
+  function sbNextPiece() {
+    var pool = sbBuildPool(); if (!pool.length) return;
+    var st = sbState();
+    st.idx = (st.idx + 1) % pool.length;
+    sbLoadPiece(pool[st.idx]);
+    renderGrammar();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* 기도·신언 표현 틀 30개 — 빈칸에 들어가는 4개 선택지는 모두 문장이 자연스럽게 읽히도록 골랐다 */
+  var SB_FRAMES = [
+    { en: 'Lord, I thank You for [___].', ko: '주님, [___]에 감사합니다.', opts: [['Your grace', '주님의 은혜'], ['Your mercy', '주님의 긍휼'], ['Your love', '주님의 사랑'], ['Your faithfulness', '주님의 신실하심']] },
+    { en: 'We pursue toward the goal of [___].', ko: '우리는 [___]라는 목표를 향해 추구합니다.', opts: [['knowing Christ', '그리스도를 아는 것'], ['gaining Christ', '그리스도를 얻는 것'], ['loving the Lord', '주님을 사랑하는 것'], ['pleasing the Lord', '주님을 기쁘시게 하는 것']] },
+    { en: 'Grant me a heart to [___].', ko: '[___]할 마음을 주소서.', opts: [['love You', '주님을 사랑'], ['follow You', '주님을 따르'], ['seek You', '주님을 찾'], ['obey Your word', '주님의 말씀에 순종']] },
+    { en: 'In Christ, we have [___].', ko: '그리스도 안에서 우리가 누리는 것은 [___]입니다.', opts: [['redemption', '구속'], ['forgiveness', '용서'], ['eternal life', '영생'], ['every spiritual blessing', '모든 영적 축복']] },
+    { en: 'May Your life fill my [___].', ko: '주님의 생명이 나의 [___]을 채우시기를.', opts: [['heart', '마음'], ['spirit', '영'], ['soul', '혼'], ['body', '몸']] },
+    { en: 'Lord, I open my [___] to You.', ko: '주님, 나의 [___]을 주님께 엽니다.', opts: [['heart', '마음'], ['spirit', '영'], ['soul', '혼'], ['mouth', '입']] },
+    { en: 'We enjoy You as our [___].', ko: '우리는 주님을 우리의 [___]으로 누립니다.', opts: [['life', '생명'], ['light', '빛'], ['nourishment', '양식'], ['rest', '안식']] },
+    { en: 'Lord, sanctify me in my [___].', ko: '주님, 나의 [___] 안에서 나를 거룩하게 하소서.', opts: [['spirit', '영'], ['soul', '혼'], ['body', '몸'], ['daily walk', '매일의 삶']] },
+    { en: 'Your grace is sufficient for my [___].', ko: '주님의 은혜는 나의 [___]에 충분합니다.', opts: [['weakness', '약함'], ['need', '필요'], ['daily life', '매일의 삶'], ['journey', '여정']] },
+    { en: 'Lord, I love You with my [___].', ko: '주님, 나의 [___]으로 주님을 사랑합니다.', opts: [['whole heart', '온 마음'], ['heart', '마음'], ['spirit', '영'], ['strength', '힘']] },
+    { en: 'We are being transformed into His [___].', ko: '우리는 그분의 [___]으로 변화되고 있습니다.', opts: [['image', '형상'], ['likeness', '모양'], ['expression', '표현'], ['glory', '영광']] },
+    { en: 'Lord, I receive You today as my [___].', ko: '주님, 오늘 저는 주님을 나의 [___]으로 영접합니다.', opts: [['supply', '공급'], ['peace', '평강'], ['strength', '힘'], ['shepherd', '목자']] },
+    { en: 'We come to You to [___].', ko: '우리는 [___]하기 위해 주님께 나아옵니다.', opts: [['worship You', '주님을 예배'], ['drink of the living water', '생수의 강물을 마시'], ['enjoy Your presence', '주님의 임재를 누리'], ['touch You', '주님을 만지']] },
+    { en: 'Lord, I give You my [___].', ko: '주님, 나의 [___]을 주님께 드립니다.', opts: [['heart', '마음'], ['will', '뜻'], ['time', '시간'], ['life', '생명']] },
+    { en: 'May the Lord grant us a spirit of [___].', ko: '주님께서 우리에게 [___]의 영을 주시기를.', opts: [['wisdom', '지혜'], ['grace', '은혜'], ['prayer', '기도'], ['love', '사랑']] },
+    { en: 'The Lord is my [___].', ko: '주님은 나의 [___]이십니다.', opts: [['light', '빛'], ['life', '생명'], ['shepherd', '목자'], ['rest', '안식']] },
+    { en: 'We open our [___] to the Lord.', ko: '우리는 주님께 우리의 [___]을 엽니다.', opts: [['heart', '마음'], ['spirit', '영'], ['mouth', '입'], ['eyes', '눈']] },
+    { en: 'Lord, I turn my [___] to You.', ko: '주님, 나의 [___]을 주님께 돌이킵니다.', opts: [['heart', '마음'], ['thoughts', '생각'], ['eyes', '눈'], ['steps', '걸음']] },
+    { en: 'We pray for Your [___] in the church.', ko: '우리는 교회 안에 주님의 [___]이 있기를 기도합니다.', opts: [['glory', '영광'], ['life', '생명'], ['love', '사랑'], ['blessing', '축복']] },
+    { en: 'Lord, fill me with Your [___].', ko: '주님, 저를 주님의 [___]으로 채우소서.', opts: [['Spirit', '영'], ['grace', '은혜'], ['love', '사랑'], ['word', '말씀']] },
+    { en: 'I enjoy Your [___] with all the saints.', ko: '나는 모든 성도와 함께 주님의 [___]을 누립니다.', opts: [['life', '생명'], ['love', '사랑'], ['peace', '평강'], ['joy', '기쁨']] },
+    { en: 'Lord, keep my heart [___].', ko: '주님, 내 마음을 [___] 지켜 주소서.', opts: [['pure', '순결하게'], ['open to You', '주님께 열려 있게'], ['humble', '겸손하게'], ['full of You', '주님으로 가득하게']] },
+    { en: 'We offer this prayer in the name of [___].', ko: '우리는 [___]의 이름으로 이 기도를 드립니다.', opts: [['the Lord Jesus Christ', '주 예수 그리스도'], ['Jesus', '예수'], ['the Father', '아버지'], ['the Son', '아들']] },
+    { en: 'O Lord Jesus, come into my [___].', ko: '오 주 예수님, 나의 [___] 안으로 들어오소서.', opts: [['heart', '마음'], ['spirit', '영'], ['life', '삶'], ['whole being', '온 존재']] },
+    { en: 'Lord, strengthen me to [___].', ko: '주님, 제가 [___]할 수 있도록 강건하게 하소서.', opts: [['love You more', '주님을 더 사랑'], ['follow You', '주님을 따르'], ['speak Your word', '주님의 말씀을 전'], ['endure in faith', '믿음 가운데 견디']] },
+    { en: 'May we be filled with [___].', ko: '우리가 [___]으로 충만해지기를.', opts: [['the Spirit', '성령'], ['the love of the Lord', '주님의 사랑'], ['grace', '은혜'], ['faith', '믿음']] },
+    { en: 'Lord, I trust in You for [___].', ko: '주님, [___]에 대해 주님을 신뢰합니다.', opts: [['Your supply', '주님의 공급'], ['Your guidance', '주님의 인도'], ['Your protection', '주님의 보호'], ['Your timing', '주님의 때']] },
+    { en: 'We sing praises to the Lord with [___].', ko: '우리는 [___]으로 주님께 찬양을 드립니다.', opts: [['a joyful heart', '기쁜 마음'], ['a grateful heart', '감사한 마음'], ['a new song', '새 노래'], ['one accord', '한 마음']] },
+    { en: 'Lord, give me a deeper love for [___].', ko: '주님, [___]에 대한 더 깊은 사랑을 주소서.', opts: [['Your word', '주님의 말씀'], ['Your church', '주님의 교회'], ['Your people', '주님의 백성'], ['Your will', '주님의 뜻']] },
+    { en: 'Lord, I believe that You are [___].', ko: '주님, 주님께서 [___]이심을 믿습니다.', opts: [['faithful', '신실하신 분'], ['good', '선하신 분'], ['my shepherd', '나의 목자'], ['my portion', '나의 분깃']] }
+  ];
+  var SB_BLANK = '[___]';
+  function sbFramesOrder() {
+    var st = sbState(); var day = koreaTodayStr();
+    if (!st.fOrder || st.fOrderDay !== day || st.fOrder.length !== SB_FRAMES.length) {
+      st.fOrderDay = day;
+      var rnd = sbSeedRand(sbDateNum(day) * 13 + 5);
+      var a = []; for (var i = 0; i < SB_FRAMES.length; i++) a.push(i);
+      sbShuffle(a, rnd);
+      st.fOrder = a; st.fIdx = 0; st.fPicked = -1; st.fCounted = false;
+    }
+    return st.fOrder;
+  }
+  function sbFrame() {
+    var order = sbFramesOrder(); var st = sbState();
+    var fi = order[st.fIdx % order.length];
+    return { fi: fi, t: SB_FRAMES[fi] };
+  }
+  function sbFrameOpts(fi) {
+    var rnd = sbSeedRand(sbDateNum(koreaTodayStr()) * 31 + fi * 7 + 3);
+    var a = []; for (var i = 0; i < SB_FRAMES[fi].opts.length; i++) a.push(i);
+    return sbShuffle(a, rnd);
+  }
+  function sbFrameFull(t, pi) { return pi >= 0 ? t.en.replace(SB_BLANK, t.opts[pi][0]) : ''; }
+  function sbFrameKo(t, pi) { return pi >= 0 ? t.ko.replace(SB_BLANK, t.opts[pi][1]) : ''; }
+  function sbFrameRefId(fi, pi) { return 'sb:' + fi + ':' + pi; }
+  function sbFrameSaved(fi, pi) {
+    var refId = sbFrameRefId(fi, pi);
+    try { return enjoyMine().some(function (x) { return x.refId === refId; }); } catch (e) { return false; }
+  }
+  function sbSaveFrame() {
+    var f = sbFrame(), t = f.t, st = sbState();
+    if (st.fPicked < 0) return;
+    var refId = sbFrameRefId(f.fi, st.fPicked);
+    if (sbFrameSaved(f.fi, st.fPicked)) { toast('이미 빛비춤에 저장했어요'); return; }
+    var items = enjoyStoreAll();
+    items.push({ id: 'enj_' + Date.now() + '_' + Math.floor(Math.random() * 999), learner: S.learner, refId: refId, type: 'memo', title: '문장 만들기', source: '문장 만들기 · 틀 바꿔 끼우기', text_en: sbFrameFull(t, st.fPicked), text_ko: sbFrameKo(t, st.fPicked), memo: '직접 만든 문장 · 틀: ' + t.en, date: koreaTodayStr(), created: Date.now() });
+    enjoyStoreSave(items);
+    try { sfx('sparkle'); } catch (e) {}
+    toast('♥ 빛비춤에 저장했어요');
+    renderGrammar();
+  }
+  function sbNextFrame() {
+    var st = sbState(); var order = sbFramesOrder();
+    st.fIdx = (st.fIdx + 1) % order.length;
+    st.fPicked = -1; st.fCounted = false;
+    renderGrammar();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function sbProgHtml() {
+    var cs = dailyCourseState();
+    var it = null; cs.items.forEach(function (x) { if (x.key === 'sentence') it = x; });
+    var done = it ? it.done : 0, target = it ? it.target : 1;
+    var dots = '';
+    for (var i = 0; i < target; i++) dots += '<i class="sb-dot' + (i < done ? ' on' : '') + '"></i>';
+    return '<div class="sb-prog">오늘 문장 만들기 <b>' + done + '</b> / ' + target + (dots ? '<span class="sb-dots">' + dots + '</span>' : '') + '</div>';
+  }
+  function sbPiecesHtml() {
+    var it = sbPiece();
+    if (!it) return '<div class="card empty">문장을 준비하지 못했어요.</div>';
+    var st = sbState();
+    var m = st.chunks.length;
+    var placedSet = {}; st.placed.forEach(function (ci) { placedSet[ci] = 1; });
+    var tag = it.enjoy ? '빛비춤' : (it.grp === 'RV' ? '성경' : (it.grp === 'prayer' ? '기도' : '사역의 말씀'));
+    var h = '<div class="sb-card' + (st.solved ? ' solved' : '') + '">';
+    h += '<div class="sb-top"><span class="sb-tag' + (it.enjoy ? ' enj' : '') + '">' + tag + '</span><span class="sb-src">' + esc(it.src || '') + '</span>' +
+      '<button class="sb-spk" data-act="sb-play" aria-label="문장 듣기">' + ic('speaker') + '</button></div>';
+    h += '<div class="sb-ko">' + esc(it.ko) + '</div>';
+    h += '<div class="sb-answer' + (st.solved ? ' done' : '') + '">';
+    st.placed.forEach(function (ci) {
+      h += '<button class="sb-pchip' + (st.solved ? ' lock' : '') + '"' + (st.solved ? ' disabled' : ' data-act="sb-unchip"') + ' data-i="' + ci + '">' + esc(st.chunks[ci]) + '</button>';
+    });
+    if (!st.solved) for (var s = st.placed.length; s < m; s++) h += '<span class="sb-slot"></span>';
+    h += '</div>';
+    if (st.solved) h += '<div class="sb-ok">' + ic('sparkle') + (st.revealed ? '정답을 확인했어요' : '정확해요! 문장 완성') + '</div>';
+    else if (st.wrongTry) h += '<div class="sb-tip">순서가 조금 달라요 — 조각을 눌러 되돌려 보세요</div>';
+    if (!st.solved) {
+      h += '<div class="sb-chips">';
+      st.order.forEach(function (ci) {
+        if (placedSet[ci]) return;
+        h += '<button class="sb-chip" data-act="sb-chip" data-i="' + ci + '">' + esc(st.chunks[ci]) + '</button>';
+      });
+      h += '</div><div class="sb-actions">' +
+        '<button class="ghost mini" data-act="sb-reshuffle">' + ic('shuffle') + '다시 섞기</button>' +
+        '<button class="ghost mini" data-act="sb-hint">' + ic('bulb') + '힌트</button>' +
+        '<button class="ghost mini" data-act="sb-reveal">' + ic('eye') + '정답 확인</button></div>';
+    } else {
+      h += '<div class="sb-actions">' +
+        '<button class="ghost mini" data-act="sb-play">' + ic('speaker') + '듣기</button>' +
+        '<button class="primary sb-nextbtn" data-act="sb-next">다음 문장 →</button></div>';
+    }
+    return h + '</div>';
+  }
+  function sbFramesHtml() {
+    var f = sbFrame(), t = f.t, st = sbState();
+    var pi = st.fPicked;
+    var parts = t.en.split(SB_BLANK);
+    var tplHtml = esc(parts[0]) + (pi >= 0 ? '<span class="sb-fill">' + esc(t.opts[pi][0]) + '</span>' : '<span class="sb-blank">[___]</span>') + esc(parts[1] || '');
+    var koHtml = pi >= 0 ? esc(sbFrameKo(t, pi)) : esc(t.ko).replace('[___]', '<span class="sb-blank sm">[___]</span>');
+    var h = '<div class="sb-card sb-frame">';
+    h += '<div class="sb-top"><span class="sb-tag enj">틀 바꿔 끼우기</span><span class="sb-src">기도 · 신언 표현 틀 ' + ((st.fIdx % SB_FRAMES.length) + 1) + ' / ' + SB_FRAMES.length + '</span></div>';
+    h += '<div class="sb-tpl-en">' + tplHtml + '</div>';
+    h += '<div class="sb-tpl-ko">' + koHtml + '</div>';
+    h += '<div class="sb-opts">';
+    sbFrameOpts(f.fi).forEach(function (oi) {
+      var o = t.opts[oi];
+      h += '<button class="sb-opt' + (pi === oi ? ' on' : '') + '" data-act="sb-opt" data-i="' + oi + '"><b>' + esc(o[0]) + '</b><small>' + esc(o[1]) + '</small></button>';
+    });
+    h += '</div>';
+    if (pi >= 0) {
+      var saved = sbFrameSaved(f.fi, pi);
+      h += '<div class="sb-built"><div class="sb-actions">' +
+        '<button class="ghost mini" data-act="sb-fplay">' + ic('speaker') + '듣기</button>' +
+        '<button class="ghost mini sb-save' + (saved ? ' on' : '') + '" data-act="sb-save">' + ic('sun') + (saved ? '저장됨' : '빛비춤에 저장') + '</button>' +
+        '<button class="primary sb-nextbtn" data-act="sb-fnext">다음 틀 →</button></div></div>';
+    }
+    return h + '</div>';
+  }
+  function sentenceBuilderHtml() {
+    var st = sbState();
+    var sub = st.sub === 'frames' ? 'frames' : 'pieces';
+    var seg = '<div class="seg sb-seg" id="sbSeg">' +
+      '<button data-act="sb-sub" data-v="pieces" class="' + (sub === 'pieces' ? 'on' : '') + '">' + ic('layers') + '조각 맞추기</button>' +
+      '<button data-act="sb-sub" data-v="frames" class="' + (sub === 'frames' ? 'on' : '') + '">' + ic('pen') + '틀 바꿔 끼우기</button></div>';
+    var intro = '<div class="section sb-intro"><h3>' + ic('sparkle') + '문장 만들기 <small>영어로 직접 문장을 만들어요</small></h3>' +
+      '<div class="rdesc">' + (sub === 'pieces'
+        ? '한글 뜻을 보고 <b>흩어진 조각</b>을 차례대로 눌러 영어 문장을 완성해요. 완성하면 소리로 듣고 오늘 코스에 <b>+1</b>.'
+        : '기도·신언 <b>틀</b>에 어울리는 말을 골라 문장을 완성해요. 소리로 듣거나 <b>빛비춤</b>에 담아 둘 수 있어요.') + '</div></div>';
+    return intro + seg + sbProgHtml() + (sub === 'frames' ? sbFramesHtml() : sbPiecesHtml());
+  }
+
   function renderToday() {
     var box = $('todayBody'); if (!box) return;
     if (!S.ready) return;
     var dateStr = S.today || planDateStr(0);
     var d0 = planDayIndex(dateStr), pick = d0 + (S.planSeed || 0);
     updateGreeting();
-    var words = todayPlanWords();
-    var planWordN = words.length || S.dailyCount;
-    var seenToday = todayWordsSeen(dateStr);
-    var streak = studyStreakDays();
-    var readAll = readTotalPassages('allp');
-    var pct = Math.min(100, Math.round(seenToday / Math.max(1, planWordN) * 100));
     var verses = versesForDay(pick), pray = prayerForDay(pick);
     var rvTotal = readTotalPassages('RV'), minTotal = readTotalPassages('MIN');
     var enjoyN = enjoyMine().filter(function (x) { return x.type !== 'memo' || String(x.memo || '').trim(); }).length;
@@ -8525,12 +9096,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '<h2>오늘의 단어 · 회화</h2><p>단어 암기 먼저, 소리 내어 3번</p>' +
       '<div class="hero-btns"><button class="hero-btn" data-act="home-vocab">단어 암기</button><button class="hero-btn" data-act="home-conv">회화 시작</button></div>' +
       '</section>';
-    // 2) 오늘 공부 현황 — 딱 한 칸
-    h += '<button class="home-progress" data-act="goto-tab" data-tab="stats" aria-label="오늘 공부 현황 — 학습 진도 보기">' +
-      '<span class="hp-head">' + ic('check') + '오늘 공부 현황' + ic('chevR', 'hp-chev') + '</span>' +
-      '<span class="hp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span>' +
-      '<span class="hp-text">오늘 본 단어 <b>' + seenToday + '개</b> · <b>' + streak + '일 연속</b> · 말씀 <b>' + readAll + '회 읽음</b></span>' +
-      '</button>';
+    // 2) 오늘의 정해진 코스 — 체크리스트 (단어·성경·사역의 말씀·기도·회화·문장 만들기)
+    h += dailyCourseHtml();
     // 3) 말씀 · 공부 2×3
     h += '<h2 class="home-sec-title">말씀 · 공부</h2><div class="home-grid">';
     h += homeTile('bible', 'book', '성경', 'data-act="home-tile-bible"', rvTotal > 0 ? rvTotal + '회' : '0회', rvTotal <= 0);
@@ -9225,9 +9792,11 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function renderGrammar() {
     var box = $('grammarBody'); if (!box) return;
     var sub = '<div class="seg" style="margin-bottom:12px" id="gramSubSeg">' +
-      '<button data-act="gram-sub" data-v="topic" class="' + (S.gramSub === 'topic' ? 'on' : '') + '">' + ic('pen') + '문법 ' + ((S.grammar && S.grammar.length) || 30) + '주제</button>' +
-      '<button data-act="gram-sub" data-v="phrasal" class="' + (S.gramSub === 'phrasal' ? 'on' : '') + '">' + ic('cards') + '구동사·회화동사 ' + (S.phrasals || []).length + '</button>' +
-      '<button data-act="gram-sub" data-v="conv" class="' + (S.gramSub === 'conv' ? 'on' : '') + '">' + ic('headphones') + '회화 ' + (CONV_DAYS.length + CONV30.length) + '</button></div>';
+      '<button data-act="gram-sub" data-v="topic" class="' + (S.gramSub === 'topic' ? 'on' : '') + '" aria-label="문법 ' + ((S.grammar && S.grammar.length) || 30) + '주제">' + ic('pen') + '문법 ' + ((S.grammar && S.grammar.length) || 30) + '</button>' +
+      '<button data-act="gram-sub" data-v="phrasal" class="' + (S.gramSub === 'phrasal' ? 'on' : '') + '" aria-label="구동사·회화동사 ' + (S.phrasals || []).length + '">' + ic('cards') + '구동사 ' + (S.phrasals || []).length + '</button>' +
+      '<button data-act="gram-sub" data-v="conv" class="' + (S.gramSub === 'conv' ? 'on' : '') + '">' + ic('headphones') + '회화 ' + (CONV_DAYS.length + CONV30.length) + '</button>' +
+      '<button data-act="gram-sub" data-v="sentence" class="' + (S.gramSub === 'sentence' ? 'on' : '') + '">' + ic('sparkle') + '문장 만들기</button></div>';
+    if (S.gramSub === 'sentence') { box.innerHTML = sub + sentenceBuilderHtml(); return; }
     if (S.gramSub === 'conv') { box.innerHTML = sub + convHtml(); return; }
     if (S.gramSub === 'phrasal') { box.innerHTML = sub + phrasalHtml(); return; }
     if (!S.grammar || !S.grammar.length) { box.innerHTML = sub + '<div class="card empty">문법 데이터를 불러오지 못했어요.</div>'; return; }
@@ -9621,6 +10190,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function judgeCard(wid, st) {
     if (st !== 'known' && st !== 'unknown' && st !== 'confused') return;
     if (S.cardFlash) return;   // 뜻 스쳐 보기 중에는 중복 탭을 무시한다
+    dailyAdd('words', wid);
     // 이미 이 카드에서 모름으로 저장한 뒤 뜻을 보고 있는 상태
     if (S.cardRated && S.cardRated.id === wid) {
       if (S.cardRated.st === st) { advanceAfterRate(wid); renderCard(); return; }  // 같은 걸 또 누르면 다음 단어로
@@ -9651,6 +10221,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 
   function rateWord(wid, st, context) {
     if (context === 'card' && S.cardFlash) return;   // 뜻 스쳐 보기 중에는 무시
+    dailyAdd('words', wid);
     // 이미 이 카드에서 헷갈림으로 저장한 뒤 뜻을 보고 있는 상태
     if (context === 'card' && S.cardRated && S.cardRated.id === wid) {
       if (S.cardRated.st === st) { advanceAfterRate(wid); renderCard(); return; }  // 같은 걸 또 누르면 그냥 다음으로
@@ -9705,13 +10276,13 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       else if (S.tab === 'today') renderToday();
       return;
     }
-    if (act === 'gram-sub') { var gsub = t.getAttribute('data-v'); S.gramSub = (gsub === 'phrasal' || gsub === 'conv') ? gsub : 'topic'; renderGrammar(); return; }
+    if (act === 'gram-sub') { var gsub = t.getAttribute('data-v'); S.gramSub = (gsub === 'phrasal' || gsub === 'conv' || gsub === 'sentence') ? gsub : 'topic'; renderGrammar(); return; }
     if (act === 'conv-set') { S.convSet = (t.getAttribute('data-s') === 'ch30') ? 'ch30' : 'kim'; renderGrammar(); return; }
-    if (act === 'conv30-filter') { S.conv30Filter = t.getAttribute('data-f') || 'all'; renderGrammar(); return; }
-    if (act === 'conv-filter') { S.convFilter = t.getAttribute('data-f') || 'all'; renderGrammar(); return; }
-    if (act === 'conv-open') { var cvd = parseInt(t.getAttribute('data-d'), 10); if (cvd) { S.convOpen[cvd] = !S.convOpen[cvd]; renderGrammar(); } return; }
+    if (act === 'conv30-filter') { var c30f = t.getAttribute('data-f') || 'all'; S.conv30Filter = c30f; if (/^\d+$/.test(c30f)) dailyAdd('conv', 'c30-' + c30f); renderGrammar(); return; }
+    if (act === 'conv-filter') { var cvf = t.getAttribute('data-f') || 'all'; S.convFilter = cvf; if (/^\d+$/.test(cvf)) dailyAdd('conv', 'd' + cvf); renderGrammar(); return; }
+    if (act === 'conv-open') { var cvd = parseInt(t.getAttribute('data-d'), 10); if (cvd) { S.convOpen[cvd] = !S.convOpen[cvd]; if (S.convOpen[cvd]) dailyAdd('conv', 'd' + cvd); renderGrammar(); } return; }
     if (act === 'conv-rev-toggle') { var cvi = parseInt(t.getAttribute('data-i'), 10); if (!isNaN(cvi)) { S.convRev[cvi] = !S.convRev[cvi]; renderGrammar(); } return; }
-    if (act === 'speak-conv') { playConvAudio(t.getAttribute('data-cid') || '', t.getAttribute('data-t') || '', { rate: S.listenRate, btn: t }); return; }
+    if (act === 'speak-conv') { var scid = t.getAttribute('data-cid') || ''; dailyAdd('conv', sbConvKey(scid)); playConvAudio(scid, t.getAttribute('data-t') || '', { rate: S.listenRate, btn: t }); if (S.tab === 'today') renderToday(); return; }
     if (act === 'go-phrasal') { S.gramSub = 'phrasal'; switchTab('grammar'); renderGrammar(); return; }
     if (act === 'pv-filter') { S.pvFilter = t.getAttribute('data-f') || 'all'; renderGrammar(); return; }
     if (act === 'pv-rate') {
@@ -9966,11 +10537,74 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     /* v2 actions */
     if (act === 'go-review') { S.studyMode = 'review'; var sb = $('studySeg').querySelectorAll('button'); for (var si = 0; si < sb.length; si++) sb[si].classList.toggle('on', sb[si].getAttribute('data-mode') === 'review'); switchTab('study'); renderStudy(); return; }
     if (act === 'goto-tab') { switchTab(t.getAttribute('data-tab')); return; }
+    /* 2026-12-29 오늘의 정해진 코스 · 문장 만들기 */
+    if (act === 'hc-plan') { dailyPlanSet(t.getAttribute('data-p')); return; }
+    if (act === 'hc-go') {
+      var hck = t.getAttribute('data-k');
+      if (hck === 'words') { openVocabToday(); return; }
+      if (hck === 'bible') { openPassages('RV'); return; }
+      if (hck === 'ministry') { openPassages('MIN'); return; }
+      if (hck === 'prayer') { S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); renderPrayChips(); renderPray(); return; }
+      if (hck === 'conv') { S.gramSub = 'conv'; switchTab('grammar'); renderGrammar(); return; }
+      if (hck === 'sentence') { S.gramSub = 'sentence'; switchTab('grammar'); renderGrammar(); return; }
+      return;
+    }
+    if (act === 'sb-sub') { sbState().sub = t.getAttribute('data-v') === 'frames' ? 'frames' : 'pieces'; renderGrammar(); return; }
+    if (act === 'sb-chip') {
+      var sbSt1 = sbState(); if (sbSt1.solved) return;
+      var sbCi1 = parseInt(t.getAttribute('data-i'), 10); if (isNaN(sbCi1) || sbSt1.placed.indexOf(sbCi1) >= 0) return;
+      sbSt1.placed.push(sbCi1); sbSt1.wrongTry = false;
+      if (sbSt1.placed.length === sbSt1.chunks.length) {
+        if (sbPlacedCorrect()) { sbCompletePiece(false); renderGrammar(); return; }
+        sbSt1.wrongTry = true; try { sfx('wrong'); } catch (e) {}
+      }
+      renderGrammar(); return;
+    }
+    if (act === 'sb-unchip') {
+      var sbSt2 = sbState(); if (sbSt2.solved) return;
+      var sbCi2 = parseInt(t.getAttribute('data-i'), 10);
+      sbSt2.placed = sbSt2.placed.filter(function (x) { return x !== sbCi2; });
+      sbSt2.wrongTry = false; renderGrammar(); return;
+    }
+    if (act === 'sb-reshuffle') {
+      var sbSt3 = sbState(); if (sbSt3.solved) return;
+      sbSt3.order = sbShuffleOrder(sbSt3.chunks.length); sbSt3.placed = []; sbSt3.wrongTry = false; renderGrammar(); return;
+    }
+    if (act === 'sb-hint') {
+      var sbSt4 = sbState(); if (sbSt4.solved) return;
+      var sbOkPre = true; for (var sbHi = 0; sbHi < sbSt4.placed.length; sbHi++) if (sbSt4.placed[sbHi] !== sbHi) { sbOkPre = false; break; }
+      if (!sbOkPre) { toast('앞 조각부터 순서를 맞춰 보세요'); return; }
+      if (sbSt4.placed.length >= sbSt4.chunks.length) return;
+      sbSt4.placed.push(sbSt4.placed.length); sbSt4.hintN++; sbSt4.wrongTry = false;
+      if (sbSt4.placed.length === sbSt4.chunks.length) sbCompletePiece(false);
+      renderGrammar(); return;
+    }
+    if (act === 'sb-reveal') {
+      var sbSt5 = sbState(); if (sbSt5.solved) return;
+      sbCompletePiece(!sbPlacedCorrect()); renderGrammar(); return;
+    }
+    if (act === 'sb-next') { sbNextPiece(); return; }
+    if (act === 'sb-play') { sbPlayPiece(t); return; }
+    if (act === 'sb-opt') {
+      var sbSt6 = sbState(); var sbOi = parseInt(t.getAttribute('data-i'), 10); if (isNaN(sbOi)) return;
+      sbSt6.fPicked = sbOi;
+      try { sfx('sparkle'); } catch (e) {}
+      if (!sbSt6.fCounted) { sbSt6.fCounted = true; dailyAdd('sentence', 'sf_' + Date.now() + '_' + Math.round(Math.random() * 9999)); }
+      renderGrammar(); return;
+    }
+    if (act === 'sb-fplay') {
+      var sbFp = sbFrame(); var sbPi = sbState().fPicked; if (sbPi < 0) return;
+      try { stopWordAudio(); stopConvAudio(); stopGpAudio(); stopBibleAudio(); stopPassageSpeak(); } catch (e) {}
+      speak(sbFrameFull(sbFp.t, sbPi), { rate: S.listenRate, btn: t }); return;
+    }
+    if (act === 'sb-save') { sbSaveFrame(); return; }
+    if (act === 'sb-fnext') { sbNextFrame(); return; }
     /* 2026-12-29 코랄 리디자인 — 홈 타일·읽음·나의 누림 */
     if (act === 'home-vocab') { openVocabToday(); return; }
     if (act === 'home-conv' || act === 'home-tile-conv') { S.gramSub = 'conv'; switchTab('grammar'); renderGrammar(); return; }
     if (act === 'home-conv-day') {
       var hcd = parseInt(t.getAttribute('data-day'), 10) || 1;
+      dailyAdd('conv', 'c30-' + hcd);
       S.gramSub = 'conv'; S.convSet = 'ch30'; S.conv30Filter = String(hcd);
       switchTab('grammar'); renderGrammar();
       setTimeout(function () {
