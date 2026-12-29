@@ -3073,6 +3073,100 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 .sb-opt:active{transform:scale(.98)}
 .sb-built{background:#FFF7F7;border:1px solid rgba(234,130,126,.18);border-radius:16px;padding:10px 10px 9px;margin-top:2px}
 .sb-save.on{background:#FCEAEA;border-color:rgba(234,130,126,.4);color:#DE716D}
+
+/* ════════════════════════════════════════════════════════════════
+   2026-12-30 — 역할별 5탭(홈·성경·말씀·말하기·단어·문법) · 홈 비우기 · 오늘의 1패턴
+   ════════════════════════════════════════════════════════════════ */
+.home-greet{font-family:var(--font-ko);font-weight:600;font-size:14px;line-height:1.28;letter-spacing:-.3px;color:#4A3D3D;white-space:nowrap}
+.home-greet .hg-big{display:inline-block;margin-top:1px;font-size:21px;font-weight:800;letter-spacing:-.75px;color:#2F2727}
+
+/* ── 홈: 오늘의 정해진 코스 (심플 카드) ── */
+.home-course{margin:4px 0 0;padding:15px 16px 12px;border-radius:24px}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:11px}
+.hc-title{font-family:var(--font-ko);font-size:17px;font-weight:800;color:#2F2727;letter-spacing:-.45px;white-space:nowrap}
+.hc-presets{display:flex;align-items:center;background:#FCEAEA;border-radius:999px;padding:3px;flex:0 0 auto}
+.hc-preset{height:27px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#A98C8C;letter-spacing:-.1px;white-space:nowrap;position:relative}
+.hc-preset + .hc-preset::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:10px;background:rgba(234,130,126,.28)}
+.hc-preset.on{background:#EA827E;color:#fff;font-weight:800;box-shadow:0 3px 8px -3px rgba(234,130,126,.55)}
+.hc-preset.on::before,.hc-preset.on + .hc-preset::before{display:none}
+.hc-bar{height:8px;border-radius:99px;background:#FBE6E6;overflow:hidden;margin:0 0 9px}
+.hc-bar i{display:block;height:100%;min-width:0;border-radius:99px;background:linear-gradient(90deg,#EA827E,#F39C98);transition:width .3s}
+.hc-progrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:11px;border-bottom:1px solid rgba(234,130,126,.10)}
+.hc-sum{font-size:12px;font-weight:600;color:#A98C8C;letter-spacing:-.1px}
+.hc-done{font-family:var(--font-ko);font-size:13px;font-weight:800;color:#DE716D;letter-spacing:-.2px}
+.hc-more{flex:0 0 auto;height:30px;padding:0 13px;border-radius:999px;background:#FCEAEA;color:#DE716D;font-size:11.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap}
+.hc-more:active{transform:scale(.97)}
+.hc-groups{display:flex;flex-direction:column}
+.hc-glabel{font-family:var(--font-ko);font-size:12px;font-weight:800;color:#E8837F;letter-spacing:-.1px;padding:11px 1px 1px}
+.hc-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 1px;border-bottom:1px solid rgba(234,130,126,.09)}
+.hc-group:last-child .hc-row:last-child{border-bottom:0;padding-bottom:3px}
+.hc-row:active{opacity:.7}
+.hc-dot{flex:0 0 18px;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(234,130,126,.36);background:#FFF9F9;display:grid;place-items:center;color:#fff}
+.hc-dot svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.hc-row.done .hc-dot{background:#EA827E;border-color:#EA827E}
+.hc-lbl{flex:1;min-width:0;font-family:var(--font-ko);font-size:15.5px;font-weight:700;color:#2F2727;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-row.done .hc-lbl{color:#B47674}
+.hc-num{font-family:var(--font-en);font-size:13px;font-weight:600;color:#A98C8C;white-space:nowrap;letter-spacing:-.1px}
+.hc-num b{font-weight:800;color:#8A7777}
+.hc-row.done .hc-num b{color:#DE716D}
+.hc-chev{width:14px;height:14px;color:#D9B8B8;display:grid;place-items:center}
+.hc-chev .ic{width:13px;height:13px}
+
+/* ── 홈: 빛비춤 슬림 카드 ── */
+.home-enjoy-slim{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1px solid rgba(234,130,126,.13);border-radius:22px;padding:13px 16px;box-shadow:0 8px 24px rgba(234,130,126,.10),0 1px 2px rgba(234,130,126,.05);margin:14px 0 2px}
+.home-enjoy-slim:active{transform:scale(.99)}
+.hes-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#FCEAEA;color:#EA827E;display:grid;place-items:center}
+.hes-ic .ic{width:21px;height:21px;stroke-width:1.9}
+.hes-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hes-tx b{font-family:var(--font-ko);font-size:16px;font-weight:800;color:#2F2727;letter-spacing:-.3px}
+.hes-tx small{font-size:12px;font-weight:600;color:#A98C8C;letter-spacing:-.1px}
+.hes-chev{color:#D9B8B8;width:16px;height:16px;display:grid;place-items:center}
+.hes-chev .ic{width:15px;height:15px}
+
+/* ── 말하기 · 단어·문법 상단 세그먼트 ── */
+.speak-seg,.gram-seg{margin:0 0 11px}
+.speak-seg button{font-size:12.5px;padding:9px 3px;letter-spacing:-.25px}
+.gram-seg button{font-size:11.5px;padding:9px 2px;letter-spacing:-.3px}
+#prayChips[hidden]{display:none}
+
+/* ── 단어·문법: 오늘의 1패턴 ── */
+.pat-hero{background:#fff;border:1px solid rgba(234,130,126,.14);border-radius:22px;padding:16px 16px 15px;box-shadow:0 8px 24px rgba(234,130,126,.10),0 1px 2px rgba(234,130,126,.05);margin:0 0 12px}
+.pat-hero.done{border-color:rgba(234,130,126,.34);background:linear-gradient(180deg,#FFF9F8 0%,#FFFFFF 55%)}
+.ph-top{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.ph-tag{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-ko);font-size:11px;font-weight:800;color:#fff;background:#EA827E;border-radius:999px;padding:4px 10px;letter-spacing:-.1px;white-space:nowrap}
+.ph-tag .ic{width:12px;height:12px}
+.ph-cat{font-family:var(--font-ko);font-size:11px;font-weight:700;color:#C07774;background:#FCEAEA;border-radius:999px;padding:4px 9px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ph-top .st-cur{margin-left:auto;flex:0 0 auto}
+.ph-title{font-family:var(--font-ko);font-size:17px;font-weight:800;line-height:1.38;color:#2F2727;letter-spacing:-.4px;margin:0 0 9px;word-break:keep-all}
+.ph-form{display:flex;align-items:flex-start;gap:7px;background:#FFF5F5;border:1px solid rgba(234,130,126,.14);border-radius:14px;padding:10px 12px;font-family:var(--font-en);font-size:13px;font-weight:600;line-height:1.5;color:#7A4A48;letter-spacing:-.1px;word-break:keep-all}
+.ph-formlab{flex:0 0 auto;font-family:var(--font-ko);font-weight:800;color:#DE716D;font-size:11.5px;background:#FCEAEA;border-radius:6px;padding:1px 6px;margin-top:1px}
+.ph-sec{display:flex;align-items:center;gap:5px;font-family:var(--font-ko);font-size:12.5px;font-weight:800;color:#DE716D;letter-spacing:-.1px;margin:14px 2px 7px}
+.ph-sec .ic{width:13px;height:13px;color:#EA827E}
+.ph-exs{display:flex;flex-direction:column;gap:7px}
+.ph-ex{background:#FFF9F9;border:1px solid rgba(234,130,126,.12);border-radius:15px;padding:10px 12px 9px}
+.ph-en{font-family:var(--font-en);font-size:13.5px;font-weight:600;line-height:1.45;color:#2F2727;letter-spacing:-.1px}
+.ph-ko{font-family:var(--font-ko);font-size:11.5px;font-weight:600;line-height:1.5;color:#9A8484;margin-top:3px;word-break:keep-all}
+.ph-exrow{display:flex;justify-content:flex-end;margin-top:6px}
+.ph-exrow .spk{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;font-size:11px;font-weight:700;border-radius:999px}
+.ph-exrow .spk .ic{width:12px;height:12px}
+.ph-quiz .gquiz{margin-bottom:8px}
+.ph-quiz .gquiz:last-child{margin-bottom:2px}
+.ph-gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:999px;background:#EA827E;color:#fff;font-family:var(--font-ko);font-size:13.5px;font-weight:800;letter-spacing:-.2px;box-shadow:0 6px 16px -7px rgba(234,130,126,.7);margin-top:8px}
+.ph-gobtn:active{transform:scale(.985)}
+.pat-all-head{display:flex;align-items:center;gap:7px;width:100%;background:#fff;border:1px solid rgba(234,130,126,.13);border-radius:18px;padding:13px 15px;box-shadow:0 6px 18px rgba(234,130,126,.08);color:#2F2727}
+.pat-all-head .pah-t{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ko);font-size:14px;font-weight:800;letter-spacing:-.25px;white-space:nowrap}
+.pat-all-head .pah-t .ic{width:15px;height:15px;color:#EA827E}
+.pat-all-head .pah-sub{margin-left:auto;font-size:11px;font-weight:600;color:#A98C8C;white-space:nowrap}
+.pat-all-head .pah-chev{width:14px;height:14px;color:#D9B8B8;display:grid;place-items:center;transition:transform .15s}
+.pat-all-head .pah-chev .ic{width:13px;height:13px}
+.pat-all-head.on .pah-chev{transform:rotate(90deg)}
+.pat-all-list{margin-top:10px}
+.pat-all-list .gcard{margin-bottom:8px}
+
+/* ── 말씀 카드: 이 말씀으로 신언하기 ── */
+.pass-prophesy{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:38px;margin-top:9px;border-radius:13px;background:#FCEAEA;color:#DE716D;font-family:var(--font-ko);font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.pass-prophesy .ic{width:14px;height:14px}
+.pass-prophesy:active{transform:scale(.985);background:#F9DEDE}
 </style>
 </head>
 <body>
@@ -3080,7 +3174,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 <header class="top" id="topBar">
   <div class="top-in">
     <div class="top-left">
-      <div class="home-greet" id="homeGreet">성은 님,<br>오늘도 말씀으로!</div>
+      <div class="home-greet" id="homeGreet">최성은 님,<br><span class="hg-big">오늘도 말씀으로!</span></div>
       <div class="brand" id="topSubBrand" hidden>
         <img class="brand-ic" src="./apple-touch-icon.png?v=3" alt="" aria-hidden="true">
         <div class="brandtxt">
@@ -3113,12 +3207,78 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     <div id="todayBody"></div>
   </section>
 
-  <section id="tab-study" class="tab" hidden>
+  <section id="tab-passages" class="tab" hidden>
     <header class="head w-head">
-      <div class="eyebrow">Vocabulary · 오늘의 단어</div>
-      <div class="head-row"><h1 class="head-title">단어</h1>
-        <button class="head-pill" data-act="open-book"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="15" rx="3"/><path d="M9.5 9h5M9.5 12.5h5M9.5 16h3"/></svg>단어장</button></div>
+      <div class="eyebrow" id="passEyebrow">Ministry · 영한 대조 말씀</div>
+      <div class="head-row"><h1 class="head-title" id="passTitle">말씀</h1>
+        <button id="koToggle" class="w-switch" data-act="ko-toggle" aria-pressed="false"><span>해석 가리기</span><i class="sw"></i></button>
+      </div>
     </header>
+    <div class="bible-seg-wrap" id="bibleSegWrap" hidden>
+      <div class="seg bible-seg" id="bibleSeg" role="tablist" aria-label="성경 보기 방식">
+        <button data-act="bible-view" data-v="shelf" class="on" role="tab">책장<small>구약·신약</small></button>
+        <button data-act="bible-view" data-v="cards" role="tab">핵심 구절<small id="bibleCardCount">406</small></button>
+      </div>
+    </div>
+    <div id="bibleShelf" class="bshelf" hidden></div>
+    <div id="passCards">
+    <div class="chips" id="passGroup"></div>
+    <div class="filterrow" id="passFilterRow">
+      <select id="passSource" class="sel" aria-label="말씀 출처 선택"></select>
+      <span id="passCount" class="count" hidden></span>
+      <button id="passSort" class="ghost small" data-act="pass-sort" aria-label="말씀 정렬 방식">최신순</button>
+    </div>
+    <div id="copyTally" class="copy-tally" hidden></div>
+    <div id="passList"></div>
+    </div>
+    <div id="resCard" class="rescard"></div>
+  </section>
+
+  <section id="tab-pray" class="tab" hidden>
+    <header class="head w-head">
+      <div class="eyebrow">Speak · 기도·신언·찬송·회화</div>
+      <div class="head-row"><h1 class="head-title">말하기</h1></div>
+    </header>
+    <div class="seg speak-seg" id="speakSeg" role="tablist" aria-label="말하기 종류">
+      <button data-act="speak-view" data-v="prayer" class="on" role="tab" aria-selected="true">기도·신언</button>
+      <button data-act="speak-view" data-v="hymn" role="tab" aria-selected="false">찬송</button>
+      <button data-act="speak-view" data-v="conv" role="tab" aria-selected="false">회화 60</button>
+    </div>
+    <div id="speakPrayWrap">
+      <div class="pray-search-wrap">
+        <input id="praySearch" class="search pray-search" type="search" placeholder="기도·신언·찬송 검색 (제목 · 영어 · 한글)" aria-label="기도·찬송 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="praySearchX" class="pray-search-x" data-act="pray-search-clear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <div class="seg" id="praySeg">
+        <button data-pv="both" class="on">원문+뜻</button>
+        <button data-pv="ko">한글만 (영어 가리기)</button>
+        <button data-pv="en">영어만 (뜻 가리기)</button>
+      </div>
+      <div class="chips" id="prayChips"></div>
+      <div class="filterrow">
+        <button id="blankToggle" class="ghost small" data-act="blank-toggle">빈칸 연습</button>
+        <button class="primary small" data-act="add-pray-open" style="margin-left:auto">＋ 나의 기도·신언 추가</button>
+      </div>
+      <div id="prayList"></div>
+      <button class="linkbtn" data-act="today-shadow-play" data-mode="shadow">오늘의 섀도잉 5문장 연습 →</button>
+      <button class="linkbtn" data-act="go-res">참고 영상 · 추천 사이트 모아보기 →</button>
+    </div>
+    <div id="speakConvWrap" hidden></div>
+  </section>
+
+  <section id="tab-grammar" class="tab" hidden>
+    <header class="head w-head">
+      <div class="eyebrow">Words & Grammar · 단어·문법</div>
+      <div class="head-row"><h1 class="head-title">단어·문법</h1>
+        <button class="head-pill" id="gramBookPill" data-act="open-book" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="15" rx="3"/><path d="M9.5 9h5M9.5 12.5h5M9.5 16h3"/></svg>단어장</button></div>
+    </header>
+    <div class="seg gram-seg" id="gramSubSeg" role="tablist" aria-label="단어·문법 종류">
+      <button data-act="gram-sub" data-v="words" role="tab" aria-selected="false">단어</button>
+      <button data-act="gram-sub" data-v="pattern" class="on" role="tab" aria-selected="true">오늘의 패턴</button>
+      <button data-act="gram-sub" data-v="phrasal" role="tab" aria-selected="false">구동사</button>
+      <button data-act="gram-sub" data-v="sentence" role="tab" aria-selected="false">문장 만들기</button>
+    </div>
+    <div id="gramWords" hidden>
     <div class="study-top">
       <div class="seg" id="studySeg">
         <button data-mode="card" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>카드</button>
@@ -3152,64 +3312,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       <button class="linkbtn" id="studyKnownLink" data-act="go-known-manage">알겠음 단어 관리 →</button>
     </div>
     <div id="studyBody"></div>
-  </section>
-
-  <section id="tab-passages" class="tab" hidden>
-    <header class="head w-head">
-      <div class="eyebrow" id="passEyebrow">Ministry · 영한 대조 말씀</div>
-      <div class="head-row"><h1 class="head-title" id="passTitle">말씀</h1>
-        <button id="koToggle" class="w-switch" data-act="ko-toggle" aria-pressed="false"><span>해석 가리기</span><i class="sw"></i></button>
-      </div>
-    </header>
-    <div class="bible-seg-wrap" id="bibleSegWrap" hidden>
-      <div class="seg bible-seg" id="bibleSeg" role="tablist" aria-label="성경 보기 방식">
-        <button data-act="bible-view" data-v="shelf" class="on" role="tab">책장<small>구약·신약</small></button>
-        <button data-act="bible-view" data-v="cards" role="tab">핵심 구절<small id="bibleCardCount">406</small></button>
-      </div>
     </div>
-    <div id="bibleShelf" class="bshelf" hidden></div>
-    <div id="passCards">
-    <div class="chips" id="passGroup"></div>
-    <div class="filterrow" id="passFilterRow">
-      <select id="passSource" class="sel" aria-label="말씀 출처 선택"></select>
-      <span id="passCount" class="count" hidden></span>
-      <button id="passSort" class="ghost small" data-act="pass-sort" aria-label="말씀 정렬 방식">최신순</button>
-    </div>
-    <div id="copyTally" class="copy-tally" hidden></div>
-    <div id="passList"></div>
-    </div>
-    <div id="resCard" class="rescard"></div>
-  </section>
-
-  <section id="tab-pray" class="tab" hidden>
-    <header class="head w-head">
-      <div class="eyebrow">Prayer · 기도·신언·찬송</div>
-      <div class="head-row"><h1 class="head-title">기도·찬송</h1></div>
-    </header>
-    <div class="pray-search-wrap">
-      <input id="praySearch" class="search pray-search" type="search" placeholder="기도·찬송 검색 (제목 · 영어 · 한글)" aria-label="기도·찬송 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button id="praySearchX" class="pray-search-x" data-act="pray-search-clear" aria-label="검색어 지우기" hidden>×</button>
-    </div>
-    <div class="seg" id="praySeg">
-      <button data-pv="both" class="on">원문+뜻</button>
-      <button data-pv="ko">한글만 (영어 가리기)</button>
-      <button data-pv="en">영어만 (뜻 가리기)</button>
-    </div>
-    <div class="chips" id="prayChips"></div>
-    <div class="filterrow">
-      <button id="blankToggle" class="ghost small" data-act="blank-toggle">빈칸 연습</button>
-      <button class="primary small" data-act="add-pray-open" style="margin-left:auto">＋ 나의 기도·신언 추가</button>
-    </div>
-    <div id="prayList"></div>
-    <button class="linkbtn" data-act="today-shadow-play" data-mode="shadow">오늘의 섀도잉 5문장 연습 →</button>
-    <button class="linkbtn" data-act="go-res">참고 영상 · 추천 사이트 모아보기 →</button>
-  </section>
-
-  <section id="tab-grammar" class="tab" hidden>
-    <header class="head w-head">
-      <div class="eyebrow">Grammar · 문법·구동사·회화</div>
-      <div class="head-row"><h1 class="head-title">문법</h1></div>
-    </header>
     <div id="grammarBody"></div>
   </section>
 
@@ -3251,8 +3354,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   <button class="tabbtn on" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.6 1.6 0 0 1-1.6 1.6H15v-5.4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.4H5.6A1.6 1.6 0 0 1 4 19z"/></svg><span>홈</span></button>
   <button class="tabbtn" data-tab="passages" data-scope="RV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.4 5.9 8 5.4 4.5 5.7v11.9c3.5-.3 5.9.2 7.5 1.5 1.6-1.3 4-1.8 7.5-1.5V5.7C16 5.4 13.6 5.9 12 7.2z"/><path d="M12 7.2v11.9"/></svg><span>성경</span></button>
   <button class="tabbtn" data-tab="passages" data-scope="MIN"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.8" width="12" height="16.4" rx="2.6"/><path d="M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.4"/></svg><span>말씀</span></button>
-  <button class="tabbtn" data-tab="pray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2C8.5 17.7 4.8 14.7 4.8 10.8A4.2 4.2 0 0 1 12 7.9a4.2 4.2 0 0 1 7.2 2.9c0 3.9-3.7 6.9-7.2 9.4z"/></svg><span>기도·찬송</span></button>
-  <button class="tabbtn" data-tab="grammar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-3.6L16.4 5.1a1.8 1.8 0 0 1 2.5 0l.1.1a1.8 1.8 0 0 1 0 2.5L8.6 18z"/><path d="M14.6 6.9l2.5 2.5"/></svg><span>문법</span></button>
+  <button class="tabbtn" data-tab="pray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c-4.6 0-8.3 3.2-8.3 7.2 0 2.2 1.1 4.2 2.9 5.5L6 20.4l4-1.6c.6.1 1.3.2 2 .2 4.6 0 8.3-3.2 8.3-7.2S16.6 3.8 12 3.8z"/><path d="M12 14.3c-1.7-1.2-2.9-2.3-2.9-3.8a1.55 1.55 0 0 1 2.9-.7 1.55 1.55 0 0 1 2.9.7c0 1.5-1.2 2.6-2.9 3.8z"/></svg><span>말하기</span></button>
+  <button class="tabbtn" data-tab="grammar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-3.6L16.4 5.1a1.8 1.8 0 0 1 2.5 0l.1.1a1.8 1.8 0 0 1 0 2.5L8.6 18z"/><path d="M14.6 6.9l2.5 2.5"/></svg><span>단어·문법</span></button>
 </nav>
 
 <div id="wordSheet" class="overlay" hidden>
@@ -3356,7 +3459,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     bibleView: 'shelf', bibleBook: null, bibleCh: null,
     praySearch: '', prayRank: null,
     enjoyFilter: 'all', enjEditId: null, enjoyMemoDraft: '', focusPassId: null, focusPrayId: null, readCounts: {}, passLimit: 60, prayLimit: 80,
-    prayView: 'both', prayFilter: 'all', blankMode: false, prayShow: {}, blankReveal: {},
+    prayView: 'both', prayFilter: 'all', speakView: 'prayer', blankMode: false, prayShow: {}, blankReveal: {},
     bookFilter: 'all', bookSearch: '', bookOpen: {}, bookDelConfirmId: null,
     wsWord: null, wsDelConfirmId: null,
     studyTier: 'all', studySort: 'freq',
@@ -3364,7 +3467,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     sfxOn: true, activityMap: {}, srWhy: '',
     voicePickerOpen: false,
     grammar: [], gOpen: {}, gAns: {}, gOrder: {},
-    phrasals: [], gramSub: 'topic', pvFilter: 'all', pvQuiz: null, pgOpen: {},
+    phrasals: [], gramSub: 'pattern', pvFilter: 'all', pvQuiz: null, pgOpen: {}, patAllOpen: false,
     convFilter: 'all', convOpen: { 1: true }, convRev: {}, convSet: 'kim', conv30Filter: 'all',
     top300: null, todayIdSet: null,
     rev: { active: false, done: false, source: 'all', queue: [], round: 0, roundTotal: 0, roundShown: 0, wrongIds: {}, revealed: false, pending: null, flash: null },
@@ -4703,7 +4806,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     S.ready = true;
     S.todayDone = todayDoneLoad();
     $('loading').hidden = true;
-    ['tab-today', 'tab-study', 'tab-passages', 'tab-pray', 'tab-grammar', 'tab-book', 'tab-stats', 'tab-enjoy'].forEach(function (id) { $(id).hidden = (id !== 'tab-' + S.tab); });
+    ['tab-today', 'tab-passages', 'tab-pray', 'tab-grammar', 'tab-book', 'tab-stats', 'tab-enjoy'].forEach(function (id) { var el0 = $(id); if (el0) el0.hidden = (id !== 'tab-' + S.tab); });
     syncTabNav(); syncTopBar();
     renderLearnerSelect();
     updateSfxBtn();
@@ -4752,7 +4855,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     renderResources();
     renderPrayChips();
     renderPraySets();
-    renderPray();
+    renderSpeak();
     renderGrammar();
     renderToday();
     renderBookChips();
@@ -4763,18 +4866,20 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
 
   /* ───────── 탭 전환 ───────── */
+  function onWordScreen() { return S.tab === 'grammar' && S.gramSub === 'words'; }
   function switchTab(tab) {
+    /* 2026-12-30: 단어 화면은 단어·문법(grammar) 탭의 '단어' 서브탭이다 — 예전 'study' 탭 호출은 여기로 모인다 */
+    if (tab === 'study') { S.gramSub = 'words'; tab = 'grammar'; }
     S.tab = tab;
-    ['today', 'study', 'passages', 'pray', 'grammar', 'book', 'stats', 'enjoy'].forEach(function (t) {
+    ['today', 'passages', 'pray', 'grammar', 'book', 'stats', 'enjoy'].forEach(function (t) {
       var el = $('tab-' + t); if (el) el.hidden = (t !== tab);
     });
     syncTabNav(); syncTopBar();
     window.scrollTo(0, 0);
     try {
       if (tab === 'today') renderToday();
-      else if (tab === 'study') { renderStudyChips(); renderStudy(); }
       else if (tab === 'passages') renderPassages();
-      else if (tab === 'pray') { prayReshuffle(); if (S.focusPrayId && S.prayRank) S.prayRank[S.focusPrayId] = -1; renderPrayChips(); renderPray(); }
+      else if (tab === 'pray') { prayReshuffle(); if (S.focusPrayId && S.prayRank) S.prayRank[S.focusPrayId] = -1; renderSpeak(); }
       else if (tab === 'grammar') renderGrammar();
       else if (tab === 'book') renderBook();
       else if (tab === 'stats') renderStats();
@@ -4918,7 +5023,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       S.cardFlash = null;
       if (S.studyMode !== 'card') return;
       advanceAfterRate(wid);
-      if (S.tab === 'study') renderCard();
+      if (onWordScreen()) renderCard();
       renderChipsSafe();
       toast(st === 'unknown' ? '모름! 이 단어는 복습에 다시 나와요' : '알겠어요! 이 단어는 다시 안 나와요');
     }, st === 'unknown' ? 650 : CARD_FLASH_MS);
@@ -5286,7 +5391,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       setTimeout(function () {
         if (S.vmatch !== snap) return;
         snap.lock = false; snap.miss = {}; snap.selEn = -1; snap.selKo = -1;
-        if (S.tab === 'study' && !snap.final && !snap.roundDone) renderCard();
+        if (onWordScreen() && !snap.final && !snap.roundDone) renderCard();
       }, 430);
       return;
     }
@@ -6380,7 +6485,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
 
   /* ── 홈·탭바 동기화 & 홈 구성요소 ── */
-  function updateGreeting() { var g = $('homeGreet'); if (g) g.innerHTML = esc(S.learner || '') + ' 님,<br>오늘도 말씀으로!'; }
+  function updateGreeting() { var g = $('homeGreet'); if (g) g.innerHTML = '<span class="hg-hi">' + esc(S.learner || '') + ' 님,</span><br><span class="hg-big">오늘도 말씀으로!</span>'; }
   function syncTopBar() {
     var home = (S.tab === 'today');
     try { document.body.classList.toggle('on-home', home); } catch (e) {}
@@ -6524,6 +6629,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function openPrayerById(id) {
     var p = prayById(id); if (!p) { toast('기도를 찾지 못했어요'); return; }
+    S.speakView = (p.type === 'hymn') ? 'hymn' : 'prayer';
     S.prayFilter = 'all'; S.focusPrayId = id; S.prayLimit = 80;
     S.praySearch = '';
     var psi0 = $('praySearch'); if (psi0) psi0.value = '';
@@ -7152,6 +7258,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
           '<button class="read-btn" data-act="read-plus" data-id="' + esc(p.id) + '">' + ic('check') + '읽었어요</button>' +
           (isCopyPassage(p) ? copyChkHtml(p) : '') + '</div>' : '') +
         (isMinistryPassage(p) ? pgNoteHtml(p, {collapsed: true}) : '') +
+        (!isRV ? '<button class="pass-prophesy" data-act="pass-to-prophecy" data-id="' + esc(p.id) + '">' + ic('mic') + '이 말씀으로 신언하기 →</button>' : '') +
         '</article>';
     }).join('') + (totalP > shownList.length ? '<button class="ghost more-btn" data-act="pass-more">더 보기 — ' + shownList.length + ' / ' + totalP + '</button>' : '');
     if (S.focusPassId) {
@@ -7210,13 +7317,72 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
 
   /* ───────── 탭3: 기도·신언·찬송 ───────── */
-  var PRAY_FILTERS = [['all', '전체'], ['prayer', '기도'], ['prophesy', '신언'], ['hymn', '찬송'], ['custom', '직접 추가']];
+  /* 2026-12-30 말하기 탭: 상단 세그먼트 기도·신언 | 찬송 | 회화 60 — 찬송은 세그먼트로 옮겨 칩에서 뺐다 */
+  var PRAY_FILTERS = [['all', '전체'], ['prayer', '기도'], ['prophesy', '신언'], ['custom', '직접 추가']];
 
   function renderPrayChips() {
-    $('prayChips').innerHTML = PRAY_FILTERS.map(function (f) {
-      return '<button class="chip' + (S.prayFilter === f[0] ? ' on' : '') + '" data-act="pray-filter" data-f="' + f[0] + '">' + f[1] + '</button>';
-    }).join('');
+    var pc = $('prayChips'); if (!pc) return;
+    if (S.speakView === 'hymn') { pc.hidden = true; pc.innerHTML = ''; }
+    else {
+      pc.hidden = false;
+      pc.innerHTML = PRAY_FILTERS.map(function (f) {
+        var onC = (S.prayFilter === f[0]) || (S.prayFilter === 'hymn' && f[0] === 'all');
+        return '<button class="chip' + (onC ? ' on' : '') + '" data-act="pray-filter" data-f="' + f[0] + '">' + f[1] + '</button>';
+      }).join('');
+    }
     $('blankToggle').classList.toggle('on', S.blankMode);
+  }
+
+  function renderSpeak() {
+    var v = (S.speakView === 'conv' || S.speakView === 'hymn') ? S.speakView : 'prayer';
+    S.speakView = v;
+    var seg = $('speakSeg');
+    if (seg) {
+      var bs = seg.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        var onS = bs[i].getAttribute('data-v') === v;
+        bs[i].classList.toggle('on', onS);
+        bs[i].setAttribute('aria-selected', onS ? 'true' : 'false');
+      }
+    }
+    var pw = $('speakPrayWrap'), cw = $('speakConvWrap');
+    if (pw) pw.hidden = (v === 'conv');
+    if (cw) { cw.hidden = (v !== 'conv'); if (v === 'conv') cw.innerHTML = convHtml(); }
+    if (v === 'conv') return;
+    renderPrayChips(); renderPray();
+  }
+
+  function speakGo(view) {
+    var v = (view === 'conv' || view === 'hymn') ? view : 'prayer';
+    S.speakView = v;
+    if (v !== 'prayer' && (S.prayFilter === 'prayer' || S.prayFilter === 'prophesy' || S.prayFilter === 'custom' || S.prayFilter === 'hymn')) S.prayFilter = 'all';
+    if (S.prayFilter === 'hymn') S.prayFilter = 'all';
+    S.prayLimit = 80;
+    if (S.tab === 'pray') { if (v !== 'conv') prayReshuffle(); renderSpeak(); try { window.scrollTo(0, 0); } catch (e) {} }
+    else switchTab('pray');
+  }
+
+  /* 말씀 카드 '이 말씀으로 신언하기 →' — 말하기 탭 신언 필터로 가서 같은 출처·겹치는 단어의 신언을 맨 위로 */
+  function openProphesyFor(passageId) {
+    var p = passageById(passageId);
+    S.speakView = 'prayer'; S.prayFilter = 'prophesy'; S.prayLimit = 80;
+    S.praySearch = '';
+    var psi = $('praySearch'); if (psi) psi.value = '';
+    var psx = $('praySearchX'); if (psx) psx.hidden = true;
+    var match = null, best = 0;
+    if (p) {
+      var kws = String(p.key_words || '').split(',').map(function (k) { return k.trim().toLowerCase(); }).filter(Boolean);
+      (S.prayers || []).forEach(function (x) {
+        if (!x || x.type !== 'prophesy') return;
+        var sc = 0;
+        if (p.source && x.source && String(x.source) === String(p.source)) sc += 10;
+        var hay = (String(x.title || '') + ' ' + String(x.text_en || '')).toLowerCase();
+        kws.forEach(function (k) { if (k.length > 2 && hay.indexOf(k) >= 0) sc += 2; });
+        if (sc > best) { best = sc; match = x; }
+      });
+    }
+    if (match && best >= 2) S.focusPrayId = match.id;
+    switchTab('pray');
   }
 
   function praySort(a, b) {
@@ -7245,10 +7411,13 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function prayFiltered() {
     if (!S.prayRank) prayReshuffle();
     var q = String(S.praySearch || '').trim().toLowerCase();
+    var inHymn = (S.speakView === 'hymn') || S.prayFilter === 'hymn';
     var out = S.prayers.filter(function (p) {
       var custom = p.source === '직접 추가';
       if (S.prayFilter === 'custom') { if (!custom) return false; }
-      else if (S.prayFilter !== 'all') { if (custom || p.type !== S.prayFilter) return false; }
+      else if (S.prayFilter === 'prayer' || S.prayFilter === 'prophesy') { if (custom || p.type !== S.prayFilter) return false; }
+      else if (inHymn) { if (p.type !== 'hymn') return false; }
+      else { if (p.type === 'hymn') return false; }
       return praySearchHit(p, q);
     });
     var rk = S.prayRank;
@@ -7426,7 +7595,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     renderBookChips();
     renderBook();
     renderStats();
-    if (S.tab === 'study') renderStudy();
+    if (onWordScreen()) renderStudy();
     updateBookHiddenLink();
   }
   function updateBookHiddenLink() {
@@ -8614,7 +8783,9 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   };
   var DAILY_PLAN_ORDER = ['light', 'easy', 'standard'];
   var DAILY_KEYS = ['words', 'bible', 'ministry', 'prayer', 'conv', 'sentence'];
-  var DAILY_NAMES = { words: ['단어', '개'], bible: ['성경', '절'], ministry: ['사역의 말씀', '장'], prayer: ['기도', '개'], conv: ['회화', '문장'], sentence: ['문장 만들기', '개'] };
+  var DAILY_NAMES = { words: ['단어', '개'], bible: ['성경', '절'], ministry: ['말씀', '장'], prayer: ['기도·신언', '개'], conv: ['회화', '문장'], sentence: ['문장 만들기', '개'] };
+  var DAILY_SHORT = { light: '5분', easy: '10분', standard: '15분' };
+  var DAILY_GROUPS = [{ label: '듣고 읽기 (입력)', keys: ['bible', 'ministry'] }, { label: '입으로 말하기 (출력)', keys: ['prayer', 'conv'] }, { label: '기초 다지기', keys: ['words', 'sentence'] }];
 
   function koreaTodayStr() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
   function dailyPlanKey() {
@@ -8698,29 +8869,42 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function dailyCourseHtml() {
     var cs = dailyCourseState();
+    var byKey = {}; cs.items.forEach(function (it) { byKey[it.key] = it; });
+    var streakTxt = cs.streak > 0 ? ' · 🔥 ' + cs.streak + '일째' : '';
     var h = '<section class="home-course' + (cs.allDone ? ' all-done' : '') + '" aria-label="오늘의 정해진 코스">';
-    h += '<div class="hc-head"><span class="hc-title">' + ic('check') + '오늘의 정해진 코스</span>' +
-      (cs.streak > 0 ? '<span class="hc-streak">🔥 ' + cs.streak + '일째</span>' : '') + '</div>';
-    h += '<div class="hc-presets" role="tablist" aria-label="코스 분량 고르기">' + DAILY_PLAN_ORDER.map(function (pk) {
-      var p = DAILY_PRESETS[pk];
-      return '<button class="hc-preset' + (cs.plan === pk ? ' on' : '') + '" data-act="hc-plan" data-p="' + pk + '" role="tab" aria-selected="' + (cs.plan === pk ? 'true' : 'false') + '">' + p.label + '</button>';
-    }).join('') + '</div>';
+    h += '<div class="hc-top"><h2 class="hc-title">오늘의 정해진 코스</h2>' +
+      '<div class="hc-presets" role="tablist" aria-label="코스 분량 고르기">' + DAILY_PLAN_ORDER.map(function (pk) {
+        var onP = (cs.plan === pk);
+        return '<button class="hc-preset' + (onP ? ' on' : '') + '" data-act="hc-plan" data-p="' + pk + '" role="tab" aria-selected="' + (onP ? 'true' : 'false') + '">' + (DAILY_SHORT[pk] || DAILY_PRESETS[pk].label) + '</button>';
+      }).join('') + '</div></div>';
     h += '<div class="hc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + cs.pct + '"><i style="width:' + cs.pct + '%"></i></div>';
-    h += '<div class="hc-rows">';
-    cs.items.forEach(function (it) {
-      var nm = DAILY_NAMES[it.key] || [it.key, ''];
-      var dn = it.done >= it.target;
-      h += '<button class="hc-row' + (dn ? ' done' : '') + '" data-act="hc-go" data-k="' + it.key + '">' +
-        '<span class="hc-dot">' + (dn ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.6 2.6 5-5.4"/></svg>' : '') + '</span>' +
-        '<span class="hc-lbl">' + nm[0] + '</span>' +
-        '<span class="hc-num"><b>' + it.done + '</b> / ' + it.target + nm[1] + '</span>' +
-        '<span class="hc-chev">' + ic('chevR') + '</span></button>';
+    h += '<div class="hc-progrow">' +
+      (cs.allDone ? '<span class="hc-done">오늘 코스 완료! ✨' + streakTxt + '</span>' : '<span class="hc-sum">' + cs.doneTotal + ' / ' + cs.total + ' 완료 · ' + cs.label + streakTxt + '</span>') +
+      '<button class="hc-more" data-act="goto-tab" data-tab="stats">진도 →</button></div>';
+    h += '<div class="hc-groups">';
+    DAILY_GROUPS.forEach(function (gr) {
+      h += '<div class="hc-group"><div class="hc-glabel">' + gr.label + '</div>';
+      gr.keys.forEach(function (k) {
+        var it = byKey[k]; if (!it) return;
+        var nm = DAILY_NAMES[k] || [k, ''];
+        var dn = it.done >= it.target;
+        h += '<button class="hc-row' + (dn ? ' done' : '') + '" data-act="hc-go" data-k="' + k + '">' +
+          '<span class="hc-dot">' + (dn ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.6 2.6 5-5.4"/></svg>' : '') + '</span>' +
+          '<span class="hc-lbl">' + nm[0] + '</span>' +
+          '<span class="hc-num"><b>' + it.done + '</b>/' + it.target + '</span>' +
+          '<span class="hc-chev">' + ic('chevR') + '</span></button>';
+      });
+      h += '</div>';
     });
-    h += '</div>';
-    h += '<div class="hc-foot">' +
-      (cs.allDone ? '<span class="hc-done">오늘 코스 완료! ✨</span>' : '<span class="hc-sum">' + cs.doneTotal + ' / ' + cs.total + ' · ' + cs.label + '</span>') +
-      '<button class="hc-more" data-act="goto-tab" data-tab="stats">진도 보기 →</button></div>';
-    return h + '</section>';
+    h += '</div></section>';
+    return h;
+  }
+
+  function homeEnjoySlimHtml(n) {
+    return '<button class="home-enjoy-slim" data-act="home-tile-enjoy" aria-label="빛비춤 — 저장한 말씀·기도 보기">' +
+      '<span class="hes-ic">' + ic('sun') + '</span>' +
+      '<span class="hes-tx"><b>빛비춤</b><small>저장한 말씀·기도 ' + n + '개</small></span>' +
+      '<span class="hes-chev">' + ic('chevR') + '</span></button>';
   }
 
   /* ── 문장 만들기: 조각 맞추기 + 틀 바꿔 끼우기 ── */
@@ -9084,40 +9268,10 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function renderToday() {
     var box = $('todayBody'); if (!box) return;
     if (!S.ready) return;
-    var dateStr = S.today || planDateStr(0);
-    var d0 = planDayIndex(dateStr), pick = d0 + (S.planSeed || 0);
     updateGreeting();
-    var verses = versesForDay(pick), pray = prayerForDay(pick);
-    var rvTotal = readTotalPassages('RV'), minTotal = readTotalPassages('MIN');
     var enjoyN = enjoyMine().filter(function (x) { return x.type !== 'memo' || String(x.memo || '').trim(); }).length;
-    var h = '';
-    // 1) 히어로 카드 — 단어 암기 · 회화 우선
-    h += '<section class="home-hero">' +
-      '<h2>오늘의 단어 · 회화</h2><p>단어 암기 먼저, 소리 내어 3번</p>' +
-      '<div class="hero-btns"><button class="hero-btn" data-act="home-vocab">단어 암기</button><button class="hero-btn" data-act="home-conv">회화 시작</button></div>' +
-      '</section>';
-    // 2) 오늘의 정해진 코스 — 체크리스트 (단어·성경·사역의 말씀·기도·회화·문장 만들기)
-    h += dailyCourseHtml();
-    // 3) 말씀 · 공부 2×3
-    h += '<h2 class="home-sec-title">말씀 · 공부</h2><div class="home-grid">';
-    h += homeTile('bible', 'book', '성경', 'data-act="home-tile-bible"', rvTotal > 0 ? rvTotal + '회' : '0회', rvTotal <= 0);
-    h += homeTile('min', 'notebook', '사역의 말씀', 'data-act="home-tile-ministry"', minTotal > 0 ? minTotal + '회' : '0회', minTotal <= 0);
-    h += homeTile('pray', 'heart', '기도', 'data-act="home-tile-pray"', '', false);
-    h += homeTile('gram', 'pen', '문법', 'data-act="home-tile-grammar"', '', false);
-    h += homeTile('conv', 'chat', '회화', 'data-act="home-tile-conv"', '', false);
-    h += homeTile('enjoy', 'sun', '빛비춤', 'data-act="home-tile-enjoy"', enjoyN + '개', enjoyN <= 0);
-    h += '</div>';
-    // 4) 오늘의 말씀 — 오늘의 성경 · 사역의 말씀 · 기도 · 회화 미리보기
-    h += '<div class="home-prev-title"><h3>오늘의 말씀</h3></div>';
-    if (verses.length) h += homeVerseMiniHtml(verses[0]);
-    var minDay = ministryForDay(pick);
-    if (minDay) h += homeMinistryMiniHtml(minDay);
-    if (pray) h += homePrayMiniHtml(pray);
-    if (CONV30.length) {
-      var c30 = CONV30[((pick % CONV30.length) + CONV30.length) % CONV30.length];
-      h += homeConvMiniHtml(c30);
-    }
-    box.innerHTML = h;
+    /* 2026-12-30 홈 비우기 — 오늘의 정해진 코스 카드 하나 + 빛비춤 슬림 카드 하나만 남긴다 */
+    box.innerHTML = dailyCourseHtml() + homeEnjoySlimHtml(enjoyN);
     updateTopHud();
   }
   /* ───────── 복습 모드 ───────── */
@@ -9789,22 +9943,93 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     (st || []).forEach(function (p) { seen[p[0]] = 1; });
     return Object.keys(seen).map(function (r) { return '<span class="glitem"><i class="gdot gr-' + r + '"></i>' + esc(ROLE_LABEL[r] || r) + '</span>'; }).join('');
   }
-  function renderGrammar() {
-    var box = $('grammarBody'); if (!box) return;
-    var sub = '<div class="seg" style="margin-bottom:12px" id="gramSubSeg">' +
-      '<button data-act="gram-sub" data-v="topic" class="' + (S.gramSub === 'topic' ? 'on' : '') + '" aria-label="문법 ' + ((S.grammar && S.grammar.length) || 30) + '주제">' + ic('pen') + '문법 ' + ((S.grammar && S.grammar.length) || 30) + '</button>' +
-      '<button data-act="gram-sub" data-v="phrasal" class="' + (S.gramSub === 'phrasal' ? 'on' : '') + '" aria-label="구동사·회화동사 ' + (S.phrasals || []).length + '">' + ic('cards') + '구동사 ' + (S.phrasals || []).length + '</button>' +
-      '<button data-act="gram-sub" data-v="conv" class="' + (S.gramSub === 'conv' ? 'on' : '') + '">' + ic('headphones') + '회화 ' + (CONV_DAYS.length + CONV30.length) + '</button>' +
-      '<button data-act="gram-sub" data-v="sentence" class="' + (S.gramSub === 'sentence' ? 'on' : '') + '">' + ic('sparkle') + '문장 만들기</button></div>';
-    if (S.gramSub === 'sentence') { box.innerHTML = sub + sentenceBuilderHtml(); return; }
-    if (S.gramSub === 'conv') { box.innerHTML = sub + convHtml(); return; }
-    if (S.gramSub === 'phrasal') { box.innerHTML = sub + phrasalHtml(); return; }
-    if (!S.grammar || !S.grammar.length) { box.innerHTML = sub + '<div class="card empty">문법 데이터를 불러오지 못했어요.</div>'; return; }
+  /* ───────── 2026-12-30 — 오늘의 1패턴 히어로 + 전체 패턴 30개 접기 ───────── */
+  var PAT_TODAY_KEY = 'ebs_pattern_today_v1';
+  function todayPatternItem() {
+    var list = S.grammar || []; if (!list.length) return null;
+    var day = koreaTodayStr();
+    var pick = null;
+    try { var o = JSON.parse(localStorage.getItem(PAT_TODAY_KEY) || 'null'); if (o && o.day === day && o.id) pick = grammarById(o.id); } catch (e) {}
+    if (!pick) {
+      /* 미학습 첫 항목 우선, 모두 학습했으면 날짜에 따라 순환 — 오늘의 패턴은 하루 동안 고정 */
+      for (var i = 0; i < list.length; i++) { if (!grammarStatus(list[i].id)) { pick = list[i]; break; } }
+      if (!pick) pick = list[sbDateNum(day) % list.length];
+      try { localStorage.setItem(PAT_TODAY_KEY, JSON.stringify({ day: day, id: pick.id })); } catch (e) {}
+    }
+    return pick;
+  }
+  function gQuizHtml(g, qs, qi) {
+    var q = qs[qi], key = g.id + '|' + qi, ans = S.gAns[key];
+    var h = '<div class="gquiz">';
+    if (q.type === 'blank') {
+      h += '<div class="gq-prompt">' + esc(q.prompt).replace(/___/g, '<span class="gblank">＿＿＿</span>') + '</div><div class="gq-opts">';
+      (q.choices || []).forEach(function (c, ci) {
+        var cls = 'gopt';
+        if (ans) { if (ci === q.answer) cls += ' correct'; else if (ci === ans.picked) cls += ' wrong'; }
+        h += '<button class="' + cls + '" data-act="gram-opt" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="' + ci + '">' + esc(c) + '</button>';
+      });
+      h += '</div>';
+    } else if (q.type === 'ox') {
+      h += '<div class="gq-prompt">맞으면 O, 틀리면 X — ' + esc(q.statement) + '</div><div class="gq-opts">';
+      var cO = 'gopt', cX = 'gopt';
+      if (ans) { if (q.answer === true) cO += ' correct'; else cX += ' correct'; if ((ans.picked === true) !== q.answer) { if (ans.picked === true) cO += ' wrong'; else cX += ' wrong'; } }
+      h += '<button class="' + cO + '" data-act="gram-ox" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="1">O</button>' +
+           '<button class="' + cX + '" data-act="gram-ox" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="0">X</button></div>';
+    } else if (q.type === 'order') {
+      var chosen = S.gOrder[key] || [];
+      var orderShown = ans ? esc(q.answer) : (chosen.length ? chosen.map(function (ix) { return esc(q.tokens[ix]); }).join(' ') : '<span class="gmuted">(아직 고르지 않음)</span>');
+      h += '<div class="gq-prompt">단어를 순서대로 눌러 문장을 만드세요</div>' +
+        '<div class="gorder-ans">' + orderShown + '</div><div class="gq-tokens">';
+      q.tokens.forEach(function (tk, ti) {
+        var used = chosen.indexOf(ti) >= 0 || !!ans;
+        h += '<button class="gtok' + (used ? ' used' : '') + '"' + (used ? ' disabled' : '') + ' data-act="gram-order-tok" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="' + ti + '">' + esc(tk) + '</button>';
+      });
+      h += '</div><button class="ghost mini" data-act="gram-order-reset" data-id="' + esc(g.id) + '" data-q="' + qi + '">↺ 다시</button>';
+    }
+    if (ans) {
+      h += '<div class="gq-fb ' + (ans.correct ? 'ok' : 'no') + '">' + (ans.correct ? '정답이에요! ' : '아쉬워요. ') + esc(q.explain_ko || '') + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function patternHeroHtml(g) {
+    var exs = parseJson(g.examples_json), qs = parseJson(g.quizzes_json);
+    var st = grammarStatus(g.id);
+    var stTxt = st === 'done' ? '연습 완료' : (st === 'seen' ? '봤음' : '미학습');
+    var stCls = st === 'done' ? 'st-known' : (st === 'seen' ? 'st-confused' : 'st-none');
+    var h = '<section class="pat-hero' + (st === 'done' ? ' done' : '') + '" aria-label="오늘의 1패턴">';
+    h += '<div class="ph-top"><span class="ph-tag">' + ic('sparkle') + '오늘의 1패턴</span>' +
+      (g.category ? '<span class="ph-cat">' + esc(g.category) + '</span>' : '') +
+      '<span class="st-cur ' + stCls + '">' + stTxt + '</span></div>';
+    h += '<h2 class="ph-title">' + esc(g.title) + '</h2>';
+    if (g.pattern) h += '<div class="ph-form"><span class="ph-formlab">패턴</span><span>' + esc(g.pattern) + '</span></div>';
+    if (exs.length) {
+      h += '<div class="ph-sec">' + ic('headphones') + '예문 2개로 듣기</div><div class="ph-exs">';
+      exs.slice(0, 2).forEach(function (ex, i) {
+        h += '<div class="ph-ex"><div class="ph-en">' + esc(ex.en) + '</div>' +
+          (ex.ko ? '<div class="ph-ko">' + esc(ex.ko) + '</div>' : '') +
+          '<div class="ph-exrow"><button class="spk" data-act="speak-plain" data-gp="' + esc(g.id + '_ex' + (i + 1)) + '" data-t="' + esc(ex.en) + '" aria-label="예문 듣기">' + ic('speaker') + '듣기</button></div></div>';
+      });
+      h += '</div>';
+    }
+    if (qs.length) {
+      h += '<div class="ph-sec">' + ic('pen') + '3문제 미니 퀴즈</div><div class="ph-quiz">';
+      for (var i = 0; i < qs.length && i < 3; i++) h += gQuizHtml(g, qs, i);
+      h += '</div>';
+    }
+    h += '<button class="ph-gobtn" data-act="pattern-to-sentence">이 패턴으로 1문장 조립하기 →</button>';
+    return h + '</section>';
+  }
+  function patternAllHtml() {
+    var openAll = !!S.patAllOpen;
     var seen = 0, done = 0;
     S.grammar.forEach(function (g) { var st = grammarStatus(g.id); if (st === 'seen') seen++; if (st === 'done') done++; });
-    var h = '<div class="section"><h3>' + ic('pen') + '문법 기초</h3><div class="rdesc">' + S.grammar.length + '주제 — <b>to부정사 · 관계대명사 · 5W1H(의문사)</b>를 세 축으로, 매일 하나씩 날짜에 따라 순환합니다. <b>설명 → 실제 말씀·기도 예문 → 문장 구조 → 연습 문제</b> 순서로 공부해요. 문법 진도는 단어 복습과 따로 저장됩니다.</div>' +
-      '<div class="today-sub" style="margin-top:6px">연습 완료 <b>' + done + '</b> / ' + S.grammar.length + ' · 봤음 ' + seen + '</div></div>';
-    h = sub + h;
+    var h = '<button class="pat-all-head' + (openAll ? ' on' : '') + '" data-act="pattern-all-toggle" aria-expanded="' + (openAll ? 'true' : 'false') + '">' +
+      '<span class="pah-t">' + ic('layers') + '전체 패턴 ' + S.grammar.length + '개 보기</span>' +
+      '<span class="pah-sub">연습 완료 ' + done + ' / ' + S.grammar.length + ' · 봤음 ' + seen + '</span>' +
+      '<span class="pah-chev">' + ic('chevR') + '</span></button>';
+    if (!openAll) return h;
+    h += '<div class="pat-all-list">';
     S.grammar.forEach(function (g) {
       var open = !!S.gOpen[g.id], st = grammarStatus(g.id);
       var stTxt = st === 'done' ? '연습 완료' : (st === 'seen' ? '봤음' : '미학습');
@@ -9814,7 +10039,35 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       if (open) h += renderGrammarDetail(g);
       h += '</div>';
     });
-    box.innerHTML = h;
+    return h + '</div>';
+  }
+  function renderGrammar() {
+    var box = $('grammarBody'); if (!box) return;
+    var sub = (S.gramSub === 'words' || S.gramSub === 'phrasal' || S.gramSub === 'sentence') ? S.gramSub : 'pattern';
+    S.gramSub = sub;
+    var seg = $('gramSubSeg');
+    if (seg) {
+      var gbs = seg.querySelectorAll('button');
+      for (var gi = 0; gi < gbs.length; gi++) {
+        var onG = gbs[gi].getAttribute('data-v') === sub;
+        gbs[gi].classList.toggle('on', onG);
+        gbs[gi].setAttribute('aria-selected', onG ? 'true' : 'false');
+      }
+    }
+    var we = $('gramWords'); if (we) we.hidden = (sub !== 'words');
+    var bp = $('gramBookPill'); if (bp) bp.hidden = (sub !== 'words');
+    if (sub === 'words') {
+      /* 단어 화면은 예전 tab-study 그대로 — 단어·문법 탭의 '단어' 서브탭 */
+      box.hidden = true; box.innerHTML = '';
+      renderStudyChips(); renderStudy();
+      return;
+    }
+    box.hidden = false;
+    if (sub === 'sentence') { box.innerHTML = sentenceBuilderHtml(); return; }
+    if (sub === 'phrasal') { box.innerHTML = phrasalHtml(); return; }
+    if (!S.grammar || !S.grammar.length) { box.innerHTML = '<div class="card empty">문법 데이터를 불러오지 못했어요.</div>'; return; }
+    var g = todayPatternItem();
+    box.innerHTML = patternHeroHtml(g) + patternAllHtml();
   }
   function renderGrammarDetail(g) {
     var exs = parseJson(g.examples_json), qs = parseJson(g.quizzes_json);
@@ -9827,39 +10080,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
         '<div class="gex-src">' + esc(dispSrc(ex.source)) + ' <button class="ghost mini" data-act="speak-plain"' + (exi < 4 ? ' data-gp="' + esc(g.id + '_ex' + (exi + 1)) + '"' : '') + ' data-t="' + esc(ex.en) + '">' + ic('speaker') + '듣기</button></div></div>';
     });
     h += '<div class="gquizhead">' + ic('pen') + '연습 문제</div>';
-    qs.forEach(function (q, qi) {
-      var key = g.id + '|' + qi, ans = S.gAns[key];
-      h += '<div class="gquiz">';
-      if (q.type === 'blank') {
-        h += '<div class="gq-prompt">' + esc(q.prompt).replace(/___/g, '<span class="gblank">＿＿＿</span>') + '</div><div class="gq-opts">';
-        (q.choices || []).forEach(function (c, ci) {
-          var cls = 'gopt';
-          if (ans) { if (ci === q.answer) cls += ' correct'; else if (ci === ans.picked) cls += ' wrong'; }
-          h += '<button class="' + cls + '" data-act="gram-opt" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="' + ci + '">' + esc(c) + '</button>';
-        });
-        h += '</div>';
-      } else if (q.type === 'ox') {
-        h += '<div class="gq-prompt">맞으면 O, 틀리면 X — ' + esc(q.statement) + '</div><div class="gq-opts">';
-        var cO = 'gopt', cX = 'gopt';
-        if (ans) { if (q.answer === true) cO += ' correct'; else cX += ' correct'; if ((ans.picked === true) !== q.answer) { if (ans.picked === true) cO += ' wrong'; else cX += ' wrong'; } }
-        h += '<button class="' + cO + '" data-act="gram-ox" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="1">O</button>' +
-             '<button class="' + cX + '" data-act="gram-ox" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="0">X</button></div>';
-      } else if (q.type === 'order') {
-        var chosen = S.gOrder[key] || [];
-        var orderShown = ans ? esc(q.answer) : (chosen.length ? chosen.map(function (ix) { return esc(q.tokens[ix]); }).join(' ') : '<span class="gmuted">(아직 고르지 않음)</span>');
-        h += '<div class="gq-prompt">단어를 순서대로 눌러 문장을 만드세요</div>' +
-          '<div class="gorder-ans">' + orderShown + '</div><div class="gq-tokens">';
-        q.tokens.forEach(function (tk, ti) {
-          var used = chosen.indexOf(ti) >= 0 || !!ans;
-          h += '<button class="gtok' + (used ? ' used' : '') + '"' + (used ? ' disabled' : '') + ' data-act="gram-order-tok" data-id="' + esc(g.id) + '" data-q="' + qi + '" data-i="' + ti + '">' + esc(tk) + '</button>';
-        });
-        h += '</div><button class="ghost mini" data-act="gram-order-reset" data-id="' + esc(g.id) + '" data-q="' + qi + '">↺ 다시</button>';
-      }
-      if (ans) {
-        h += '<div class="gq-fb ' + (ans.correct ? 'ok' : 'no') + '">' + (ans.correct ? '정답이에요! ' : '아쉬워요. ') + esc(q.explain_ko || '') + '</div>';
-      }
-      h += '</div>';
-    });
+    qs.forEach(function (q, qi) { h += gQuizHtml(g, qs, qi); });
     var doneSt = grammarStatus(g.id) === 'done';
     h += '<button class="primary gofdone" data-act="gram-done" data-id="' + esc(g.id) + '">' + (doneSt ? '✓ 연습 완료됨' : '이 주제 연습 완료로 표시') + '</button>';
     h += '</div>';
@@ -10165,7 +10386,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       if (e.key === 'Escape') { closeModal(); closeWordSheet(); if (S.player && S.player.open) playerClose(); return; }
       var tg = (e.target && e.target.tagName ? String(e.target.tagName).toLowerCase() : '');
       if (tg === 'input' || tg === 'textarea' || tg === 'select' || (e.target && e.target.isContentEditable)) return;
-      if (S.tab !== 'study' || S.studyMode !== 'card' || !S.ready) return;
+      if (!onWordScreen() || S.studyMode !== 'card' || !S.ready) return;
       if (e.key === 'ArrowRight') { if (S.studyFilter === 'today' && S.todayDone) return; e.preventDefault(); jumpCard(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); jumpCard(-1); }
       else if (e.key === ' ') { if (!S.cardFlash) { e.preventDefault(); flipCard(); } }
@@ -10235,7 +10456,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     else if (context === 'book') { renderBook(); renderStats(); }
     else if (context === 'sheet') { renderWordPopup(); }
     // refresh study tab silently if open in background doesn't matter
-    if (S.studyMode === 'card' && context !== 'card' && S.studyList.length) { rebuildStudyList(); if (S.tab === 'study') renderCard(); }
+    if (S.studyMode === 'card' && context !== 'card' && S.studyList.length) { rebuildStudyList(); if (onWordScreen()) renderCard(); }
     awardXp(before);
   }
 
@@ -10276,12 +10497,16 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       else if (S.tab === 'today') renderToday();
       return;
     }
-    if (act === 'gram-sub') { var gsub = t.getAttribute('data-v'); S.gramSub = (gsub === 'phrasal' || gsub === 'conv' || gsub === 'sentence') ? gsub : 'topic'; renderGrammar(); return; }
-    if (act === 'conv-set') { S.convSet = (t.getAttribute('data-s') === 'ch30') ? 'ch30' : 'kim'; renderGrammar(); return; }
-    if (act === 'conv30-filter') { var c30f = t.getAttribute('data-f') || 'all'; S.conv30Filter = c30f; if (/^\d+$/.test(c30f)) dailyAdd('conv', 'c30-' + c30f); renderGrammar(); return; }
-    if (act === 'conv-filter') { var cvf = t.getAttribute('data-f') || 'all'; S.convFilter = cvf; if (/^\d+$/.test(cvf)) dailyAdd('conv', 'd' + cvf); renderGrammar(); return; }
-    if (act === 'conv-open') { var cvd = parseInt(t.getAttribute('data-d'), 10); if (cvd) { S.convOpen[cvd] = !S.convOpen[cvd]; if (S.convOpen[cvd]) dailyAdd('conv', 'd' + cvd); renderGrammar(); } return; }
-    if (act === 'conv-rev-toggle') { var cvi = parseInt(t.getAttribute('data-i'), 10); if (!isNaN(cvi)) { S.convRev[cvi] = !S.convRev[cvi]; renderGrammar(); } return; }
+    if (act === 'gram-sub') { var gsub = t.getAttribute('data-v'); S.gramSub = (gsub === 'words' || gsub === 'phrasal' || gsub === 'sentence') ? gsub : 'pattern'; if (S.tab !== 'grammar') switchTab('grammar'); else { renderGrammar(); try { window.scrollTo(0, 0); } catch (e) {} } return; }
+    if (act === 'speak-view') { speakGo(t.getAttribute('data-v')); return; }
+    if (act === 'pattern-all-toggle') { S.patAllOpen = !S.patAllOpen; renderGrammar(); return; }
+    if (act === 'pattern-to-sentence') { S.gramSub = 'sentence'; renderGrammar(); try { window.scrollTo(0, 0); } catch (e) {} return; }
+    if (act === 'pass-to-prophecy') { openProphesyFor(t.getAttribute('data-id')); return; }
+    if (act === 'conv-set') { S.convSet = (t.getAttribute('data-s') === 'ch30') ? 'ch30' : 'kim'; renderSpeak(); return; }
+    if (act === 'conv30-filter') { var c30f = t.getAttribute('data-f') || 'all'; S.conv30Filter = c30f; if (/^\d+$/.test(c30f)) dailyAdd('conv', 'c30-' + c30f); renderSpeak(); return; }
+    if (act === 'conv-filter') { var cvf = t.getAttribute('data-f') || 'all'; S.convFilter = cvf; if (/^\d+$/.test(cvf)) dailyAdd('conv', 'd' + cvf); renderSpeak(); return; }
+    if (act === 'conv-open') { var cvd = parseInt(t.getAttribute('data-d'), 10); if (cvd) { S.convOpen[cvd] = !S.convOpen[cvd]; if (S.convOpen[cvd]) dailyAdd('conv', 'd' + cvd); renderSpeak(); } return; }
+    if (act === 'conv-rev-toggle') { var cvi = parseInt(t.getAttribute('data-i'), 10); if (!isNaN(cvi)) { S.convRev[cvi] = !S.convRev[cvi]; renderSpeak(); } return; }
     if (act === 'speak-conv') { var scid = t.getAttribute('data-cid') || ''; dailyAdd('conv', sbConvKey(scid)); playConvAudio(scid, t.getAttribute('data-t') || '', { rate: S.listenRate, btn: t }); if (S.tab === 'today') renderToday(); return; }
     if (act === 'go-phrasal') { S.gramSub = 'phrasal'; switchTab('grammar'); renderGrammar(); return; }
     if (act === 'pv-filter') { S.pvFilter = t.getAttribute('data-f') || 'all'; renderGrammar(); return; }
@@ -10317,7 +10542,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'star') {
       var sid = t.getAttribute('data-id');
       queueProgress(sid, { favorite: !isFav(sid) }, false);
-      if (S.tab === 'study' && S.studyMode === 'card') renderCard();
+      if (onWordScreen() && S.studyMode === 'card') renderCard();
       if (S.tab === 'book') renderBook();
       renderStats();
       if (S.wsWord) renderWordPopup();
@@ -10390,7 +10615,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'copy-unonly') { S.copyUnonly = !S.copyUnonly; renderPassageList(); return; }
     if (act === 'word-open') { openWordPopup(t.getAttribute('data-w')); return; }
     if (act === 'ws-close') { closeWordSheet(); return; }
-    if (act === 'ws-star') { var w1 = t.getAttribute('data-id'); queueProgress(w1, { favorite: !isFav(w1) }, false); renderWordPopup(); if (S.tab === 'book') renderBook(); if (S.tab === 'study') renderStudy(); renderStats(); return; }
+    if (act === 'ws-star') { var w1 = t.getAttribute('data-id'); queueProgress(w1, { favorite: !isFav(w1) }, false); renderWordPopup(); if (S.tab === 'book') renderBook(); if (onWordScreen()) renderStudy(); renderStats(); return; }
     if (act === 'ws-rate') { rateWord(t.getAttribute('data-id'), t.getAttribute('data-st'), 'sheet'); renderWordPopup(); if (S.tab === 'book') renderBook(); renderStats(); return; }
     if (act === 'ws-edit') { openEditWord(t.getAttribute('data-id')); return; }
     if (act === 'ws-del') { S.wsDelConfirmId = t.getAttribute('data-id'); renderWordPopup(); return; }
@@ -10544,9 +10769,9 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       if (hck === 'words') { openVocabToday(); return; }
       if (hck === 'bible') { openPassages('RV'); return; }
       if (hck === 'ministry') { openPassages('MIN'); return; }
-      if (hck === 'prayer') { S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); renderPrayChips(); renderPray(); return; }
-      if (hck === 'conv') { S.gramSub = 'conv'; switchTab('grammar'); renderGrammar(); return; }
-      if (hck === 'sentence') { S.gramSub = 'sentence'; switchTab('grammar'); renderGrammar(); return; }
+      if (hck === 'prayer') { S.speakView = 'prayer'; S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); return; }
+      if (hck === 'conv') { S.speakView = 'conv'; S.prayLimit = 80; switchTab('pray'); return; }
+      if (hck === 'sentence') { S.gramSub = 'sentence'; switchTab('grammar'); return; }
       return;
     }
     if (act === 'sb-sub') { sbState().sub = t.getAttribute('data-v') === 'frames' ? 'frames' : 'pieces'; renderGrammar(); return; }
@@ -10601,12 +10826,12 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'sb-fnext') { sbNextFrame(); return; }
     /* 2026-12-29 코랄 리디자인 — 홈 타일·읽음·나의 누림 */
     if (act === 'home-vocab') { openVocabToday(); return; }
-    if (act === 'home-conv' || act === 'home-tile-conv') { S.gramSub = 'conv'; switchTab('grammar'); renderGrammar(); return; }
+    if (act === 'home-conv' || act === 'home-tile-conv') { S.speakView = 'conv'; S.prayLimit = 80; switchTab('pray'); return; }
     if (act === 'home-conv-day') {
       var hcd = parseInt(t.getAttribute('data-day'), 10) || 1;
       dailyAdd('conv', 'c30-' + hcd);
-      S.gramSub = 'conv'; S.convSet = 'ch30'; S.conv30Filter = String(hcd);
-      switchTab('grammar'); renderGrammar();
+      S.speakView = 'conv'; S.convSet = 'ch30'; S.conv30Filter = String(hcd);
+      switchTab('pray');
       setTimeout(function () {
         var elc = document.getElementById('cv30-' + hcd);
         if (elc) { try { elc.scrollIntoView({ block: 'start' }); elc.classList.add('focus-flash'); setTimeout(function () { elc.classList.remove('focus-flash'); }, 1600); } catch (e) {} }
@@ -10615,8 +10840,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     }
     if (act === 'home-tile-bible') { openPassages('RV'); return; }
     if (act === 'home-tile-ministry') { openPassages('MIN'); return; }
-    if (act === 'home-tile-pray') { S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); renderPrayChips(); renderPray(); return; }
-    if (act === 'home-tile-grammar') { S.gramSub = 'topic'; switchTab('grammar'); renderGrammar(); return; }
+    if (act === 'home-tile-pray') { S.speakView = 'prayer'; S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); return; }
+    if (act === 'home-tile-grammar') { S.gramSub = 'pattern'; switchTab('grammar'); return; }
     if (act === 'home-tile-enjoy') { switchTab('enjoy'); return; }
     if (act === 'open-book') { switchTab('book'); return; }
     if (act === 'open-vocab') { openVocabToday(); return; }
@@ -10674,7 +10899,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       setTimeout(function () { var tfe = document.getElementById(tfc === 'shadow' ? 'today-shadow-card' : 'today-enjoy'); if (tfe && tfe.open) { try { tfe.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }, 40);
       return;
     }
-    if (act === 'bonus-conv') { S.gramSub = 'conv'; switchTab('grammar'); return; }
+    if (act === 'bonus-conv') { S.speakView = 'conv'; S.prayLimit = 80; switchTab('pray'); return; }
     if (act === 'go-today-words') { openVocabToday(); return; }
     if (act === 'today-wrong') { S.todayDone = false; S.todayWrongOnly = true; resetCardState(); S.studyList = []; S.studyIdx = 0; rebuildStudyList(); if (!S.studyList.length) { S.todayWrongOnly = false; S.todayDone = true; } renderCard(); return; }
     /* 단어 완료 최종 점검: 영어만 나열 · 뜻 짝 맞추기 (2026-12-26) */
@@ -10699,7 +10924,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'match-exit') { S.vmatch = null; renderCard(); try { window.scrollTo(0, 0); } catch (e) {} return; }
     if (act === 'today-reset') { S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); resetCardState(); S.studyList = []; S.studyIdx = 0; rebuildStudyList(); renderCard(); return; }
     if (act === 'today-more') { S.planSeed = Math.floor(Math.random() * 997) + 1; try { localStorage.setItem('ew_plan_seed', String(S.planSeed)); localStorage.setItem('ew_plan_seed_day', S.today || ''); } catch (e) {} S.todayIdSet = null; S.todayDone = false; S.todayWrongOnly = false; todayDoneSave(false); resetCardState(); S.studyList = []; S.studyIdx = 0; renderToday(); renderStudyChips(); rebuildStudyList(); renderCard(); toast('새 단어 ' + S.dailyCount + '개를 뽑았어요'); return; }
-    if (act === 'today-grammar-open') { var gid = t.getAttribute('data-id'); if (gid) { S.gOpen[gid] = true; if (!grammarStatus(gid)) queueProgress(gid, { status: 'seen' }, false); } switchTab('grammar'); renderGrammar(); if (gid) { var gel = document.getElementById('g-' + gid); if (gel) gel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+    if (act === 'today-grammar-open') { var gid = t.getAttribute('data-id'); if (gid) { S.gOpen[gid] = true; S.patAllOpen = true; if (!grammarStatus(gid)) queueProgress(gid, { status: 'seen' }, false); } S.gramSub = 'pattern'; switchTab('grammar'); if (gid) { var gel = document.getElementById('g-' + gid); if (gel) gel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     if (act === 'gram-open') { var gid2 = t.getAttribute('data-id'); S.gOpen[gid2] = !S.gOpen[gid2]; if (S.gOpen[gid2] && !grammarStatus(gid2)) queueProgress(gid2, { status: 'seen' }, false); renderGrammar(); return; }
     if (act === 'gram-opt') { gramAnswer(t.getAttribute('data-id'), parseInt(t.getAttribute('data-q'), 10), parseInt(t.getAttribute('data-i'), 10)); return; }
     if (act === 'gram-ox') { gramAnswer(t.getAttribute('data-id'), parseInt(t.getAttribute('data-q'), 10), t.getAttribute('data-i') === '1'); return; }
