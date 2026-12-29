@@ -3331,6 +3331,25 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       .replace(/천상의 이상/g, '하늘에 속한 이상');
   }
 
+  /* 화면 표시용 말씀 제목 — 원본 p.title·구글 시트는 그대로 두고, 카드에 보여 줄 때만 다듬는다.
+     · 성경 구절: '요일 5:11-12 — 그 증언은 …' → '요일 5:11-12' (책·장·절만)
+     · 배지(source)에 책 이름이 이미 보이는 단행본: '유일한 생각과 유일한 행함 01 · 머리말 — …' → '01 · 머리말 — …' */
+  var PASS_BOOK_PREFIX_RE = /^(?:유일한 생각과 유일한 행함|주님과의 시간|눈물)\s+(?=\d{2}\s*[·•])/;
+  function dispBibleTitle(p) {
+    var t = String((p && p.title) || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var ref = t.split(/\s+[—–-]\s+/)[0].trim();
+    if (ref && ref !== t) return ref;
+    var s = String((p && p.source) || '').replace(/^회복역\s*/, '성경 ').replace(/^성경\s*(?:구절\s*[·.]?\s*)?/, '').trim();
+    return s || t;
+  }
+  function dispPassTitle(p) {
+    var t = String((p && p.title) || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    if (p && srcGroup(p.source) === 'RV') return dispBibleTitle(p);
+    return t.replace(PASS_BOOK_PREFIX_RE, '');
+  }
+
   /* ‘회복 안의 영단어 370’ — 하루 10개(10주 완성) 루틴: 날짜에 따라 37개 세트(각 10개)를 돌려준다 */
   function todaySetNo() {
     var now = new Date();
@@ -6089,7 +6108,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '<div class="enj-card-top"><span class="enj-type' + enjoyTypeCls(x.type) + '">' + esc(enjoyTypeLabel(x.type)) + '</span>' +
         (x.source ? '<span class="mini-src">' + esc(x.source) + '</span>' : '') +
         '<span class="enj-date">' + esc(x.date === S.today ? '오늘' : fmtDateKo(x.date || '')) + '</span></div>';
-    if (x.type !== 'memo' && x.title) h += '<div class="enj-title">' + esc(x.title) + '</div>';
+    var enjTitle = (x.type === 'prayer' || x.type === 'memo') ? (x.title || '') : dispPassTitle(x);
+    if (x.type !== 'memo' && enjTitle) h += '<div class="enj-title">' + esc(enjTitle) + '</div>';
     if (x.text_en) h += '<div class="enj-en">' + esc(x.text_en) + '</div>';
     if (x.text_ko) h += '<div class="enj-ko">' + esc(x.text_ko) + '</div>';
     if (String(x.memo || '').trim() && !editing) h += '<div class="enj-memo"><span class="enj-memo-lb">빛비춤 메모</span>' + esc(x.memo) + '</div>';
@@ -6206,7 +6226,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     return '<article class="mini-card">' +
       '<div class="mini-top"><span class="mini-tag">오늘의 성경</span><span class="mini-src">' + esc(dispSrc(v.source || '')) + '</span></div>' +
       '<button class="mini-body" data-act="open-passage" data-id="' + esc(v.id) + '">' +
-        '<span class="mini-title">' + esc(v.title || '') + '</span>' +
+        '<span class="mini-title">' + esc(dispPassTitle(v)) + '</span>' +
         '<span class="mini-en">' + esc(v.text_en || '') + '</span>' +
         (v.text_ko ? '<span class="mini-ko">' + esc(v.text_ko) + '</span>' : '') +
       '</button>' +
@@ -6221,7 +6241,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     return '<article class="mini-card">' +
       '<div class="mini-top"><span class="mini-tag">오늘의 사역의 말씀</span><span class="mini-src">' + esc(dispSrc(m.source || '')) + '</span></div>' +
       '<button class="mini-body" data-act="open-passage" data-id="' + esc(m.id) + '">' +
-        '<span class="mini-title">' + esc(m.title || '') + '</span>' +
+        '<span class="mini-title">' + esc(dispPassTitle(m)) + '</span>' +
         '<span class="mini-en">' + esc(String(m.text_en || '').replace(/\s+/g, ' ').trim()) + '</span>' +
         (m.text_ko ? '<span class="mini-ko">' + esc(m.text_ko) + '</span>' : '') +
       '</button>' +
@@ -6571,14 +6591,14 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       var pick = planDayIndex(dateStr) + (S.planSeed || 0);
       var vs = versesForDay(pick);
       var v = vs && vs[0]; if (!v) return '';
-      var ref = dispSrc(v.source || '').replace(/^성경\s*/, '');
+      var ref = dispBibleTitle(v);
       var n = readCountOf(v.id), saved = enjoyIsSaved(v.id);
       var en = String(v.text_en || '').replace(/\s+/g, ' ').trim();
-      var ttl = String(v.title || '').replace(/^[^—]{1,16}—\s*/, '').replace(/\s+/g, ' ').trim();
+      var ttl = dispBibleTitle(v);
       return '<article class="bstoday" id="bsTodayCard">' +
         '<div class="bstoday-top"><span class="bstoday-tag">오늘의 성경 말씀</span><span class="bstoday-ref">' + esc(ref) + '</span></div>' +
         '<button class="bstoday-body" data-act="open-passage" data-id="' + esc(v.id) + '">' +
-          (ttl ? '<span class="bstoday-title">' + esc(ttl) + '</span>' : '') +
+          ((ttl && ttl !== ref) ? '<span class="bstoday-title">' + esc(ttl) + '</span>' : '') +
           '<span class="bstoday-en">' + esc(en) + '</span>' +
           (v.text_ko ? '<span class="bstoday-ko">' + esc(v.text_ko) + '</span>' : '') +
         '</button>' +
@@ -6923,7 +6943,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
           (read ? '<span class="pr-readtag">' + ic('check', 'sm') + ' 읽음</span>' : '') +
           readPillHtml(p.id) +
           '<button class="pko-btn' + (hid ? ' on' : '') + '" data-act="pass-ko-toggle" data-id="' + esc(p.id) + '" aria-pressed="' + (hid ? 'true' : 'false') + '" aria-label="해석 ' + (hid ? '보기' : '가리기') + '">' + ic(hid ? 'eyeoff' : 'eye', 'sm') + '<span>' + (hid ? '해석 보기' : '해석 가리기') + '</span></button></div>' +
-        '<h3 class="ptitle">' + esc(p.title) + '</h3>' +
+        '<h3 class="ptitle">' + esc(dispPassTitle(p)) + '</h3>' +
         '<div class="pairlist">' + passPairsHtml(p) + '</div>' +
         (chips.length ? '<div class="kwrow">' + chips.map(function (k) {
           return '<button class="kwchip" data-act="word-open" data-w="' + esc(k.toLowerCase()) + '">' + esc(k) + '</button>';
