@@ -2855,6 +2855,121 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   #tabbar{max-width:420px}
 }
 
+
+/* ════════════════════════════════════════════════════════════════
+   2026-12-29 — 성경 책장(구약 39 · 신약 27) · 영·한 대조 읽기 · 기도·찬송 검색/문장 대조 · 효과음
+   ════════════════════════════════════════════════════════════════ */
+.bible-seg{background:#FCEAEA;border-radius:18px;padding:5px;gap:4px;margin:0 0 12px}
+.bible-seg button{flex:1;height:40px;border-radius:14px;font-size:13px;font-weight:700;color:#A98C8C;display:flex;align-items:center;justify-content:center;gap:5px}
+.bible-seg button small{font-family:var(--font-en);font-size:10.5px;font-weight:700;opacity:.75;letter-spacing:-.1px}
+.bible-seg button.on{background:#fff;color:#DE716D;font-weight:800;box-shadow:0 2px 8px rgba(234,130,126,.18)}
+.bible-seg button.on small{color:#EA827E;opacity:1}
+
+/* ── 책장 */
+.bshelf{display:block}
+.bs-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFF7F6 0%,#FCEBEC 100%);border:1px solid rgba(234,130,126,.14);border-radius:20px;padding:11px 14px;margin:0 0 14px;box-shadow:0 6px 18px rgba(234,130,126,.08)}
+.bs-hero-ic{width:36px;height:36px;border-radius:12px;background:#FCEAEA;color:#EA827E;display:grid;place-items:center;flex:0 0 36px}
+.bs-hero-ic .ic{width:19px;height:19px}
+.bs-hero-txt{min-width:0;flex:1}
+.bs-hero-txt b{display:block;font-family:var(--font-ko);font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.25}
+.bs-hero-txt span{display:block;font-size:11px;font-weight:600;color:#B08A8A;margin-top:1px}
+.bs-hero-pill{flex:0 0 auto;font-size:11px;font-weight:700;color:#DE716D;background:#fff;border:1px solid rgba(234,130,126,.2);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.bs-hero-pill b{font-family:var(--font-en);font-size:13px;font-weight:800}
+.bs-sect{margin:0 0 16px}
+.bs-sect-h{display:flex;align-items:baseline;gap:7px;margin:0 3px 8px}
+.bs-sect-h h2{font-family:var(--font-ko);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.45px}
+.bs-sect-h h2 small{font-size:11.5px;font-weight:700;color:#D98A87;margin-left:4px}
+.bs-note{margin-left:auto;font-size:10.5px;font-weight:600;color:#B79A9A;white-space:nowrap}
+.bs-row{display:grid;align-items:end;padding:0 1px}
+.bs-row-ot{grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+.bs-row-nt{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.bs-book{position:relative;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 34%),var(--bc,#F8D3CF);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.65), inset -2px 0 0 rgba(150,90,90,.07), 0 3px 6px -2px rgba(160,90,90,.28);
+  border-radius:7px 7px 2px 2px;color:#6E4D4B;transition:transform .1s}
+.bs-book::before{content:"";position:absolute;left:5px;right:5px;top:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.6)}
+.bs-book:active{transform:translateY(2px)}
+.bs-book .bs-name{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:upright;-webkit-text-orientation:upright;font-family:var(--font-ko);font-weight:800;letter-spacing:-.3px;line-height:1.0;display:block;white-space:nowrap}
+.bs-book .bs-ch{font-family:var(--font-en);font-weight:700;display:block;opacity:.62;letter-spacing:-.2px}
+.bs-book.bs-ot{height:58px;padding-top:9px;gap:3px}
+.bs-book.bs-ot .bs-name{font-size:10.5px}
+.bs-book.bs-ot .bs-ch{font-size:8px}
+.bs-book.bs-nt{height:88px;padding-top:11px;gap:4px}
+.bs-book.bs-nt .bs-name{font-size:13.5px}
+.bs-book.bs-nt .bs-ch{font-size:9.5px}
+.bs-book.has-read::after{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:#EA827E;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.bs-ledge{height:9px;margin:0 -2px 13px;border-radius:999px;background:linear-gradient(180deg,#F6DFDC 0%,#FBEBE9 48%,#FFFFFF 100%);box-shadow:0 6px 10px -2px rgba(234,130,126,.24), inset 0 1px 0 rgba(255,255,255,.95)}
+.bs-sect-ot .bs-ledge{background:linear-gradient(180deg,#F8EBE6 0%,#FCF4F1 52%,#FFFFFF 100%);box-shadow:0 5px 10px -2px rgba(210,150,130,.16)}
+.bs-sect-ot .bs-book{opacity:.94}
+
+/* ── 책 상단 바 · 장 선택 */
+.bs-topbar{display:flex;align-items:center;gap:10px;margin:0 1px 12px}
+.bs-back{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 12px 0 7px;border-radius:999px;background:#fff;border:1px solid rgba(234,130,126,.2);box-shadow:0 4px 12px rgba(234,130,126,.12);font-size:12px;font-weight:700;color:#DE716D;white-space:nowrap;flex:0 0 auto}
+.bs-back .ic{width:14px;height:14px}
+.bs-topinfo{min-width:0;flex:1}
+.bs-topinfo b{display:block;font-family:var(--font-ko);font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.35px;line-height:1.22;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-topinfo b em{font-style:normal;color:#DE716D}
+.bs-topinfo span{display:block;font-size:11px;font-weight:600;color:#B79A9A;margin-top:1px}
+.bs-chmeta{font-size:12px;font-weight:600;color:#8A7777;margin:0 3px 10px}
+.bs-chmeta b{color:#DE716D;font-weight:800}
+.bs-chgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.bs-chbtn{position:relative;height:52px;border-radius:16px;background:#fff;border:1px solid rgba(234,130,126,.16);box-shadow:0 6px 16px rgba(234,130,126,.08);display:flex;align-items:center;justify-content:center;color:#5A4444;transition:transform .1s}
+.bs-chbtn .bs-chnum{font-family:var(--font-en);font-size:17px;font-weight:800;letter-spacing:-.2px}
+.bs-chbtn:active{transform:scale(.96)}
+.bs-chbtn.read{background:#FCEAEA;border-color:rgba(234,130,126,.36);color:#DE716D}
+.bs-chbtn .bs-chk{position:absolute;top:5px;right:5px;width:15px;height:15px;border-radius:50%;background:#EA827E;color:#fff;display:grid;place-items:center}
+.bs-chbtn .bs-chk .ic{width:9px;height:9px;stroke-width:2.6}
+
+/* ── 영·한 대조 읽기 */
+.bs-tools{display:flex;align-items:center;gap:8px;margin:0 1px 10px}
+.bs-listen{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;background:#EA827E;color:#fff;font-size:12px;font-weight:800;box-shadow:0 5px 12px -5px rgba(234,130,126,.6)}
+.bs-listen .ic{width:14px;height:14px}
+.bs-listen.speaking{background:#DE716D;box-shadow:0 0 0 3px rgba(234,130,126,.22)}
+.bs-tools .bs-switch{margin-left:auto;margin-bottom:0}
+.bs-verses{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bsv{background:#fff;border:1px solid rgba(234,130,126,.13);border-radius:16px;padding:10px 11px 9px 9px;box-shadow:0 5px 16px rgba(234,130,126,.07)}
+.bsv-row{display:flex;gap:8px;align-items:flex-start}
+.bsv-n{flex:0 0 22px;width:22px;height:22px;border-radius:999px;background:#FCEAEA;color:#DE716D;font-family:var(--font-en);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.bsv-body{min-width:0;flex:1}
+.bsv-body .bsv-en{margin:0;padding:2px 4px;font-size:15.5px;line-height:1.5}
+.bsv-ko{font-family:var(--font-ko);font-size:12.5px;line-height:1.55;color:#8A7777;margin:2px 4px 0;font-weight:500;word-break:keep-all}
+.bsv.hide-ko .bsv-ko{display:none}
+.bsv.hide-ko.peek .bsv-ko{display:block}
+.bsv-act{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.bsv-btn{width:28px;height:28px;border-radius:50%;background:#FFF5F5;border:1px solid rgba(234,130,126,.18);color:#DE716D;display:grid;place-items:center;padding:0}
+.bsv-btn .ic{width:14px;height:14px}
+.bsv-btn:active{transform:scale(.94)}
+.bsv-btn.bs-heart.on{background:#EA827E;border-color:#EA827E;color:#fff}
+.bsv-btn.bs-heart.on .ic{fill:#fff;stroke:#fff}
+.bs-readbar{display:flex;align-items:center;gap:9px;margin:0 1px 12px}
+.bs-readbtn{display:inline-flex;align-items:center;gap:5px;height:42px;padding:0 18px;border-radius:999px;background:#EA827E;color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 6px 14px -6px rgba(234,130,126,.65)}
+.bs-readbtn .ic{width:15px;height:15px}
+.bs-readbtn.done{background:#FCEAEA;color:#DE716D;box-shadow:none;border:1px solid rgba(234,130,126,.3)}
+.bs-readbtn:active{transform:scale(.97)}
+.bs-readhint{font-size:11px;font-weight:600;color:#B79A9A}
+.bs-chapnav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.bs-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:46px;border-radius:16px;background:#fff;border:1px solid rgba(234,130,126,.2);color:#DE716D;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(234,130,126,.09)}
+.bs-navbtn .ic{width:14px;height:14px}
+.bs-navbtn.next{background:#EA827E;border-color:#EA827E;color:#fff;box-shadow:0 6px 14px -6px rgba(234,130,126,.6)}
+.bs-navbtn[disabled]{opacity:.38;box-shadow:none}
+.bs-navbtn:active{transform:scale(.98)}
+
+/* ── 기도·찬송 검색 · 문장 대조 · 누르면 듣기 힌트 */
+.pray-search-wrap{position:relative;margin:0 0 10px}
+.pray-search{width:100%;height:42px;padding:0 40px 0 16px;margin:0;border-radius:999px;font-size:13.5px;-webkit-appearance:none;appearance:none}
+.pray-search-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#FCEAEA;color:#DE716D;font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center}
+.pray-search-x[hidden]{display:none}
+.pray-search::-webkit-search-cancel-button,.pray-search::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.pray-search::-ms-clear{display:none}
+.pray-en{cursor:pointer}
+.pray-en-single{margin:2px 0 4px}
+.tap-hint{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#B79A9A;margin:0 3px 9px}
+.tap-hint .ic{width:12px;height:12px;color:#EA827E}
+.tap-hint[hidden]{display:none}
+.pr-en{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:10px;padding:2px 4px;margin:-2px -4px}
+.pr-en.speaking{background:#FCEAEA;box-shadow:inset 3px 0 0 var(--clay)}
+.sfxbtn.on{background:#FCEAEA;box-shadow:0 0 0 1.5px rgba(234,130,126,.32), 0 2px 10px rgba(234,130,126,.14)}
+.sfxbtn.off{background:#FFF5F5;color:#B49E9E;box-shadow:none}
 </style>
 </head>
 <body>
@@ -2943,6 +3058,14 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
         <button id="koToggle" class="w-switch" data-act="ko-toggle" aria-pressed="false"><span>해석 가리기</span><i class="sw"></i></button>
       </div>
     </header>
+    <div class="bible-seg-wrap" id="bibleSegWrap" hidden>
+      <div class="seg bible-seg" id="bibleSeg" role="tablist" aria-label="성경 보기 방식">
+        <button data-act="bible-view" data-v="shelf" class="on" role="tab">책장<small>구약·신약</small></button>
+        <button data-act="bible-view" data-v="cards" role="tab">핵심 구절<small id="bibleCardCount">406</small></button>
+      </div>
+    </div>
+    <div id="bibleShelf" class="bshelf" hidden></div>
+    <div id="passCards">
     <div class="chips" id="passGroup"></div>
     <div class="filterrow" id="passFilterRow">
       <select id="passSource" class="sel" aria-label="말씀 출처 선택"></select>
@@ -2951,6 +3074,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     </div>
     <div id="copyTally" class="copy-tally" hidden></div>
     <div id="passList"></div>
+    </div>
     <div id="resCard" class="rescard"></div>
   </section>
 
@@ -2959,6 +3083,10 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       <div class="eyebrow">Prayer · 기도·신언·찬송</div>
       <div class="head-row"><h1 class="head-title">기도·찬송</h1></div>
     </header>
+    <div class="pray-search-wrap">
+      <input id="praySearch" class="search pray-search" type="search" placeholder="기도·찬송 검색 (제목 · 영어 · 한글)" aria-label="기도·찬송 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="praySearchX" class="pray-search-x" data-act="pray-search-clear" aria-label="검색어 지우기" hidden>×</button>
+    </div>
     <div class="seg" id="praySeg">
       <button data-pv="both" class="on">원문+뜻</button>
       <button data-pv="ko">한글만 (영어 가리기)</button>
@@ -3000,8 +3128,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 
   <section id="tab-enjoy" class="tab" hidden>
     <header class="head w-head">
-      <div class="eyebrow">My Enjoyment · 나의 누림</div>
-      <div class="head-row"><h1 class="head-title">나의 누림</h1>
+      <div class="eyebrow">My Light · 빛비춤</div>
+      <div class="head-row"><h1 class="head-title">빛비춤</h1>
         <button class="head-pill" data-act="open-book">단어장</button></div>
     </header>
     <div id="enjoyBody"></div>
@@ -3087,7 +3215,9 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     home: '<path d="M4 10.5L12 4l8 6.5V19a1.6 1.6 0 0 1-1.6 1.6H15v-5.4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.4H5.6A1.6 1.6 0 0 1 4 19z"/>',
     chat: '<path d="M4.5 6.2A2.7 2.7 0 0 1 7.2 3.5h9.6a2.7 2.7 0 0 1 2.7 2.7v9.1a2.7 2.7 0 0 1-2.7 2.7H11l-4.6 3.5v-3.5a1.8 1.8 0 0 1-1.9-1.8z"/><circle cx="9" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r=".9" fill="currentColor" stroke="none"/>',
     notebook: '<rect x="6" y="3.8" width="12" height="16.4" rx="2.6"/><path d="M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.4"/>',
-    bookmarkHeart: '<path d="M6.5 4.4A1.4 1.4 0 0 1 7.9 3h8.2a1.4 1.4 0 0 1 1.4 1.4V21l-5.5-3.6L6.5 21z"/><path d="M12 14.6c-1.3-1-2.4-1.9-2.4-3.2a1.4 1.4 0 0 1 2.4-.9 1.4 1.4 0 0 1 2.4.9c0 1.3-1.1 2.2-2.4 3.2z"/>'
+    bookmarkHeart: '<path d="M6.5 4.4A1.4 1.4 0 0 1 7.9 3h8.2a1.4 1.4 0 0 1 1.4 1.4V21l-5.5-3.6L6.5 21z"/><path d="M12 14.6c-1.3-1-2.4-1.9-2.4-3.2a1.4 1.4 0 0 1 2.4-.9 1.4 1.4 0 0 1 2.4.9c0 1.3-1.1 2.2-2.4 3.2z"/>',
+    sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/>',
+    sparkle: '<path d="M12 4.4c.5 3.8 2.6 5.9 6.4 6.4-3.8.5-5.9 2.6-6.4 6.4-.5-3.8-2.6-5.9-6.4-6.4 3.8-.5 5.9-2.6 6.4-6.4z"/><path d="M18.4 15.2c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3z"/>'
   };
   function ic(name, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; }
 
@@ -3120,6 +3250,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
     passScope: 'MIN', passGroup: 'all', passSource: 'all', hideKo: false, hideKoCards: {}, passSort: 'new', copyUnonly: false,
+    bibleView: 'shelf', bibleBook: null, bibleCh: null,
+    praySearch: '', prayRank: null,
     enjoyFilter: 'all', enjEditId: null, enjoyMemoDraft: '', focusPassId: null, focusPrayId: null, readCounts: {}, passLimit: 60, prayLimit: 80,
     prayView: 'both', prayFilter: 'all', blankMode: false, prayShow: {}, blankReveal: {},
     bookFilter: 'all', bookSearch: '', bookOpen: {}, bookDelConfirmId: null,
@@ -3486,12 +3618,33 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     ssCancel();
     try { _speechGen++; } catch (e) {}
   }
-  function togglePassageSentence(el, text) {
-    var clean = String(text || '').replace(/\s+/g, ' ').trim();
-    if (!el || !clean) return;
-    if (passSpeakEl === el) { stopPassageSpeak(); return; }   // 재생 중인 같은 문장을 다시 탭 → 정지
-    try { stopPassageAudio(); stopWordAudio(); stopPrayerAudio(); stopGpAudio(); stopConvAudio(); } catch (e) {}
+  /* 2026-12-29 — 카드(성경·말씀·기도·찬송)의 영어 문장을 누르면 그 카드의 Sulafat MP3를 바로 재생/정지한다.
+     kind 'passage' = passage_audio_urls.json[id], 'prayer' = prayer_audio_urls.json[id], 'bible' = 신약 정적 장(MP3 없음 → TTS).
+     MP3가 없는 카드(새 신약 장 등)일 때만 브라우저 TTS로 그 문장을 읽는다. 탭한 문장은 재생 동안 .speaking으로 강조. */
+  function stopTapAudio() {
+    try { stopPassageAudio(); stopPrayerAudio(); } catch (e) {}
+    stopPassageSpeak();
+  }
+  function toggleTapAudio(el, kind, id, text) {
+    if (!el) return;
+    if (passSpeakEl === el) { stopTapAudio(); return; }   // 재생 중인 같은 문장을 다시 탭 → 정지
     clearPassageSpeakMark();
+    try { stopPassageAudio(); stopPrayerAudio(); stopWordAudio(); stopGpAudio(); stopConvAudio(); } catch (e) {}
+    try { ssCancel(); _speechGen++; } catch (e) {}
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    if (kind === 'prayer' || kind === 'passage') {
+      var map = kind === 'prayer' ? PRAYER_AUDIO : PASSAGE_AUDIO;
+      var fail = kind === 'prayer' ? paFailUntil : psaFailUntil;
+      var url = id && map && map[id];
+      if (url && !(fail && fail[id] && Date.now() < fail[id]) && typeof Audio !== 'undefined') {
+        var endCb = function () { if (passSpeakEl === el) clearPassageSpeakMark(); };
+        var ok = kind === 'prayer'
+          ? playPrayerAudio(id, clean, { rate: S.listenRate, btn: null, onEnd: endCb })
+          : playPassageAudio(id, clean, { rate: S.listenRate, btn: null, onEnd: endCb });
+        if (ok) { passSpeakEl = el; try { el.classList.add('speaking'); } catch (e2) {} return; }
+      }
+    }
     var dur = speak(clean, { rate: S.listenRate, btn: el });
     if (!dur) return;
     passSpeakEl = el;
@@ -3534,6 +3687,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (typeof Audio === 'undefined') return false;
     stopWordAudio();
     ssCancel();
+    clearPassageSpeakMark();
     var seq = ++waSeq, settled = false;
     var el = new Audio();
     try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
@@ -3619,6 +3773,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     stopPrayerAudio();
     try { stopWordAudio(); stopConvAudio(); stopPassageAudio(); stopGpAudio(); } catch (e) {}
     ssCancel();
+    clearPassageSpeakMark();
     var seq = ++paSeq, settled = false;
     var el = new Audio();
     try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
@@ -3868,6 +4023,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       return AC;
     } catch (e) { return null; }
   }
+  var _lastStrongSfxAt = 0;
   function sfx(kind) {
     if (!S.sfxOn) return;
     var ctx = audioCtx(); if (!ctx) return;
@@ -3882,14 +4038,47 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
         o.connect(g); g.connect(ctx.destination);
         o.start(t0 + start); o.stop(t0 + start + dur + 0.03);
       }
-      if (kind === 'correct') { beep(659.3, 0, 0.10, 'triangle', 0.15); beep(880, 0.085, 0.16, 'triangle', 0.15); }
+      if (kind === 'pop' || kind === 'tap') {
+        if (Date.now() - _lastStrongSfxAt < 70) return;   // 같은 탭에서 다른 피드백 소리가 이미 났으면 겹치지 않게
+        // 귀여운 마림바·버블 팝 — 40~60ms, 아주 작고 부드럽게
+        var po = ctx.createOscillator(), pg = ctx.createGain();
+        po.type = 'sine';
+        po.frequency.setValueAtTime(640, t0);
+        po.frequency.exponentialRampToValueAtTime(960, t0 + 0.024);
+        po.frequency.exponentialRampToValueAtTime(820, t0 + 0.052);
+        pg.gain.setValueAtTime(0.0001, t0);
+        pg.gain.exponentialRampToValueAtTime(0.04, t0 + 0.008);
+        pg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
+        po.connect(pg); pg.connect(ctx.destination);
+        po.start(t0); po.stop(t0 + 0.085);
+        var p2 = ctx.createOscillator(), g2 = ctx.createGain();
+        p2.type = 'triangle'; p2.frequency.setValueAtTime(1480, t0 + 0.002);
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(0.012, t0 + 0.007);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+        p2.connect(g2); g2.connect(ctx.destination);
+        p2.start(t0); p2.stop(t0 + 0.07);
+      }
+      else if (kind === 'sparkle') { [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { beep(f, i * 0.055, 0.18, 'triangle', 0.06); }); }
+      else if (kind === 'correct') { beep(659.3, 0, 0.10, 'triangle', 0.15); beep(880, 0.085, 0.16, 'triangle', 0.15); }
       else if (kind === 'wrong') { beep(233, 0, 0.14, 'sawtooth', 0.09); beep(174.6, 0.10, 0.20, 'sawtooth', 0.09); }
       else if (kind === 'xp') { beep(1046.5, 0, 0.05, 'sine', 0.09); beep(1318.5, 0.05, 0.11, 'sine', 0.09); }
       else if (kind === 'done') { [523.3, 659.3, 784, 1046.5].forEach(function (f, i) { beep(f, i * 0.11, 0.22, 'triangle', 0.14); }); }
-      else if (kind === 'tap') { beep(620, 0, 0.04, 'sine', 0.05); }
+      if (kind !== 'pop' && kind !== 'tap') _lastStrongSfxAt = Date.now();
     } catch (e) {}
   }
-  function updateSfxBtn() { var b = $('sfxBtn'); if (b) { b.innerHTML = ic(S.sfxOn ? 'speaker' : 'speakerOff'); b.classList.toggle('off', !S.sfxOn); b.setAttribute('aria-pressed', S.sfxOn ? 'true' : 'false'); b.setAttribute('aria-label', S.sfxOn ? '효과음 끄기' : '효과음 켜기'); } }
+  /* iOS Safari — 첫 사용자 제스처에서 AudioContext를 만들어 열어 둔다 */
+  function unlockAudioOnce() { try { var ctx = audioCtx(); if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e2) {} } } catch (e) {} }
+  /* 버튼·탭·책장 등을 누를 때마다 아주 작은 팝 소리 (같은 탭에서 correct/wrong 같은 다른 소리가 이미 났으면 생략) */
+  function uiPopFromEvent(e) {
+    if (!S.sfxOn) return;
+    if (Date.now() - _lastStrongSfxAt < 70) return;
+    var el = e.target && e.target.closest ? e.target.closest('button, [role="button"], a.hlink, .tabbtn, .chip') : null;
+    if (!el || el.disabled) return;
+    if (el.getAttribute('data-act') === 'sfx-toggle') return;
+    sfx('pop');
+  }
+  function updateSfxBtn() { var b = $('sfxBtn'); if (b) { b.innerHTML = ic(S.sfxOn ? 'speaker' : 'speakerOff'); b.classList.toggle('off', !S.sfxOn); b.classList.toggle('on', !!S.sfxOn); b.setAttribute('aria-pressed', S.sfxOn ? 'true' : 'false'); b.setAttribute('aria-label', S.sfxOn ? '효과음 끄기' : '효과음 켜기'); b.setAttribute('title', S.sfxOn ? '효과음 켜짐' : '효과음 꺼짐'); } }
   function sfxToggle() { S.sfxOn = !S.sfxOn; try { localStorage.setItem('ew_sfx', S.sfxOn ? '1' : '0'); } catch (e) {} updateSfxBtn(); if (S.sfxOn) sfx('tap'); toast(S.sfxOn ? '효과음 켜짐' : '효과음 꺼짐'); }
 
   /* XP · 하루 활동 */
@@ -4196,6 +4385,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     loadPassageAudioMap();
     loadGpAudioMap();
     loadConvAudioMap();
+    loadBibleIndex();
     try {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = onVoicesChanged;
@@ -4356,7 +4546,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       if (tab === 'today') renderToday();
       else if (tab === 'study') { renderStudyChips(); renderStudy(); }
       else if (tab === 'passages') renderPassages();
-      else if (tab === 'pray') renderPray();
+      else if (tab === 'pray') { prayReshuffle(); if (S.focusPrayId && S.prayRank) S.prayRank[S.focusPrayId] = -1; renderPrayChips(); renderPray(); }
       else if (tab === 'grammar') renderGrammar();
       else if (tab === 'book') renderBook();
       else if (tab === 'stats') renderStats();
@@ -5634,9 +5824,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       var done = prChunkDone(p.id, i);
       var pr = prPrayerFor(p, i, c);
       h += '<div class="pr-chunk' + (done ? ' done' : (i === curIdx ? ' cur' : '')) + '" data-ci="' + i + '">' +
-        '<div class="pr-en">' + esc(c) + '</div>' +
+        '<div class="pr-en" data-act="pr-en-speak" data-id="' + esc(p.id) + '" data-i="' + i + '" role="button" aria-label="이 조각 듣기">' + esc(c) + '</div>' +
         '<div class="pr-actions">' +
-          '<button class="pr-listen" data-act="pr-speak" data-id="' + esc(p.id) + '" data-i="' + i + '">' + ic('speaker') + '듣기</button>' +
           '<button class="pr-amen" data-act="pr-amen" data-id="' + esc(p.id) + '" data-i="' + i + '">' + (done ? '🙏 아멘 ✓' : '🙏 아멘!') + '</button>' +
         '</div>' +
         '<div class="pr-pray-en">' + esc(pr.en) + '</div>' +
@@ -5658,12 +5847,33 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function prSpeakChunk(id, i, btn) {
     var p = passageById(id); if (!p) return;
-    if (i < 0) { playPassageAudio(p.id, p.text_en, { rate: S.listenRate, btn: btn }); return; }
+    if (i < 0) { if (passSpeakEl) stopPassageSpeak(); playPassageAudio(p.id, p.text_en, { rate: S.listenRate, btn: btn }); return; }
     var chunks = prChunks(p.text_en);
     if (chunks[i] === undefined) return;
-    // 2026-12-26: 조각 듣기 — MP3가 재생 중이면 멈추고, 이 조각 문장을 TTS(en-US)로 바로 읽는다(재생 중엔 스피커 파도 애니메이션)
+    if (btn && btn.classList && btn.classList.contains('speaking')) {   // 같은 조각을 다시 탭 → 정지
+      try { clearTimeout(btn.__spkT); } catch (e0) {}
+      try { btn.classList.remove('speaking'); } catch (e00) {}
+      if (passSpeakEl === btn) clearPassageSpeakMark();
+      try { stopPassageAudio(); } catch (e1) {}
+      stopPassageSpeak();
+      return;
+    }
     try { stopWordAudio(); stopPrayerAudio(); stopPassageAudio(); stopGpAudio(); stopConvAudio(); } catch (e) {}
-    speakTap(btn, chunks[i]);
+    clearPassageSpeakMark();
+    if (chunks.length === 1) {   // 조각이 하나뿐이면 카드 전체의 Sulafat MP3(있으면)로 재생
+      var oneUrl = PASSAGE_AUDIO && PASSAGE_AUDIO[p.id];
+      if (oneUrl && !(psaFailUntil[p.id] && Date.now() < psaFailUntil[p.id])) {
+        var ok1 = playPassageAudio(p.id, chunks[0], { rate: S.listenRate, btn: btn });
+        if (ok1) { if (btn) passSpeakEl = btn; return; }
+      }
+    }
+    // 조각 단위 MP3는 따로 없다 — 이 조각만 브라우저 TTS로 읽는다
+    var d1 = speakTap(btn, chunks[i]);
+    if (btn) {
+      passSpeakEl = btn;
+      if (passSpeakTimer) clearTimeout(passSpeakTimer);
+      passSpeakTimer = setTimeout(function () { if (passSpeakEl === btn) { passSpeakEl = null; passSpeakTimer = null; } }, Math.max(900, d1 || 900) + 1500);
+    }
   }
   function prCheckTodayVersesDone() {
     var dateStr = S.today || planDateStr(0);
@@ -5800,35 +6010,35 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function enjoyRemoveItemById(itemId) {
     var items = enjoyStoreAll(); var before = items.length;
     items = items.filter(function (x) { return !(x.learner === S.learner && x.id === itemId); });
-    if (items.length !== before) { enjoyStoreSave(items); toast('나의 누림에서 뺐어요'); }
+    if (items.length !== before) { enjoyStoreSave(items); toast('빛비춤에서 뺐어요'); }
     renderEnjoy();
   }
   function enjoyTogglePassage(id) {
     var p = passageById(id); if (!p) return;
-    if (enjoyIsSaved(id)) { enjoyRemoveRef(id); toast('나의 누림에서 뺐어요'); }
+    if (enjoyIsSaved(id)) { enjoyRemoveRef(id); toast('빛비춤에서 뺐어요'); }
     else {
       var g = srcGroup(p.source);
       var items = enjoyStoreAll();
       items.push({ id: 'enj_' + Date.now() + '_' + Math.floor(Math.random() * 999), learner: S.learner, refId: id, type: (g === 'RV' ? 'verse' : 'ministry'), title: p.title || '', source: dispSrc(p.source || ''), text_en: p.text_en || '', text_ko: p.text_ko || '', memo: '', date: S.today || planDateStr(0), created: Date.now() });
-      enjoyStoreSave(items); toast('♥ 나의 누림에 담았어요');
+      enjoyStoreSave(items); toast('♥ 빛비춤에 담았어요'); try { sfx('sparkle'); } catch (e) {}
     }
     refreshEnjoyViews();
   }
   function enjoyTogglePrayer(id) {
     var p = prayById(id); if (!p) return;
-    if (enjoyIsSaved(id)) { enjoyRemoveRef(id); toast('나의 누림에서 뺐어요'); }
+    if (enjoyIsSaved(id)) { enjoyRemoveRef(id); toast('빛비춤에서 뺐어요'); }
     else {
       var items = enjoyStoreAll();
       items.push({ id: 'enj_' + Date.now() + '_' + Math.floor(Math.random() * 999), learner: S.learner, refId: id, type: 'prayer', title: p.title || '', source: dispSrc(p.set_name || p.source || '기도'), text_en: p.text_en || '', text_ko: p.text_ko || '', memo: '', date: S.today || planDateStr(0), created: Date.now() });
-      enjoyStoreSave(items); toast('♥ 나의 누림에 담았어요');
+      enjoyStoreSave(items); toast('♥ 빛비춤에 담았어요'); try { sfx('sparkle'); } catch (e) {}
     }
     refreshEnjoyViews();
   }
   function enjoyMemoAdd(text) {
-    var t = String(text || '').replace(/\s+$/, ''); if (!t.trim()) { toast('누림 메모를 먼저 적어 주세요'); return; }
+    var t = String(text || '').replace(/\s+$/, ''); if (!t.trim()) { toast('빛비춤 메모를 먼저 적어 주세요'); return; }
     var items = enjoyStoreAll();
-    items.push({ id: 'enj_' + Date.now() + '_' + Math.floor(Math.random() * 999), learner: S.learner, refId: 'memo:' + Date.now(), type: 'memo', title: '오늘의 누림 메모', source: '', text_en: '', text_ko: '', memo: t.slice(0, 2000), date: S.today || planDateStr(0), created: Date.now() });
-    enjoyStoreSave(items); toast('누림 메모를 저장했어요');
+    items.push({ id: 'enj_' + Date.now() + '_' + Math.floor(Math.random() * 999), learner: S.learner, refId: 'memo:' + Date.now(), type: 'memo', title: '오늘의 빛비춤 메모', source: '', text_en: '', text_ko: '', memo: t.slice(0, 2000), date: S.today || planDateStr(0), created: Date.now() });
+    enjoyStoreSave(items); toast('빛비춤 메모를 저장했어요');
   }
   function enjoyMemoSet(itemId, memo) {
     var items = enjoyStoreAll(); var found = false;
@@ -5837,7 +6047,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function enjoyHeartBtnHtml(id, kind) {
     var on = enjoyIsSaved(id);
-    return '<button class="enj-heart' + (on ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="' + kind + '" data-id="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="나의 누림에 담기">' + ic('heart') + '</button>';
+    return '<button class="enj-heart' + (on ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="' + kind + '" data-id="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="빛비춤에 담기">' + ic('sun') + '</button>';
   }
   function refreshEnjoyViews() {
     if (S.tab === 'today') renderToday();
@@ -5845,11 +6055,11 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     else if (S.tab === 'pray') renderPray();
     else if (S.tab === 'enjoy') renderEnjoy();
   }
-  function enjoyTypeLabel(t) { return t === 'verse' ? '성경 구절' : (t === 'ministry' ? '사역의 말씀' : (t === 'prayer' ? '기도' : '누림 메모')); }
+  function enjoyTypeLabel(t) { return t === 'verse' ? '성경 구절' : (t === 'ministry' ? '사역의 말씀' : (t === 'prayer' ? '기도' : (t === 'bible' ? '성경 구절' : '빛비춤 메모'))); }
   function enjoyTypeCls(t) { return t === 'ministry' ? ' t-ministry' : (t === 'prayer' ? ' t-prayer' : (t === 'memo' ? ' t-memo' : '')); }
   function enjoyItemHtml(x) {
     var editing = (S.enjEditId === x.id);
-    var hasRef = (x.type === 'verse' || x.type === 'ministry' || x.type === 'prayer');
+    var hasRef = (x.type === 'verse' || x.type === 'ministry' || x.type === 'prayer' || x.type === 'bible');
     var h = '<article class="enj-card" data-enj-id="' + esc(x.id) + '">' +
       '<div class="enj-card-top"><span class="enj-type' + enjoyTypeCls(x.type) + '">' + esc(enjoyTypeLabel(x.type)) + '</span>' +
         (x.source ? '<span class="mini-src">' + esc(x.source) + '</span>' : '') +
@@ -5857,7 +6067,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (x.type !== 'memo' && x.title) h += '<div class="enj-title">' + esc(x.title) + '</div>';
     if (x.text_en) h += '<div class="enj-en">' + esc(x.text_en) + '</div>';
     if (x.text_ko) h += '<div class="enj-ko">' + esc(x.text_ko) + '</div>';
-    if (String(x.memo || '').trim() && !editing) h += '<div class="enj-memo"><span class="enj-memo-lb">누림 메모</span>' + esc(x.memo) + '</div>';
+    if (String(x.memo || '').trim() && !editing) h += '<div class="enj-memo"><span class="enj-memo-lb">빛비춤 메모</span>' + esc(x.memo) + '</div>';
     if (editing) {
       h += '<textarea class="enj-memo-input" id="enjMemoInput" rows="2" placeholder="이 말씀으로 누린 것을 한 줄로 적어 보세요…">' + esc(x.memo || '') + '</textarea>' +
         '<div class="enj-row"><button class="primary small" data-act="enjoy-memo-save" data-id="' + esc(x.id) + '">' + ic('check') + '메모 저장</button>' +
@@ -5866,11 +6076,12 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       h += '<div class="enj-row">';
       if (hasRef) {
         if (x.type === 'prayer') h += '<button class="spk" data-act="speak-pray" data-id="' + esc(x.refId) + '">' + ic('speaker') + '듣기</button>';
+        else if (x.type === 'bible') h += '<button class="spk" data-act="speak-plain" data-t="' + esc(x.text_en || '') + '">' + ic('speaker') + '듣기</button>';
         else h += '<button class="spk" data-act="speak-plain" data-pass="' + esc(x.refId) + '" data-t="' + esc(x.text_en || '') + '">' + ic('speaker') + '듣기</button>';
       }
       if (hasRef) h += '<button class="ghost mini" data-act="open-enjoy-ref" data-id="' + esc(x.id) + '">원문 보기</button>';
       h += '<button class="ghost mini" data-act="enjoy-memo-edit" data-id="' + esc(x.id) + '">' + ic('pen') + (String(x.memo || '').trim() ? '메모 수정' : '메모 쓰기') + '</button>';
-      h += '<button class="enj-heart on" data-act="enjoy-remove" data-id="' + esc(x.id) + '" aria-label="나의 누림에서 빼기">' + ic('heart') + '</button>';
+      h += '<button class="enj-heart on" data-act="enjoy-remove" data-id="' + esc(x.id) + '" aria-label="빛비춤에서 빼기">' + ic('sun') + '</button>';
       h += '</div>';
     }
     h += '</article>';
@@ -5879,7 +6090,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function enjoyFiltered(mine, filter) {
     if (filter === 'memo') return mine.filter(function (x) { return String(x.memo || '').trim(); });
     if (filter === 'prayer') return mine.filter(function (x) { return x.type === 'prayer'; });
-    if (filter === 'passage') return mine.filter(function (x) { return x.type === 'verse' || x.type === 'ministry'; });
+    if (filter === 'passage') return mine.filter(function (x) { return x.type === 'verse' || x.type === 'ministry' || x.type === 'bible'; });
     return mine.filter(function (x) { return x.type !== 'memo' || String(x.memo || '').trim(); });
   }
   function renderEnjoy() {
@@ -5889,7 +6100,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     var nV = 0, nP = 0, nM = 0, memoOnly = 0;
     mine.forEach(function (x) {
       if (x.type === 'prayer') nP++;
-      else if (x.type === 'verse' || x.type === 'ministry') nV++;
+      else if (x.type === 'verse' || x.type === 'ministry' || x.type === 'bible') nV++;
       if (String(x.memo || '').trim()) nM++;
       if (x.type === 'memo' && String(x.memo || '').trim()) memoOnly++;
     });
@@ -5898,25 +6109,25 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     var shown = enjoyFiltered(mine, f);
     var latest = mine.length ? (mine[0].date === S.today ? '오늘' : fmtDateKo(mine[0].date || '')) : '';
     var h = '<div class="enj-hero"><img class="sheep" src="./assets/sheep-mascot.png" alt="" aria-hidden="true">' +
-      '<div class="enj-hero-txt"><div class="enj-hero-num">지금까지 모은 나의 누림 <b>' + total + '개</b></div>' +
+      '<div class="enj-hero-txt"><div class="enj-hero-num">지금까지 모은 빛비춤 <b>' + total + '개</b></div>' +
       '<div class="enj-hero-sub">매일 자라나는 믿음의 고백' + (latest ? ' · 최근 ' + esc(latest) : '') + '</div></div></div>';
     h += '<div class="enj-stats">' +
       '<button class="enj-stat' + (f === 'passage' ? ' on' : '') + '" data-act="enjoy-filter" data-f="passage"><b>' + nV + '</b><span>말씀</span></button>' +
       '<button class="enj-stat' + (f === 'prayer' ? ' on' : '') + '" data-act="enjoy-filter" data-f="prayer"><b>' + nP + '</b><span>기도</span></button>' +
       '<button class="enj-stat' + (f === 'memo' ? ' on' : '') + '" data-act="enjoy-filter" data-f="memo"><b>' + nM + '</b><span>메모</span></button>' +
       '</div>';
-    h += '<div class="enj-composer"><h3>오늘의 누림 메모</h3>' +
+    h += '<div class="enj-composer"><h3>오늘의 빛비춤 메모</h3>' +
       '<textarea class="enj-memo-input" id="enjoyNewMemo" rows="2" placeholder="오늘 누린 그리스도를 한두 줄로 적어 보세요…">' + esc(S.enjoyMemoDraft || '') + '</textarea>' +
-      '<div class="enj-row"><span class="enj-hint">성경·말씀·기도 카드의 ♥를 누르면 여기에도 모여요</span>' +
+      '<div class="enj-row"><span class="enj-hint">성경·말씀·기도 카드의 빛 아이콘을 누르면 여기에도 모여요</span>' +
       '<button class="primary small" data-act="enjoy-memo-add">' + ic('check') + '메모 저장</button></div></div>';
     var favs = []; S.words.forEach(function (w) { if (isFav(w.id)) favs.push(w); });
     if (shown.length) {
       h += '<div class="enj-list">' + shown.map(enjoyItemHtml).join('') + '</div>';
     } else if (mine.length === 0) {
       h += '<div class="enj-empty"><img src="./assets/sheep-mascot.png" alt="" aria-hidden="true">' +
-        '<h3>아직 모은 나의 누림이 없어요</h3><p>성경·말씀·기도 카드의 ♥를 누르면<br>누린 말씀과 기도가 여기에 차곡차곡 모여요.</p></div>';
+        '<h3>아직 모은 빛비춤이 없어요</h3><p>성경·말씀·기도 카드의 빛 아이콘을 누르면<br>빛비춘 말씀과 기도가 여기에 차곡차곡 모여요.</p></div>';
     } else {
-      h += '<div class="card empty" style="text-align:center">이 분류에 모은 누림이 없어요.' + (f !== 'all' ? ' <button class="ghost mini" data-act="enjoy-filter" data-f="all">전체 보기</button>' : '') + '</div>';
+      h += '<div class="card empty" style="text-align:center">이 분류에 모은 빛비춤이 없어요.' + (f !== 'all' ? ' <button class="ghost mini" data-act="enjoy-filter" data-f="all">전체 보기</button>' : '') + '</div>';
     }
     h += '<div class="enj-fav"><h3>' + ic('star') + ' 즐겨찾기 단어 <small>' + favs.length + '개</small></h3>';
     if (favs.length) {
@@ -5952,7 +6163,9 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     }
   }
   function openPassages(scope) {
-    S.passScope = (scope === 'RV') ? 'RV' : 'MIN';
+    var sc0 = (scope === 'RV') ? 'RV' : 'MIN';
+    if (sc0 === 'RV') { S.bibleBook = null; S.bibleCh = null; }   // 성경 탭을 열면 책장 첫 화면부터
+    S.passScope = sc0;
     S.passGroup = 'all'; S.passSource = 'all'; S.passLimit = 60;
     switchTab('passages');
   }
@@ -5974,7 +6187,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '</button>' +
       '<div class="mini-foot">' +
         '<button class="mini-icon-btn" data-act="speak-plain" data-pass="' + esc(v.id) + '" data-t="' + esc(v.text_en || '') + '" aria-label="듣기">' + ic('speaker') + '</button>' +
-        '<button class="mini-icon-btn heart' + (saved ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="p" data-id="' + esc(v.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="나의 누림에 담기">' + ic('heart') + '</button>' +
+        '<button class="mini-icon-btn heart' + (saved ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="p" data-id="' + esc(v.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="빛비춤에 담기">' + ic('sun') + '</button>' +
         '<button class="mini-read' + (n > 0 ? '' : ' zero') + '" data-act="read-plus" data-id="' + esc(v.id) + '" aria-label="읽음 +1">' + ic('check') + '<span data-read-pill="' + esc(v.id) + '">' + (n > 0 ? n + '회 읽음' : '첫 읽기') + '</span></button>' +
       '</div></article>';
   }
@@ -5989,7 +6202,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '</button>' +
       '<div class="mini-foot">' +
         '<button class="mini-icon-btn" data-act="speak-pray" data-id="' + esc(p.id) + '" aria-label="듣기">' + ic('speaker') + '</button>' +
-        '<button class="mini-icon-btn heart' + (saved ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="r" data-id="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="나의 누림에 담기">' + ic('heart') + '</button>' +
+        '<button class="mini-icon-btn heart' + (saved ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="r" data-id="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="빛비춤에 담기">' + ic('sun') + '</button>' +
         '<button class="mini-read' + (n > 0 ? '' : ' zero') + '" data-act="read-plus" data-id="' + esc(p.id) + '" aria-label="읽음 +1">' + ic('check') + '<span data-read-pill="' + esc(p.id) + '">' + (n > 0 ? n + '회 읽음' : '첫 읽기') + '</span></button>' +
       '</div></article>';
   }
@@ -6039,6 +6252,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function openPassageById(id) {
     var p = passageById(id); if (!p) { toast('말씀을 찾지 못했어요'); return; }
     S.passScope = srcGroup(p.source) === 'RV' ? 'RV' : 'MIN';
+    if (S.passScope === 'RV') { S.bibleView = 'cards'; S.bibleBook = null; S.bibleCh = null; }   // 홈 미리보기 → 핵심 구절 카드로 바로
     S.passGroup = 'all'; S.passSource = 'all'; S.focusPassId = id; S.passLimit = 60;
     switchTab('passages');
   }
@@ -6053,7 +6267,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (!it) return;
     if (it.type === 'prayer') openPrayerById(it.refId);
     else if (it.type === 'verse' || it.type === 'ministry') openPassageById(it.refId);
-    else toast('누림 메모예요');
+    else if (it.type === 'bible') openBibleVerseRef(it.refId);
+    else toast('빛비춤 메모예요');
   }
 
   /* ───────── 탭2: 말씀 대조 ───────── */
@@ -6073,12 +6288,272 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     return [PASS_GROUPS[0]].concat(rest);
   }
 
+  /* ───────── 2026-12-29 — 성경 책장: 구약 39권 · 신약 27권(260장) 영·한 대조 읽기 ─────────
+     bible/index.json(66권 목록) · bible/nt/{num}-{slug}.json(장별 [{v,en,ko}]) 정적 JSON을 지연 로드한다.
+     읽은 장 횟수는 localStorage 'ebs_bible_ch_reads_v1' = { "43-1": 1, ... } 에 담는다. */
+  var BIBLE_INDEX = null, BIBLE_INDEX_FAIL = false;
+  var BIBLE_BOOKS = {}, BIBLE_BOOK_WAIT = {};
+  var BIBLE_READ_KEY = 'ebs_bible_ch_reads_v1';
+  var BIBLE_NT_COLOR = ['#F8D3CF', '#FBE1CF', '#F6E6CC', '#F3D8E0', '#E1E7D4', '#FADBD4', '#F0DCD0', '#F6DAE6', '#E9E4D4'];
+  var BIBLE_OT_COLOR = ['#F7E9E2', '#F5E7DE', '#F2EAE1', '#F7E5E2', '#EFE7DD', '#F6E8E0'];
+
+  function bibleReadStore() {
+    try { var o = JSON.parse(localStorage.getItem(BIBLE_READ_KEY) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function bibleReadCount(num, ch) { return Number(bibleReadStore()[num + '-' + ch] || 0); }
+  function bibleBookStarted(num) {
+    var st = bibleReadStore(), pre = num + '-';
+    for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k) && k.indexOf(pre) === 0 && Number(st[k]) > 0) return true;
+    return false;
+  }
+  function bibleTotalReadChapters() {
+    var st = bibleReadStore(), n = 0;
+    for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k) && Number(st[k]) > 0) n++;
+    return n;
+  }
+  function bibleMarkChapter(num, ch) {
+    var st = bibleReadStore(), k = num + '-' + ch;
+    st[k] = Number(st[k] || 0) + 1;
+    try { localStorage.setItem(BIBLE_READ_KEY, JSON.stringify(st)); } catch (e) {}
+    return st[k];
+  }
+  function bibleIndexOf(num) {
+    if (!BIBLE_INDEX) return null;
+    var all = (BIBLE_INDEX.nt || []).concat(BIBLE_INDEX.ot || []);
+    for (var i = 0; i < all.length; i++) if (Number(all[i].num) === Number(num)) return all[i];
+    return null;
+  }
+  function bibleBookData(num, cb) {
+    if (BIBLE_BOOKS[num]) { cb(BIBLE_BOOKS[num]); return; }
+    var meta = bibleIndexOf(num);
+    if (!meta || !meta.ready || !meta.file) { cb(null); return; }
+    if (BIBLE_BOOK_WAIT[num]) { BIBLE_BOOK_WAIT[num].push(cb); return; }
+    BIBLE_BOOK_WAIT[num] = [cb];
+    var done = function (j) {
+      var q = BIBLE_BOOK_WAIT[num] || []; delete BIBLE_BOOK_WAIT[num];
+      if (j && j.chapters) BIBLE_BOOKS[num] = j;
+      q.forEach(function (f) { try { f(j && j.chapters ? j : null); } catch (e) {} });
+    };
+    try {
+      fetch('./bible/' + meta.file)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(done)
+        .catch(function () { done(null); });
+    } catch (e) { done(null); }
+  }
+  function loadBibleIndex() {
+    if (BIBLE_INDEX || BIBLE_INDEX_FAIL) return;
+    try {
+      fetch('./bible/index.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && j.nt && j.nt.length) {
+            BIBLE_INDEX = j;
+            if (S.tab === 'passages' && S.passScope === 'RV' && S.bibleView === 'shelf') renderPassages();
+          } else BIBLE_INDEX_FAIL = true;
+        })
+        .catch(function () { BIBLE_INDEX_FAIL = true; });
+    } catch (e) { BIBLE_INDEX_FAIL = true; }
+  }
+  function bibleVerseRef(num, ch, v) { return 'bible:' + num + ':' + ch + ':' + v; }
+
+  function bibleSpineHtml(b, idx, isNt) {
+    var col = isNt ? BIBLE_NT_COLOR[idx % BIBLE_NT_COLOR.length] : BIBLE_OT_COLOR[idx % BIBLE_OT_COLOR.length];
+    var started = isNt && bibleBookStarted(b.num);
+    var attr = isNt ? ' data-act="bible-book" data-num="' + b.num + '"' : ' data-act="bible-ot"';
+    var aria = b.name_ko + ' · ' + b.chapters + '장' + (isNt ? (started ? ' · 읽는 중' : ' · 신약') : ' · 다음 차례');
+    return '<button class="bs-book ' + (isNt ? 'bs-nt' : 'bs-ot') + (started ? ' has-read' : '') + '"' + attr + ' style="--bc:' + col + '" aria-label="' + esc(aria) + '">' +
+      '<span class="bs-name">' + esc(b.spine) + '</span><span class="bs-ch">' + b.chapters + '</span></button>';
+  }
+  function bibleRowsHtml(list, per, isNt) {
+    var h = '';
+    for (var i = 0; i < list.length; i += per) {
+      var row = list.slice(i, i + per);
+      h += '<div class="bs-row ' + (isNt ? 'bs-row-nt' : 'bs-row-ot') + '">' + row.map(function (b, j) { return bibleSpineHtml(b, i + j, isNt); }).join('') + '</div>';
+      h += '<div class="bs-ledge"></div>';
+    }
+    return h;
+  }
+  function renderBibleShelfRoot(box) {
+    var ot = BIBLE_INDEX.ot || [], nt = BIBLE_INDEX.nt || [];
+    var readN = bibleTotalReadChapters();
+    var h = '<div class="bs-hero">' +
+      '<div class="bs-hero-ic">' + ic('book') + '</div>' +
+      '<div class="bs-hero-txt"><b>성경 책장</b><span>구약 39권 · 신약 27권 · 영·한 대조</span></div>' +
+      '<span class="bs-hero-pill">읽은 장 <b>' + readN + '</b></span>' +
+      '</div>';
+    h += '<section class="bs-sect bs-sect-ot">' +
+      '<div class="bs-sect-h"><h2>구약 <small>39권</small></h2><span class="bs-note">다음 차례에 채울 예정이야</span></div>' +
+      bibleRowsHtml(ot, 13, false) + '</section>';
+    h += '<section class="bs-sect bs-sect-nt">' +
+      '<div class="bs-sect-h"><h2>신약 <small>27권</small></h2><span class="bs-note">책을 눌러 장을 골라요</span></div>' +
+      bibleRowsHtml(nt, 9, true) + '</section>';
+    box.innerHTML = h;
+  }
+  function renderBibleChapters(box) {
+    var meta = bibleIndexOf(S.bibleBook);
+    if (!meta) { S.bibleBook = null; renderBibleShelfRoot(box); return; }
+    var readN = 0;
+    for (var c = 1; c <= meta.chapters; c++) if (bibleReadCount(meta.num, c) > 0) readN++;
+    var h = '<div class="bs-topbar">' +
+      '<button class="bs-back" data-act="bible-back">' + ic('chevL') + '책장</button>' +
+      '<div class="bs-topinfo"><b>' + esc(meta.name_ko) + '</b><span>' + esc(meta.name_en) + ' · ' + meta.chapters + '장' + (meta.verses ? ' · ' + meta.verses + '절' : '') + '</span></div>' +
+      '</div>';
+    h += '<div class="bs-chmeta">' + (readN > 0 ? '읽은 장 <b>' + readN + '</b> / ' + meta.chapters : '아직 읽은 장이 없어요 — 1장부터 시작해 볼까요?') + '</div>';
+    h += '<div class="bs-chgrid">';
+    for (var c2 = 1; c2 <= meta.chapters; c2++) {
+      var n = bibleReadCount(meta.num, c2);
+      h += '<button class="bs-chbtn' + (n > 0 ? ' read' : '') + '" data-act="bible-ch" data-ch="' + c2 + '" aria-label="' + esc(meta.name_ko + ' ' + c2 + '장' + (n > 0 ? ' · ' + n + '회 읽음' : '')) + '">' +
+        '<span class="bs-chnum">' + c2 + '</span>' + (n > 0 ? '<span class="bs-chk">' + ic('check') + '</span>' : '') + '</button>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
+  function bibleAdjacent(num, ch, dir) {
+    if (!BIBLE_INDEX) return null;
+    var nt = BIBLE_INDEX.nt || [], idx = -1;
+    for (var i = 0; i < nt.length; i++) if (Number(nt[i].num) === Number(num)) { idx = i; break; }
+    if (idx < 0) return null;
+    if (dir > 0) {
+      if (ch < nt[idx].chapters) return { num: nt[idx].num, ch: ch + 1 };
+      if (idx < nt.length - 1) return { num: nt[idx + 1].num, ch: 1 };
+      return null;
+    }
+    if (ch > 1) return { num: nt[idx].num, ch: ch - 1 };
+    if (idx > 0) return { num: nt[idx - 1].num, ch: nt[idx - 1].chapters };
+    return null;
+  }
+  function renderBibleReader(box) {
+    var num = Number(S.bibleBook), ch = Number(S.bibleCh);
+    var meta = bibleIndexOf(num);
+    if (!meta) { S.bibleBook = null; S.bibleCh = null; renderBibleShelfRoot(box); return; }
+    var book = BIBLE_BOOKS[num];
+    if (!book) {
+      box.innerHTML = '<div class="bs-topbar"><button class="bs-back" data-act="bible-back">' + ic('chevL') + esc(meta.name_ko) + '</button>' +
+        '<div class="bs-topinfo"><b>' + esc(meta.name_ko) + ' <em>' + ch + '장</em></b><span>' + esc(meta.name_en) + ' ' + ch + '</span></div></div>' +
+        '<div class="card empty">본문을 불러오는 중…</div>';
+      bibleBookData(num, function () {
+        if (S.tab === 'passages' && S.passScope === 'RV' && S.bibleView === 'shelf' && Number(S.bibleBook) === num && Number(S.bibleCh) === ch) renderPassages();
+      });
+      return;
+    }
+    var verses = (book.chapters && book.chapters[String(ch)]) || [];
+    var readN = bibleReadCount(num, ch);
+    var hideKo = !!S.hideKo;
+    var prev = bibleAdjacent(num, ch, -1), next = bibleAdjacent(num, ch, 1);
+    var h = '<div class="bs-topbar">' +
+      '<button class="bs-back" data-act="bible-back">' + ic('chevL') + esc(meta.name_ko) + '</button>' +
+      '<div class="bs-topinfo"><b>' + esc(meta.name_ko) + ' <em>' + ch + '장</em></b><span>' + esc(meta.name_en) + ' ' + ch + ' · ' + verses.length + '절</span></div>' +
+      '</div>';
+    h += '<div class="bs-tools">' +
+      '<button class="bs-listen" data-act="bible-ch-listen">' + ic('speaker') + '이 장 듣기</button>' +
+      '<button class="bs-switch w-switch' + (hideKo ? ' on' : '') + '" data-act="ko-toggle" aria-pressed="' + (hideKo ? 'true' : 'false') + '"><span>해석 가리기</span><i class="sw"></i></button>' +
+      '</div>';
+    h += '<div class="bs-verses" id="bsVerses">';
+    verses.forEach(function (x) {
+      var v = x.v;
+      var saved = enjoyIsSaved(bibleVerseRef(num, ch, v));
+      var enText = String(x.en || '').replace(/\s+/g, ' ').trim();
+      h += '<article class="bsv' + (hideKo ? ' hide-ko' : '') + '" data-v="' + v + '" id="bsv-' + v + '">' +
+        '<div class="bsv-row">' +
+          '<span class="bsv-n">' + v + '</span>' +
+          '<div class="bsv-body">' +
+            '<p class="pen-s bsv-en" data-act="bible-verse-speak" data-v="' + v + '" data-s="' + esc(enText) + '">' + esc(enText) + '</p>' +
+            '<p class="bsv-ko">' + esc(x.ko || '') + '</p>' +
+          '</div>' +
+          '<div class="bsv-act">' +
+            '<button class="bsv-btn" data-act="bible-verse-speak" data-v="' + v + '" aria-label="' + v + '절 듣기">' + ic('speaker') + '</button>' +
+            '<button class="bsv-btn bs-heart' + (saved ? ' on' : '') + '" data-act="bible-heart" data-v="' + v + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="' + v + '절 빛비춤에 담기">' + ic('sun') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '</article>';
+    });
+    h += '</div>';
+    h += '<div class="bs-readbar">' +
+      '<button class="bs-readbtn' + (readN > 0 ? ' done' : '') + '" data-act="bible-read">' + ic('check') + (readN > 0 ? '읽은 장 · ' + readN + '회' : '이 장 읽었어요') + '</button>' +
+      '<span class="bs-readhint">' + (readN > 0 ? '✓ 이 장을 읽었어요' : '다 읽었으면 눌러 보세요') + '</span>' +
+      '</div>';
+    h += '<div class="bs-chapnav">' +
+      '<button class="bs-navbtn" data-act="bible-prev"' + (prev ? '' : ' disabled') + '>' + ic('chevL') + '이전 장</button>' +
+      '<button class="bs-navbtn next" data-act="bible-next"' + (next ? '' : ' disabled') + '>다음 장' + ic('chevR') + '</button>' +
+      '</div>';
+    box.innerHTML = h;
+  }
+  function renderBibleShelf() {
+    var box = $('bibleShelf'); if (!box) return;
+    if (!BIBLE_INDEX) {
+      if (BIBLE_INDEX_FAIL) { box.innerHTML = '<div class="card empty">성경 책장을 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</div>'; return; }
+      box.innerHTML = '<div class="card empty">성경 책장을 펼치는 중…</div>';
+      loadBibleIndex();
+      return;
+    }
+    if (S.bibleBook && S.bibleCh) { renderBibleReader(box); return; }
+    if (S.bibleBook) { renderBibleChapters(box); return; }
+    renderBibleShelfRoot(box);
+  }
+  function bibleToggleHeart(num, ch, v, btn) {
+    var meta = bibleIndexOf(num);
+    var book = BIBLE_BOOKS[num];
+    var arr = book && book.chapters ? book.chapters[String(ch)] : null;
+    var verse = null;
+    if (arr) for (var i = 0; i < arr.length; i++) if (Number(arr[i].v) === Number(v)) verse = arr[i];
+    if (!verse || !meta) return;
+    var ref = bibleVerseRef(num, ch, v);
+    if (enjoyIsSaved(ref)) {
+      enjoyRemoveRef(ref);
+      toast('빛비춤에서 뺐어요');
+    } else {
+      var items = enjoyStoreAll();
+      items.push({ id: 'enj_' + Date.now() + '_' + Math.floor(Math.random() * 999), learner: S.learner, refId: ref, type: 'bible',
+        title: meta.name_ko + ' ' + ch + ':' + v, source: '성경 ' + meta.abbr_ko + ' ' + ch + ':' + v,
+        text_en: verse.en || '', text_ko: verse.ko || '', memo: '', date: S.today || planDateStr(0), created: Date.now() });
+      enjoyStoreSave(items);
+      toast('♥ 빛비춤에 담았어요');
+      try { sfx('sparkle'); } catch (e) {}
+    }
+    var on = enjoyIsSaved(ref);
+    var btns = document.querySelectorAll('[data-act="bible-heart"][data-v="' + v + '"]');
+    for (var b = 0; b < btns.length; b++) { btns[b].classList.toggle('on', on); btns[b].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (btn) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+  function openBibleVerseRef(refId) {
+    var m = /^bible:(\d+):(\d+):(\d+)$/.exec(String(refId || ''));
+    if (!m) return;
+    loadBibleIndex();
+    S.passScope = 'RV'; S.bibleView = 'shelf';
+    S.bibleBook = Number(m[1]); S.bibleCh = Number(m[2]);
+    switchTab('passages');
+    var vv = Number(m[3]);
+    var tries = [140, 420, 900, 1600];
+    tries.forEach(function (ms) {
+      setTimeout(function () {
+        var el = document.getElementById('bsv-' + vv);
+        if (el) { try { el.scrollIntoView({ block: 'center' }); el.classList.add('focus-flash'); setTimeout(function () { el.classList.remove('focus-flash'); }, 2000); } catch (e) {} }
+      }, ms);
+    });
+  }
+
   function renderPassages() {
     var scope = S.passScope || 'MIN';
     var isRv = scope === 'RV';
     var ey = $('passEyebrow'), tt = $('passTitle');
     if (ey) ey.textContent = isRv ? 'Bible · 오늘의 성경 읽기' : 'Ministry · 영한 대조 말씀';
     if (tt) tt.textContent = isRv ? '성경' : '말씀';
+    /* 2026-12-29 성경 탭: 책장(구약·신약) | 핵심 구절(406) 전환 */
+    var bseg0 = $('bibleSeg'), bwrap0 = $('bibleSegWrap'), bshelf0 = $('bibleShelf'), pcards0 = $('passCards'), ktg0 = $('koToggle');
+    var shelfView = isRv && S.bibleView === 'shelf';
+    if (bwrap0) bwrap0.hidden = !isRv;
+    if (bseg0) bseg0.hidden = false;
+    if (bshelf0) bshelf0.hidden = !shelfView;
+    if (pcards0) pcards0.hidden = shelfView;
+    if (ktg0) ktg0.hidden = shelfView;
+    if (isRv) {
+      var segBtns = bseg0 ? bseg0.querySelectorAll('button') : [];
+      for (var sbi = 0; sbi < segBtns.length; sbi++) segBtns[sbi].classList.toggle('on', segBtns[sbi].getAttribute('data-v') === (shelfView ? 'shelf' : 'cards'));
+      var rvAll0 = 0; S.passages.forEach(function (p) { if (srcGroup(p.source) === 'RV') rvAll0++; });
+      var cc0 = $('bibleCardCount'); if (cc0 && rvAll0 > 0) cc0.textContent = rvAll0;
+    }
+    if (shelfView) { renderBibleShelf(); return; }
     var groups = isRv ? [] : passGroupsOrdered().filter(function (g) { return g[0] !== 'RV' && g[0] !== 'YT'; });
     if (groups.length && S.passGroup !== 'all' && !groups.some(function (g) { return g[0] === S.passGroup; })) S.passGroup = 'all';
     $('passGroup').innerHTML = groups.map(function (g) {
@@ -6219,7 +6694,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (S.focusPassId) { for (var fi = 0; fi < list.length; fi++) if (list[fi].id === S.focusPassId) { if (fi >= (S.passLimit || 60)) S.passLimit = fi + 10; break; } }
     var totalP = list.length, shownList = list.slice(0, S.passLimit || 60);
     var anyHidden = shownList.some(passKoHidden);
-    $('passList').innerHTML = '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
+    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 Sulafat 음성으로 바로 들려요</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -6322,14 +6797,76 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     return String(a.id).localeCompare(String(b.id));
   }
 
+  /* 2026-12-29 — 기도·찬송: 들어올 때마다 자동 섞기(Fisher–Yates) · 검색 · 긴 문장은 영→한 문장 대조로 끊어 보여 주기 */
+  function prayReshuffle() {
+    var arr = S.prayers.map(function (p) { return p.id; });
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tt = arr[i]; arr[i] = arr[j]; arr[j] = tt; }
+    var rk = {};
+    for (var k = 0; k < arr.length; k++) rk[arr[k]] = k;
+    S.prayRank = rk;
+  }
+  function praySearchHit(p, q) {
+    if (!q) return true;
+    var hay = [p.title, p.text_en, p.text_ko, p.source, p.set_name, p.pattern_en].join(' ').toLowerCase();
+    var terms = q.split(/\s+/);
+    for (var i = 0; i < terms.length; i++) { if (terms[i] && hay.indexOf(terms[i]) < 0) return false; }
+    return true;
+  }
   function prayFiltered() {
-    return S.prayers.filter(function (p) {
+    if (!S.prayRank) prayReshuffle();
+    var q = String(S.praySearch || '').trim().toLowerCase();
+    var out = S.prayers.filter(function (p) {
       var custom = p.source === '직접 추가';
-      if (S.prayFilter === 'custom') return custom;
-      if (S.prayFilter === 'all') return true;
-      if (custom) return false;
-      return p.type === S.prayFilter;
-    }).slice().sort(praySort);
+      if (S.prayFilter === 'custom') { if (!custom) return false; }
+      else if (S.prayFilter !== 'all') { if (custom || p.type !== S.prayFilter) return false; }
+      return praySearchHit(p, q);
+    });
+    var rk = S.prayRank;
+    return out.slice().sort(function (a, b) {
+      var ra = rk[a.id], rb = rk[b.id];
+      if (ra === undefined) ra = rk[a.id] = 100000 + Math.random() * 100000;
+      if (rb === undefined) rb = rk[b.id] = 100000 + Math.random() * 100000;
+      return ra - rb;
+    });
+  }
+
+  var prayPairCache = {};
+  function prayAlignPairs(en, ko) {
+    if (!en.length || !ko.length) return null;
+    var al = shAlign(en, ko), blocks = [], used = {}, enOnly = 0, orphan = 0, i, j;
+    for (i = 0; i < en.length; i++) {
+      var ks = al[i] || [];
+      var last = blocks.length ? blocks[blocks.length - 1] : null;
+      if (last && ks.length && last.ref === ks) last.en.push(i);
+      else blocks.push({ en: [i], ko: ks.slice(), ref: ks });
+      for (j = 0; j < ks.length; j++) used[ks[j]] = 1;
+    }
+    for (j = 0; j < ko.length; j++) if (!used[j]) orphan++;
+    blocks.forEach(function (b) { if (!b.ko.length) enOnly++; });
+    if ((orphan + enOnly) > Math.max(1, Math.round(Math.max(en.length, ko.length) * 0.2))) return null;
+    for (j = 0; j < ko.length; j++) if (!used[j]) {
+      var at = blocks.length;
+      for (var b2 = 0; b2 < blocks.length; b2++) { if (blocks[b2].ko.length && blocks[b2].ko[0] > j) { at = b2; break; } }
+      blocks.splice(at, 0, { en: [], ko: [j], ref: null });
+    }
+    return blocks.map(function (b) {
+      return { en: b.en.map(function (x) { return en[x].s; }).join(' '), ko: b.ko.map(function (x) { return ko[x].s; }).join(' ') };
+    });
+  }
+  function prayPairs(p) {
+    var ck = p.id + '|' + String(p.text_en || '').length + '|' + String(p.text_ko || '').length;
+    if (prayPairCache[ck] !== undefined) return prayPairCache[ck];
+    var enTex = String(p.text_en || '').replace(/\s*\/\s*/g, ' ');
+    var koTex = String(p.text_ko || '').replace(/\s*\/\s*/g, ' ');
+    var en = passSents(enTex, false), ko = passSents(koTex, true);
+    var res = null;
+    if (en.length > 1 || ko.length > 1) {
+      res = prayAlignPairs(en, ko);
+      if (res && res.length <= 1) res = null;   // 한 덩어리로만 맞으면 통짜 표시
+      else if (!res) res = [{ en: enTex, ko: koTex }];
+    }
+    prayPairCache[ck] = res;   // null = 한 문장 → 기존 phex/pko2 그대로
+    return res;
   }
 
   function prayShown(p) {
@@ -6340,29 +6877,42 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 
   function renderPray() {
     var list = prayFiltered();
-    if (!list.length) { $('prayList').innerHTML = '<div class="card empty">이 분류의 문장이 없어요.</div>'; S.focusPrayId = null; return; }
+    if (!list.length) { $('prayList').innerHTML = '<div class="card empty">' + (S.praySearch ? '검색 결과가 없어요.' : '이 분류의 문장이 없어요.') + '</div>'; S.focusPrayId = null; return; }
     if (S.focusPrayId) { for (var fi = 0; fi < list.length; fi++) if (list[fi].id === S.focusPrayId) { if (fi >= (S.prayLimit || 80)) S.prayLimit = fi + 10; break; } }
     var totalPray = list.length, shownPray = list.slice(0, S.prayLimit || 80);
-    var html = shownPray.map(function (p) {
+    var html = '<div class="tap-hint">' + ic('speaker') + '영어 문장을 누르면 Sulafat 음성으로 바로 들려요</div>' + shownPray.map(function (p) {
       var tl = TYPE_LABEL[p.type] || ['문장', ''];
       var sh = prayShown(p);
       var showEn = !!sh.en;
       var showKo = !!sh.ko;
       var enRaw = p.text_en || '';
-      var enBody;
-      if (!showEn) enBody = '<div class="hidebox">영어가 가려져 있어요 — 한글 뜻을 보고 영어로 말해 보세요.<br>(아래 ‘영어 보기’를 누르면 확인할 수 있어요)</div>';
-      else if (S.blankMode && p.key_phrases) enBody = '<div class="phex">' + blankHtml(enRaw, p.key_phrases, p.id) + '</div>';
-      else enBody = '<div class="phex">' + fmtLines(enRaw) + '</div>';
-      var koBody = '';
-      if (p.text_ko) {
-        koBody = showKo
-          ? '<div class="pko2">' + esc(p.text_ko) + '</div>'
-          : '<div class="hidebox" data-act="pray-reveal" data-id="' + esc(p.id) + '" data-which="ko">뜻이 가려져 있어요 — 영어를 보고 뜻을 떠올려 보세요. (눌러서 보기)</div>';
+      var koRaw = p.text_ko || '';
+      var koHideBox = '<div class="hidebox" data-act="pray-reveal" data-id="' + esc(p.id) + '" data-which="ko">뜻이 가려져 있어요 — 영어를 보고 뜻을 떠올려 보세요. (눌러서 보기)</div>';
+      var ppairs = (showEn && !(S.blankMode && p.key_phrases)) ? prayPairs(p) : null;
+      var enBody = '', koBody = '';
+      if (!showEn) {
+        enBody = '<div class="hidebox">영어가 가려져 있어요 — 한글 뜻을 보고 영어로 말해 보세요.<br>(아래 ‘영어 보기’를 누르면 확인할 수 있어요)</div>';
+        if (koRaw) koBody = showKo ? '<div class="pko2">' + esc(koRaw) + '</div>' : koHideBox;
+      } else if (S.blankMode && p.key_phrases) {
+        enBody = '<div class="phex">' + blankHtml(enRaw, p.key_phrases, p.id) + '</div>';
+        if (koRaw) koBody = showKo ? '<div class="pko2">' + esc(koRaw) + '</div>' : koHideBox;
+      } else if (ppairs && ppairs.length > 1) {
+        enBody = '<div class="pairlist pray-pairs">' + ppairs.map(function (pr) {
+          var hid = !showKo;
+          return '<div class="pair' + (hid ? ' hide-ko' : '') + '"' + (hid ? ' data-act="pray-ko-peek"' : '') + '>' +
+            (pr.en ? '<p class="pen-s pray-en" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-s="' + esc(pr.en) + '">' + esc(pr.en) + '</p>' : '') +
+            (pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '') +
+            '</div>';
+        }).join('') + '</div>';
+      } else {
+        // 한 문장 — 통짜로 보여 주되 영어 문장을 누르면 이 카드의 Sulafat MP3가 재생된다
+        enBody = '<p class="pen-s pray-en pray-en-single" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-s="' + esc(String(enRaw).replace(/\s*\/\s*/g, ' ')) + '">' + fmtLines(enRaw) + '</p>';
+        if (koRaw) koBody = showKo ? '<div class="pko2">' + esc(koRaw) + '</div>' : koHideBox;
       }
       var enjOn = enjoyIsSaved(p.id);
       var btns = '<div class="pbtnrow">' +
         '<button data-act="speak-pray" data-id="' + esc(p.id) + '">' + ic('speaker') + '듣기</button>' +
-        '<button class="enj-heart' + (enjOn ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="r" data-id="' + esc(p.id) + '" aria-pressed="' + (enjOn ? 'true' : 'false') + '" aria-label="나의 누림에 담기">' + ic('heart') + '</button>' +
+        '<button class="enj-heart' + (enjOn ? ' on' : '') + '" data-act="enjoy-toggle" data-kind="r" data-id="' + esc(p.id) + '" aria-pressed="' + (enjOn ? 'true' : 'false') + '" aria-label="빛비춤에 담기">' + ic('sun') + '</button>' +
         '<button class="read-btn" data-act="read-plus" data-id="' + esc(p.id) + '">' + ic('check') + '읽었어요</button>' +
         '<button data-act="pray-reveal" data-id="' + esc(p.id) + '" data-which="en">' + (showEn ? ic('eyeoff') + '영어 가리기' : ic('eye') + '영어 보기') + '</button>' +
         (p.text_ko ? '<button data-act="pray-reveal" data-id="' + esc(p.id) + '" data-which="ko">' + (showKo ? ic('eyeoff') + '뜻 가리기' : ic('eye') + '뜻 보기') + '</button>' : '') +
@@ -7339,7 +7889,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '<button class="primary small" data-act="enjoy-save">' + ic('check') + '저장 &amp; 문법 체크</button></div>' +
       '<div id="enjResults">' + enjCheckHtml() + '</div>';
     if (hist.length) {
-      h += '<details class="enjoy-past"><summary>지난 누림 ' + hist.length + '개 보기</summary>';
+      h += '<details class="enjoy-past"><summary>지난 빛비춤 ' + hist.length + '개 보기</summary>';
       hist.slice(0, 30).forEach(function (x) {
         h += '<div class="enjoy-item"><div class="enjoy-date">' + esc(fmtDateKo(x.date)) + '</div><div class="enjoy-text">' + esc(x.text) + '</div></div>';
       });
@@ -7653,7 +8203,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     h += homeTile('pray', 'heart', '기도', 'data-act="home-tile-pray"', '', false);
     h += homeTile('gram', 'pen', '문법', 'data-act="home-tile-grammar"', '', false);
     h += homeTile('conv', 'chat', '회화', 'data-act="home-tile-conv"', '', false);
-    h += homeTile('enjoy', 'bookmarkHeart', '나의 누림', 'data-act="home-tile-enjoy"', enjoyN + '개', enjoyN <= 0);
+    h += homeTile('enjoy', 'sun', '빛비춤', 'data-act="home-tile-enjoy"', enjoyN + '개', enjoyN <= 0);
     h += '</div>';
     // 4) 오늘의 말씀 · 기도 미리보기
     h += '<div class="home-prev-title"><h3>오늘의 말씀 · 기도</h3><span>오늘의 분량</span></div>';
@@ -8671,6 +9221,14 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       renderPray();
     });
 
+    var pSearchEl = $('praySearch');
+    if (pSearchEl) pSearchEl.addEventListener('input', function () {
+      S.praySearch = this.value || '';
+      var x = $('praySearchX'); if (x) x.hidden = !S.praySearch;
+      S.prayLimit = 80;
+      renderPray();
+    });
+
     $('bookSearch').addEventListener('input', function () { S.bookSearch = this.value; renderBook(); });
 
     document.addEventListener('input', function (e) {
@@ -8686,6 +9244,8 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       if (d && d.classList && d.classList.contains('pr-guide')) S.prGuideOpen = !!d.open;
     }, true);
     document.addEventListener('click', onDocClick);
+    document.addEventListener('click', uiPopFromEvent);
+    ['pointerdown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, unlockAudioOnce, { passive: true, once: true }); });
     $('wordSheet').addEventListener('click', function (e) { if (e.target === this) closeWordSheet(); });
     $('prayPlayer').addEventListener('click', function (e) { if (e.target === this) playerClose(); });
     $('modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
@@ -8888,14 +9448,24 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       t.setAttribute('aria-label', '해석 ' + (kn ? '보기' : '가리기'));
       t.innerHTML = ic(kn ? 'eyeoff' : 'eye', 'sm') + '<span>' + (kn ? '해석 보기' : '해석 가리기') + '</span>';
       var kHint = $('pairHint'); if (kHint) kHint.hidden = !$('passList').querySelector('.pair.hide-ko');
+      var tHint0 = $('tapHint'); if (tHint0) tHint0.hidden = !!$('passList').querySelector('.pair.hide-ko');
       return;
     }
     if (act === 'pass-ko-peek') { t.classList.add('peek'); return; }
     if (act === 'pass-en-speak') {
       var pkp = t.closest('.pair.hide-ko'); if (pkp) pkp.classList.add('peek');   // 한글 가리기 중이면 뜻도 함께 살짝 보여 준다
-      togglePassageSentence(t, t.getAttribute('data-s') || '');
+      var pcard0 = t.closest('.passage');
+      var pid0 = pcard0 ? String(pcard0.id || '').replace(/^pass-/, '') : (t.getAttribute('data-pid') || '');
+      toggleTapAudio(t, 'passage', pid0, t.getAttribute('data-s') || '');
       return;
     }
+    if (act === 'pray-en-speak') {
+      var ppr0 = t.closest('.pair.hide-ko'); if (ppr0) ppr0.classList.add('peek');
+      toggleTapAudio(t, 'prayer', t.getAttribute('data-id') || '', t.getAttribute('data-s') || t.textContent || '');
+      return;
+    }
+    if (act === 'pray-ko-peek') { t.classList.add('peek'); return; }
+    if (act === 'pr-en-speak') { prSpeakChunk(t.getAttribute('data-id'), parseInt(t.getAttribute('data-i'), 10), t); return; }
     if (act === 'copy-toggle') { copyToggle(t.getAttribute('data-id')); return; }
     if (act === 'copy-unonly') { S.copyUnonly = !S.copyUnonly; renderPassageList(); return; }
     if (act === 'word-open') { openWordPopup(t.getAttribute('data-w')); return; }
@@ -8909,6 +9479,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 
     /* pray */
     if (act === 'pray-filter') { S.prayFilter = t.getAttribute('data-f'); S.prayLimit = 80; renderPrayChips(); renderPray(); return; }
+    if (act === 'pray-search-clear') { S.praySearch = ''; var psi0 = $('praySearch'); if (psi0) psi0.value = ''; var psx0 = $('praySearchX'); if (psx0) psx0.hidden = true; S.prayLimit = 80; renderPray(); return; }
     if (act === 'blank-toggle') { S.blankMode = !S.blankMode; S.blankReveal = {}; renderPrayChips(); renderPray(); return; }
     if (act === 'pray-reveal') {
       var pid = t.getAttribute('data-id'), which = t.getAttribute('data-which');
@@ -8921,6 +9492,71 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'speak-pray') { var pp = prayById(t.getAttribute('data-id')); if (pp) playPrayerAudio(pp.id, pp.text_en, { rate: S.listenRate, btn: t }); return; }
     if (act === 'go-res') { switchTab('passages'); $('resCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (act === 'add-pray-open') { openAddPray(); return; }
+
+    /* 2026-12-29 성경 책장 */
+    if (act === 'bible-view') {
+      S.bibleView = (t.getAttribute('data-v') === 'cards') ? 'cards' : 'shelf';
+      if (S.bibleView === 'shelf') { S.bibleBook = null; S.bibleCh = null; }
+      try { window.scrollTo(0, 0); } catch (e) {}
+      renderPassages();
+      return;
+    }
+    if (act === 'bible-ot') { toast('구약은 다음 차례에 채울 예정이야'); return; }
+    if (act === 'bible-book') {
+      var bnum = parseInt(t.getAttribute('data-num'), 10);
+      var bmeta = bibleIndexOf(bnum);
+      if (!bmeta || !bmeta.ready) { toast('구약은 다음 차례에 채울 예정이야'); return; }
+      S.bibleBook = bnum; S.bibleCh = null;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      renderPassages();
+      return;
+    }
+    if (act === 'bible-ch') {
+      S.bibleCh = parseInt(t.getAttribute('data-ch'), 10) || 1;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      renderPassages();
+      return;
+    }
+    if (act === 'bible-back') {
+      if (S.bibleCh) S.bibleCh = null; else S.bibleBook = null;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      renderPassages();
+      return;
+    }
+    if (act === 'bible-prev' || act === 'bible-next') {
+      var badj = bibleAdjacent(Number(S.bibleBook), Number(S.bibleCh), act === 'bible-next' ? 1 : -1);
+      if (!badj) return;
+      S.bibleBook = badj.num; S.bibleCh = badj.ch;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      renderPassages();
+      return;
+    }
+    if (act === 'bible-heart') { bibleToggleHeart(Number(S.bibleBook), Number(S.bibleCh), parseInt(t.getAttribute('data-v'), 10), t); return; }
+    if (act === 'bible-verse-speak') {
+      var bsv0 = t.closest ? t.closest('.bsv') : null;
+      var bsvEn = bsv0 ? bsv0.querySelector('.bsv-en') : null;
+      if (!bsvEn) return;
+      if (bsv0.classList.contains('hide-ko')) bsv0.classList.add('peek');
+      toggleTapAudio(bsvEn, 'bible', null, bsvEn.getAttribute('data-s') || bsvEn.textContent || '');
+      return;
+    }
+    if (act === 'bible-ch-listen') {
+      var bbook0 = BIBLE_BOOKS[Number(S.bibleBook)];
+      var bchs0 = bbook0 && bbook0.chapters ? bbook0.chapters[String(S.bibleCh)] : null;
+      if (!bchs0 || !bchs0.length) return;
+      var allEn0 = bchs0.map(function (x) { return String(x.en || '').replace(/\s+/g, ' ').trim(); }).join(' ');
+      toggleTapAudio(t, 'bible', null, allEn0);
+      return;
+    }
+    if (act === 'bible-read') {
+      var rnum0 = Number(S.bibleBook), rch0 = Number(S.bibleCh);
+      var rmeta0 = bibleIndexOf(rnum0); if (!rmeta0) return;
+      var rn0 = bibleMarkChapter(rnum0, rch0);
+      try { sfx('sparkle'); } catch (e) {}
+      toast('✓ ' + rmeta0.name_ko + ' ' + rch0 + '장 읽었어요 — ' + rn0 + '회');
+      renderBibleShelf();
+      return;
+    }
 
     /* book */
     if (act === 'book-filter') { S.bookFilter = t.getAttribute('data-f'); S.bookDelConfirmId = null; renderBookChips(); renderBook(); return; }
@@ -8965,7 +9601,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'enjoy-memo-edit') { S.enjEditId = t.getAttribute('data-id'); renderEnjoy(); return; }
     if (act === 'enjoy-memo-cancel') { S.enjEditId = null; renderEnjoy(); return; }
     if (act === 'enjoy-memo-save') { var mi = $('enjMemoInput'); if (mi) { enjoyMemoSet(t.getAttribute('data-id'), mi.value); S.enjEditId = null; renderEnjoy(); } return; }
-    if (act === 'enjoy-memo-add') { var mn = $('enjoyNewMemo'); var mt = mn ? mn.value : ''; if (!mt.trim()) { toast('누림 메모를 먼저 적어 주세요'); return; } enjoyMemoAdd(mt); S.enjoyMemoDraft = ''; renderEnjoy(); return; }
+    if (act === 'enjoy-memo-add') { var mn = $('enjoyNewMemo'); var mt = mn ? mn.value : ''; if (!mt.trim()) { toast('빛비춤 메모를 먼저 적어 주세요'); return; } enjoyMemoAdd(mt); S.enjoyMemoDraft = ''; renderEnjoy(); return; }
     if (act === 'open-passage') { openPassageById(t.getAttribute('data-id')); return; }
     if (act === 'open-prayer') { openPrayerById(t.getAttribute('data-id')); return; }
     if (act === 'open-enjoy-ref') { openEnjoyRef(t.getAttribute('data-id')); return; }
