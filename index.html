@@ -6259,7 +6259,10 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   function openPrayerById(id) {
     var p = prayById(id); if (!p) { toast('기도를 찾지 못했어요'); return; }
     S.prayFilter = 'all'; S.focusPrayId = id; S.prayLimit = 80;
-    switchTab('pray'); renderPrayChips(); renderPray();
+    S.praySearch = '';
+    var psi0 = $('praySearch'); if (psi0) psi0.value = '';
+    var psx0 = $('praySearchX'); if (psx0) psx0.hidden = true;
+    switchTab('pray');   // switchTab이 섞기·renderPrayChips·renderPray(포커스 맨 위로)까지 한다
   }
   function openEnjoyRef(itemId) {
     var it = null;
