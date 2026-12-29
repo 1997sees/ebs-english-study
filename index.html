@@ -3658,9 +3658,10 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     ssCancel();
     try { _speechGen++; } catch (e) {}
   }
-  /* 2026-12-29 — 카드(성경·말씀·기도·찬송)의 영어 문장을 누르면 그 카드의 Sulafat MP3를 바로 재생/정지한다.
-     kind 'passage' = passage_audio_urls.json[id], 'prayer' = prayer_audio_urls.json[id], 'bible' = 신약 정적 장(MP3 없음 → TTS).
-     MP3가 없는 카드(새 신약 장 등)일 때만 브라우저 TTS로 그 문장을 읽는다. 탭한 문장은 재생 동안 .speaking으로 강조. */
+  /* 2026-12-29 — 카드(성경·말씀·기도·찬송)의 영어 문장을 누르면 그 문장만 브라우저 TTS(speak)로 읽고, 재탭하면 정지한다.
+     카드 아래 '듣기' 버튼은 카드 전체 Sulafat MP3 그대로(playPassageAudio / playPrayerAudio / playBibleAudio).
+     성경 책장에서 Sulafat 절 타이밍이 있는 절(요한복음 21장)은 bible-verse-speak에서 그 절로 seek해 재생하고,
+     MP3가 없는 절·장만 여기로 와서 TTS로 읽는다. 탭한 문장은 재생 동안 .speaking으로 강조. */
   function stopTapAudio() {
     try { stopPassageAudio(); stopPrayerAudio(); stopBibleAudio(); } catch (e) {}
     stopPassageSpeak();
@@ -3673,18 +3674,6 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     try { ssCancel(); _speechGen++; } catch (e) {}
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (!clean) return;
-    if (kind === 'prayer' || kind === 'passage') {
-      var map = kind === 'prayer' ? PRAYER_AUDIO : PASSAGE_AUDIO;
-      var fail = kind === 'prayer' ? paFailUntil : psaFailUntil;
-      var url = id && map && map[id];
-      if (url && !(fail && fail[id] && Date.now() < fail[id]) && typeof Audio !== 'undefined') {
-        var endCb = function () { if (passSpeakEl === el) clearPassageSpeakMark(); };
-        var ok = kind === 'prayer'
-          ? playPrayerAudio(id, clean, { rate: S.listenRate, btn: null, onEnd: endCb })
-          : playPassageAudio(id, clean, { rate: S.listenRate, btn: null, onEnd: endCb });
-        if (ok) { passSpeakEl = el; try { el.classList.add('speaking'); } catch (e2) {} return; }
-      }
-    }
     var dur = speak(clean, { rate: S.listenRate, btn: el });
     if (!dur) return;
     passSpeakEl = el;
@@ -6930,7 +6919,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (S.focusPassId) { for (var fi = 0; fi < list.length; fi++) if (list[fi].id === S.focusPassId) { if (fi >= (S.passLimit || 60)) S.passLimit = fi + 10; break; } }
     var totalP = list.length, shownList = list.slice(0, S.passLimit || 60);
     var anyHidden = shownList.some(passKoHidden);
-    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 Sulafat 음성으로 바로 들려요</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
+    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 그 문장만 바로 들려요</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -7116,7 +7105,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (!list.length) { $('prayList').innerHTML = '<div class="card empty">' + (S.praySearch ? '검색 결과가 없어요.' : '이 분류의 문장이 없어요.') + '</div>'; S.focusPrayId = null; return; }
     if (S.focusPrayId) { for (var fi = 0; fi < list.length; fi++) if (list[fi].id === S.focusPrayId) { if (fi >= (S.prayLimit || 80)) S.prayLimit = fi + 10; break; } }
     var totalPray = list.length, shownPray = list.slice(0, S.prayLimit || 80);
-    var html = '<div class="tap-hint">' + ic('speaker') + '영어 문장을 누르면 Sulafat 음성으로 바로 들려요</div>' + shownPray.map(function (p) {
+    var html = '<div class="tap-hint">' + ic('speaker') + '영어 문장을 누르면 그 문장만 바로 들려요</div>' + shownPray.map(function (p) {
       var tl = TYPE_LABEL[p.type] || ['문장', ''];
       var sh = prayShown(p);
       var showEn = !!sh.en;
