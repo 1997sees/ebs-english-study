@@ -3795,7 +3795,6 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function playPrayerAudio(id, textFallback, opts) {
     opts = opts || {};
-    if (id) { try { markRead(id, 'auto'); } catch (e) {} }
     var url = id && PRAYER_AUDIO && PRAYER_AUDIO[id];
     if (!url) { var d0 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d0); return false; }
     if (paFailUntil[id] && Date.now() < paFailUntil[id]) { var d1 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d1); return false; }
@@ -3882,7 +3881,6 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function playPassageAudio(id, textFallback, opts) {
     opts = opts || {};
-    if (id) { try { markRead(id, 'auto'); } catch (e) {} }
     var url = id && PASSAGE_AUDIO && PASSAGE_AUDIO[id];
     if (!url) { var d0 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d0); return false; }
     if (psaFailUntil[id] && Date.now() < psaFailUntil[id]) { var d1 = speak(textFallback, opts); if (opts.btn) pulseSpk(opts.btn, d1); return false; }
