@@ -3855,9 +3855,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     try { stopPassageAudio(); stopPrayerAudio(); stopBibleAudio(); } catch (e) {}
     stopPassageSpeak();
   }
-  function toggleTapAudio(el, kind, id, text) {
-    if (!el) return;
-    if (passSpeakEl === el) { stopTapAudio(); return; }   // 재생 중인 같은 문장을 다시 탭 → 정지
+  function speakTapOnly(el, text) {
     clearPassageSpeakMark();
     try { stopPassageAudio(); stopPrayerAudio(); stopWordAudio(); stopGpAudio(); stopConvAudio(); stopBibleAudio(); } catch (e) {}
     try { ssCancel(); _speechGen++; } catch (e) {}
@@ -3867,6 +3865,21 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (!dur) return;
     passSpeakEl = el;
     passSpeakTimer = setTimeout(function () { if (passSpeakEl === el) { passSpeakEl = null; passSpeakTimer = null; } }, Math.max(900, dur) + 1500);
+  }
+  function toggleTapAudio(el, kind, id, text) {
+    if (!el) return;
+    if (passSpeakEl === el) { stopTapAudio(); return; }   // 재생 중인 같은 문장을 다시 탭 → 정지
+    if (kind === 'prayer' && id) {
+      // 2026-12-30 — 기도·신언·찬송 카드 문장 탭: 문장별 Sulafat MP3 타이밍이 있으면 그 문장 구간만 재생(1문장 카드는 [0, duration] = 전체 재생).
+      // 같은 문장을 다시 탭하면 정지하고, 타이밍이 없는 카드(직접 추가 등)만 아래 브라우저 TTS로 간다.
+      var pidx = parseInt(el.getAttribute && el.getAttribute('data-i'), 10);
+      if (isNaN(pidx)) pidx = 0;
+      if (prayerSentTiming(id, pidx)) {
+        if (pstPrayEl && pstPrayKey === id + '#' + pidx) { stopPrayerSentAudio(); return; }
+        if (playPrayerSentAudio(id, pidx, el)) return;
+      }
+    }
+    speakTapOnly(el, text);
   }
 
   /* ── 단어 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/words/*.mp3, 1,201개(1·2순위) ──
@@ -3973,6 +3986,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function stopPrayerAudio() {
     try { clearTimeout(paTimeout); } catch (e) {}
+    try { stopPrayerSentAudio(); } catch (e) {}
     try {
       if (paEl) {
         paEl.onplaying = null; paEl.onended = null; paEl.onerror = null;
@@ -4036,6 +4050,120 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       var p = el.play();
       if (p && p.catch) p.catch(function (err) { fallback(!(err && err.name === 'NotAllowedError')); });
     } catch (e) { fallback(true); }
+    return true;
+  }
+  /* ───────── 2026-12-30 — 기도·신언·찬송 카드(1,123장) 문장별 Sulafat MP3 타이밍 ─────────
+     prayer_sent_timings.json = { "pr27": [[0,2.81],[3.11,5.21]], ... } — 카드의 .pen-s 순서(data-i)와 1:1.
+     문장이 1개뿐인 카드는 [0, duration]이라 누르면 그 카드의 MP3 전체가 그대로 재생된다.
+     타이밍이 있는 카드의 영어 문장을 누르면 ./audio/prayers/{id}.mp3를 그 문장의 [start,end]로 seek해 재생하고 end에서 정지한다(브라우저 TTS 없음).
+     타이밍이 없는 카드(직접 추가)·로드 전·실패는 기존 브라우저 TTS(toggleTapAudio → speakTapOnly)로 폴백한다. */
+  var PRAYER_SENT_TIMINGS = {}, PRAYER_SENT_TIMINGS_TRIED = false;
+  var pstPrayEl = null, pstPraySeq = 0, pstPrayTimer = null, pstPrayStopAt = 0, pstPrayKey = '';
+  function loadPrayerSentTimings() {
+    if (PRAYER_SENT_TIMINGS_TRIED) return;
+    PRAYER_SENT_TIMINGS_TRIED = true;
+    try {
+      fetch('./prayer_sent_timings.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) { if (m && typeof m === 'object') PRAYER_SENT_TIMINGS = m; })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function prayerSentTiming(id, idx) {
+    var arr = id && PRAYER_SENT_TIMINGS && PRAYER_SENT_TIMINGS[id];
+    if (!arr || !arr.length) return null;
+    var t = arr[idx];
+    if (!t || t.length < 2) return null;
+    var s = Number(t[0]), e = Number(t[1]);
+    if (!(e > s) || !isFinite(s) || !isFinite(e)) return null;
+    return [s, e];
+  }
+  function clearPrayerSentMark() {
+    try {
+      var els = document.querySelectorAll('#prayList .pen-s.speaking');
+      for (var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
+    } catch (e) {}
+  }
+  function stopPrayerSentAudio() {
+    try { if (pstPrayTimer) { clearInterval(pstPrayTimer); pstPrayTimer = null; } } catch (e) {}
+    pstPraySeq++; pstPrayStopAt = 0; pstPrayKey = '';
+    try {
+      if (pstPrayEl) {
+        pstPrayEl.onplaying = null; pstPrayEl.onended = null; pstPrayEl.onerror = null; pstPrayEl.onloadedmetadata = null;
+        pstPrayEl.pause();
+        try { pstPrayEl.currentTime = 0; } catch (e) {}
+        pstPrayEl = null;
+      }
+    } catch (e) {}
+    clearPrayerSentMark();
+  }
+  function playPrayerSentAudio(id, idx, el) {
+    var tm = prayerSentTiming(id, idx);
+    if (!tm) return false;
+    var url = id && PRAYER_AUDIO && PRAYER_AUDIO[id];
+    if (!url || typeof Audio === 'undefined') return false;
+    if (paFailUntil[id] && Date.now() < paFailUntil[id]) return false;
+    var start = tm[0], stopAt = tm[1];
+    stopPrayerAudio();   // 카드 전체 듣기·이전 문장 타이밍을 멈춘다 (stopPrayerAudio → stopPrayerSentAudio)
+    try { stopWordAudio(); stopConvAudio(); stopPassageAudio(); stopGpAudio(); stopBibleAudio(); } catch (e) {}
+    try { ssCancel(); _speechGen++; } catch (e) {}
+    clearPassageSpeakMark();
+    var seq = ++pstPraySeq;
+    var aEl = new Audio();
+    try { aEl.preservesPitch = true; aEl.mozPreservesPitch = true; aEl.webkitPreservesPitch = true; } catch (e) {}
+    pstPrayEl = aEl; pstPrayStopAt = stopAt; pstPrayKey = id + '#' + idx;
+    var rate = S.listenRate || 0.95;
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      try { if (pstPrayTimer) { clearInterval(pstPrayTimer); pstPrayTimer = null; } } catch (e) {}
+      try {
+        aEl.onplaying = aEl.onended = aEl.onerror = aEl.onloadedmetadata = null;
+        aEl.pause();
+        try { aEl.currentTime = 0; } catch (e) {}
+      } catch (e) {}
+      if (pstPrayEl === aEl) { pstPrayEl = null; pstPrayStopAt = 0; pstPrayKey = ''; clearPrayerSentMark(); }
+    }
+    function tick() {
+      if (done || seq !== pstPraySeq || pstPrayEl !== aEl) return;
+      var t = 0; try { t = aEl.currentTime || 0; } catch (e) { return; }
+      if (t >= stopAt - 0.03) finish();   // 이 문장 끝에서 정지 — 다음 문장은 재생하지 않는다
+    }
+    aEl.onloadedmetadata = function () {
+      if (seq !== pstPraySeq || done) return;
+      try { if (Math.abs((aEl.currentTime || 0) - start) > 0.15) aEl.currentTime = start; } catch (e) {}
+    };
+    aEl.onplaying = function () {
+      if (seq !== pstPraySeq || done) return;
+      try { aEl.playbackRate = rate; } catch (e) {}
+      try { aEl.preservesPitch = true; aEl.mozPreservesPitch = true; aEl.webkitPreservesPitch = true; } catch (e) {}
+      if (el && el.classList) el.classList.add('speaking');
+    };
+    aEl.onended = function () { if (seq === pstPraySeq) finish(); };
+    aEl.onerror = function () {
+      if (seq !== pstPraySeq || done) return;
+      finish();
+      try { paFailUntil[id] = Date.now() + 300000; } catch (e) {}   // 5분간 이 카드는 TTS로
+      // MP3 재생 실패 → 그 문장만 기존 브라우저 TTS로 읽어 준다
+      try { speakTapOnly(el, (el && el.getAttribute && el.getAttribute('data-s')) || ''); } catch (e) {}
+    };
+    try {
+      aEl.preload = 'auto';
+      aEl.src = url;
+      try { aEl.playbackRate = rate; } catch (e) {}
+      try { aEl.currentTime = start; } catch (e) {}
+      pstPrayTimer = setInterval(tick, 50);
+      var p = aEl.play();
+      if (p && p.catch) p.catch(function (err) {
+        if (seq !== pstPraySeq || done) return;
+        var blocked = !!(err && err.name === 'NotAllowedError');
+        finish();
+        if (!blocked) {
+          try { paFailUntil[id] = Date.now() + 300000; } catch (e) {}
+          try { speakTapOnly(el, (el && el.getAttribute && el.getAttribute('data-s')) || ''); } catch (e) {}
+        }
+      });
+    } catch (e) { finish(); return false; }
     return true;
   }
   /* ── 말씀 AI 음성(Sulafat) MP3 — GitHub Pages 같은 출처 ./audio/passages/{id}.mp3, 753개(성경 155 + 사역 말씀 598; 2026-12-26 ms_c300~ms_c343 44개 추가) ──
@@ -4713,6 +4841,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     loadPrayerAudioMap();
     loadPassageAudioMap();
     loadPassageSentTimings();
+    loadPrayerSentTimings();
     loadGpAudioMap();
     loadConvAudioMap();
     loadBibleAudioMap();
@@ -7496,16 +7625,17 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
         enBody = '<div class="phex">' + blankHtml(enRaw, p.key_phrases, p.id) + '</div>';
         if (koRaw) koBody = showKo ? '<div class="pko2">' + esc(koRaw) + '</div>' : koHideBox;
       } else if (ppairs && ppairs.length > 1) {
+        var penIx = -1;
         enBody = '<div class="pairlist pray-pairs">' + ppairs.map(function (pr) {
           var hid = !showKo;
           return '<div class="pair' + (hid ? ' hide-ko' : '') + '"' + (hid ? ' data-act="pray-ko-peek"' : '') + '>' +
-            (pr.en ? '<p class="pen-s pray-en" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-s="' + esc(pr.en) + '">' + esc(pr.en) + '</p>' : '') +
+            (pr.en ? (function () { penIx++; return '<p class="pen-s pray-en" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-i="' + penIx + '" data-s="' + esc(pr.en) + '">' + esc(pr.en) + '</p>'; })() : '') +
             (pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '') +
             '</div>';
         }).join('') + '</div>';
       } else {
         // 한 문장 — 통짜로 보여 주되 영어 문장을 누르면 이 카드의 Sulafat MP3가 재생된다
-        enBody = '<p class="pen-s pray-en pray-en-single" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-s="' + esc(String(enRaw).replace(/\s*\/\s*/g, ' ')) + '">' + fmtLines(enRaw) + '</p>';
+        enBody = '<p class="pen-s pray-en pray-en-single" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-i="0" data-s="' + esc(String(enRaw).replace(/\s*\/\s*/g, ' ')) + '">' + fmtLines(enRaw) + '</p>';
         if (koRaw) koBody = showKo ? '<div class="pko2">' + esc(koRaw) + '</div>' : koHideBox;
       }
       var enjOn = enjoyIsSaved(p.id);
