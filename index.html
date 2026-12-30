@@ -4254,7 +4254,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     } catch (e) { fallback(true); }
     return true;
   }
-  /* ───────── 2026-12-29 — 말씀 카드 문장별 Sulafat MP3 타이밍 (새 단행본 79장: 눈물 34 · 주님과의 시간 23 · 유일한 생각과 유일한 행함 22) ─────────
+  /* ───────── 2026-12-30 — 말씀 카드 전체(3,736장) 문장별 Sulafat MP3 타이밍 (12-29 새 단행본 79장: 눈물·주님과의 시간·유일한 생각과 유일한 행함 + 12-30 나머지 3,657장: 사역 말씀·HWMR·추수감사절·훈련집회·성경 구절·FTT 등) ─────────
      passage_sent_timings.json = { "ms_c523": [[0,8.15],[8.36,11.95],...], ... } — 카드의 .pen-s 순서(data-i)와 1:1.
      타이밍이 있는 카드의 영어 문장을 누르면 ./audio/passages/{id}.mp3를 그 문장의 [start,end]로 seek해 재생하고 end에서 정지한다(브라우저 TTS 없음).
      타이밍이 없는 카드·로드 전·실패는 기존 toggleTapAudio(브라우저 TTS)로 폴백한다. */
@@ -7363,7 +7363,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (S.focusPassId) { for (var fi = 0; fi < list.length; fi++) if (list[fi].id === S.focusPassId) { if (fi >= (S.passLimit || 60)) S.passLimit = fi + 10; break; } }
     var totalP = list.length, shownList = list.slice(0, S.passLimit || 60);
     var anyHidden = shownList.some(passKoHidden);
-    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 그 문장만 바로 들려요 (새 단행본 79장은 Sulafat 음성, 나머지는 기기 음성)</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
+    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 그 문장만 바로 들려요 (Sulafat 음성)</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -10731,7 +10731,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       var pid0 = pcard0 ? String(pcard0.id || '').replace(/^pass-/, '') : (t.getAttribute('data-pid') || '');
       var sidx0 = parseInt(t.getAttribute('data-i'), 10);
       if (!isNaN(sidx0) && pid0 && passageSentTiming(pid0, sidx0)) {
-        // 새 단행본 79장 — 그 문장 구간으로 Sulafat MP3를 seek해 재생, 끝에서 정지. 재탭하면 정지.
+        // 말씀 카드 전체 — 그 문장 구간으로 Sulafat MP3를 seek해 재생, 끝에서 정지. 재탭하면 정지.
         if (pstEl && pstKey === pid0 + '#' + sidx0) { stopPassageSentAudio(); return; }
         if (playPassageSentAudio(pid0, sidx0, t)) return;
       }
