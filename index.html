@@ -2897,8 +2897,9 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 .bs-book.has-read::after{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:#EA827E;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
 .bs-ledge{height:9px;margin:0 -2px 13px;border-radius:999px;background:linear-gradient(180deg,#F6DFDC 0%,#FBEBE9 48%,#FFFFFF 100%);box-shadow:0 6px 10px -2px rgba(234,130,126,.24), inset 0 1px 0 rgba(255,255,255,.95)}
 .bs-sect-ot .bs-ledge{background:linear-gradient(180deg,#F9E7E5 0%,#FDF2F1 52%,#FFFFFF 100%);box-shadow:0 5px 10px -2px rgba(234,130,126,.16)}
-/* 구약은 아직 준비 중 — 크기·팔레트는 그대로 두고 살짝 여리게 */
+/* 구약은 아직 준비 중 — 크기·팔레트는 그대로 두고 살짝 여리게 (본문이 수록된 권은 또렷하게) */
 .bs-sect-ot .bs-book{opacity:.78}
+.bs-sect-ot .bs-book.bs-ready{opacity:1}
 
 /* ── 성경 탭 맨 위 · 오늘의 성경 말씀 카드 ── */
 .bstoday{background:linear-gradient(135deg,#FFF8F7 0%,#FDEBEA 100%);border:1px solid rgba(234,130,126,.2);border-radius:22px;padding:13px 15px 12px;margin:0 0 14px;box-shadow:0 8px 22px rgba(234,130,126,.10)}
@@ -6997,10 +6998,11 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 
   function bibleSpineHtml(b, idx, isNt) {
     var col = isNt ? BIBLE_NT_COLOR[idx % BIBLE_NT_COLOR.length] : BIBLE_OT_COLOR[idx % BIBLE_OT_COLOR.length];
-    var started = isNt && bibleBookStarted(b.num);
-    var attr = isNt ? ' data-act="bible-book" data-num="' + b.num + '"' : ' data-act="bible-ot"';
-    var aria = b.name_ko + ' · ' + b.chapters + '장' + (isNt ? (started ? ' · 읽는 중' : ' · 신약') : ' · 다음 차례');
-    return '<button class="bs-book ' + (isNt ? 'bs-nt' : 'bs-ot') + (started ? ' has-read' : '') + '"' + attr + ' style="--bc:' + col + '" aria-label="' + esc(aria) + '">' +
+    var ready = !!b.ready;
+    var started = ready && bibleBookStarted(b.num);
+    var attr = ready ? ' data-act="bible-book" data-num="' + b.num + '"' : ' data-act="bible-ot"';
+    var aria = b.name_ko + ' · ' + b.chapters + '장' + (isNt ? (started ? ' · 읽는 중' : ' · 신약') : (ready ? (started ? ' · 읽는 중' : ' · 구약') : ' · 다음 차례'));
+    return '<button class="bs-book ' + (isNt ? 'bs-nt' : 'bs-ot') + ((!isNt && ready) ? ' bs-ready' : '') + (started ? ' has-read' : '') + '"' + attr + ' style="--bc:' + col + '" aria-label="' + esc(aria) + '">' +
       '<span class="bs-name">' + esc(b.spine) + '</span><span class="bs-ch">' + b.chapters + '</span></button>';
   }
   function bibleRowsHtml(list, per, isNt) {
@@ -7039,15 +7041,16 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function renderBibleShelfRoot(box) {
     var ot = BIBLE_INDEX.ot || [], nt = BIBLE_INDEX.nt || [];
+    var otReady = ot.filter(function (b) { return !!b.ready; }).length;
     var readN = bibleTotalReadChapters();
     var h = bibleTodayCardHtml();
     h += '<div class="bs-hero">' +
       '<div class="bs-hero-ic">' + ic('book') + '</div>' +
-      '<div class="bs-hero-txt"><b>성경 책장</b><span>구약 39권 · 신약 27권 · 영·한 대조</span></div>' +
+      '<div class="bs-hero-txt"><b>성경 책장</b><span>구약 ' + (otReady ? otReady + '권' : '39권') + ' · 신약 ' + nt.length + '권 · 영·한 대조</span></div>' +
       '<span class="bs-hero-pill">읽은 장 <b>' + readN + '</b></span>' +
       '</div>';
     h += '<section class="bs-sect bs-sect-ot">' +
-      '<div class="bs-sect-h"><h2>구약 <small>39권</small></h2><span class="bs-note">다음 차례에 채울 예정이야</span></div>' +
+      '<div class="bs-sect-h"><h2>구약 <small>39권</small></h2><span class="bs-note">' + (otReady ? '수록 ' + otReady + '권 · 책을 눌러 장을 골라요' : '다음 차례에 채울 예정이야') + '</span></div>' +
       bibleRowsHtml(ot, 9, false) + '</section>';
     h += '<section class="bs-sect bs-sect-nt">' +
       '<div class="bs-sect-h"><h2>신약 <small>27권</small></h2><span class="bs-note">책을 눌러 장을 골라요</span></div>' +
@@ -7075,16 +7078,17 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function bibleAdjacent(num, ch, dir) {
     if (!BIBLE_INDEX) return null;
-    var nt = BIBLE_INDEX.nt || [], idx = -1;
-    for (var i = 0; i < nt.length; i++) if (Number(nt[i].num) === Number(num)) { idx = i; break; }
+    var all = (BIBLE_INDEX.ot || []).concat(BIBLE_INDEX.nt || []).filter(function (b) { return !!b.ready; });
+    var idx = -1;
+    for (var i = 0; i < all.length; i++) if (Number(all[i].num) === Number(num)) { idx = i; break; }
     if (idx < 0) return null;
     if (dir > 0) {
-      if (ch < nt[idx].chapters) return { num: nt[idx].num, ch: ch + 1 };
-      if (idx < nt.length - 1) return { num: nt[idx + 1].num, ch: 1 };
+      if (ch < all[idx].chapters) return { num: all[idx].num, ch: ch + 1 };
+      if (idx < all.length - 1) return { num: all[idx + 1].num, ch: 1 };
       return null;
     }
-    if (ch > 1) return { num: nt[idx].num, ch: ch - 1 };
-    if (idx > 0) return { num: nt[idx - 1].num, ch: nt[idx - 1].chapters };
+    if (ch > 1) return { num: all[idx].num, ch: ch - 1 };
+    if (idx > 0) return { num: all[idx - 1].num, ch: all[idx - 1].chapters };
     return null;
   }
   function renderBibleReader(box) {
