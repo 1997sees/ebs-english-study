@@ -3168,6 +3168,171 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
 .pass-prophesy{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:38px;margin-top:9px;border-radius:13px;background:#FCEAEA;color:#DE716D;font-family:var(--font-ko);font-size:12.5px;font-weight:800;letter-spacing:-.2px}
 .pass-prophesy .ic{width:14px;height:14px}
 .pass-prophesy:active{transform:scale(.985);background:#F9DEDE}
+
+/* ════════════════════════════════════════════════════════════════
+   2027-01-01 — 코랄·블러쉬 홈(4×2 아이콘 · 오늘의 해야 할 것들 · 최근 본 말씀) · 내 서재 · 아이패드 2단 분할
+   ════════════════════════════════════════════════════════════════ */
+body.on-home #homeGreet{display:none}
+.home-ipad{display:block}
+.home-side{display:flex;flex-direction:column}
+.home-main{display:none}
+.home-greet{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}
+.home-greet .hg-sheep{width:56px;height:56px;flex:0 0 56px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(234,130,126,.22))}
+.home-greet .hg-t{min-width:0;display:flex;flex-direction:column;gap:1px}
+.home-greet b{font-family:var(--font-ko);font-size:19px;font-weight:800;letter-spacing:-.55px;color:#2F2727;line-height:1.25;white-space:nowrap}
+.home-greet small{font-size:11.5px;font-weight:600;color:#B08A8A;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── 홈: 4×2 아이콘 박스 ── */
+.home-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.home-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:86px;padding:13px 4px 11px;border-radius:20px;background:#FBE9E7;border:1px solid rgba(234,130,126,.10);box-shadow:0 4px 12px -6px rgba(234,130,126,.22);transition:transform .08s,background .15s}
+.home-tile:active{transform:scale(.96);background:#F8DFDD}
+.home-tile .ic{width:29px;height:29px;stroke-width:1.65;color:#C97771}
+.home-tile-lbl{font-family:var(--font-ko);font-size:13.5px;font-weight:700;letter-spacing:-.35px;color:#4A3A3A;line-height:1.1;white-space:nowrap}
+
+/* ── 홈: 오늘의 해야 할 것들 ── */
+.home-today{background:#fff;border:1px solid rgba(234,130,126,.13);border-radius:24px;padding:15px 15px 12px;box-shadow:0 10px 26px rgba(234,130,126,.10),0 1px 2px rgba(234,130,126,.05);margin:0 0 14px}
+.home-today.all-done{background:linear-gradient(135deg,#FFF8F7 0%,#FCEAEA 100%);border-color:rgba(234,130,126,.34)}
+.ht-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.ht-title{font-family:var(--font-ko);font-size:17px;font-weight:800;letter-spacing:-.45px;color:#2F2727;white-space:nowrap}
+.ht-presets{display:flex;align-items:center;background:#FCEAEA;border-radius:999px;padding:3px;flex:0 0 auto}
+.ht-preset{height:26px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:700;color:#A98C8C;letter-spacing:-.2px;white-space:nowrap}
+.ht-preset.on{background:#EA827E;color:#fff;font-weight:800;box-shadow:0 3px 8px -3px rgba(234,130,126,.55)}
+.ht-progrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 6px}
+.ht-proglbl{font-size:12px;font-weight:700;color:#A98C8C;white-space:nowrap}
+.ht-proglbl b{font-family:var(--font-en);font-weight:800;color:#DE716D;font-size:13px}
+.ht-sum{font-size:11.5px;font-weight:600;color:#A98C8C;white-space:nowrap}
+.ht-done{font-family:var(--font-ko);font-size:12.5px;font-weight:800;color:#DE716D;white-space:nowrap}
+.ht-bar{height:8px;border-radius:99px;background:#F8DEDD;overflow:hidden;margin:0 0 11px}
+.ht-bar i{display:block;height:100%;min-width:0;border-radius:99px;background:linear-gradient(90deg,#EA827E,#F39C98);transition:width .3s}
+.ht-rows{display:flex;flex-direction:column;gap:7px}
+.ht-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:15px;background:#FFF8F7;border:1px solid rgba(234,130,126,.13);box-shadow:0 2px 8px -4px rgba(234,130,126,.18);transition:transform .08s}
+.ht-row:active{transform:scale(.99);background:#FDF1F0}
+.ht-chk{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.6px solid rgba(234,130,126,.42);background:#fff;display:grid;place-items:center;color:#fff}
+.ht-chk .ic{width:11px;height:11px;stroke-width:2.6}
+.ht-row.done .ht-chk{background:#EA827E;border-color:#EA827E}
+.ht-lbl{flex:1;min-width:0;font-family:var(--font-ko);font-size:14.5px;font-weight:700;color:#2F2727;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht-row.done .ht-lbl{color:#B47674}
+.ht-meta{font-family:var(--font-en);font-size:11.5px;font-weight:600;color:#A98C8C;white-space:nowrap;letter-spacing:-.1px}
+.ht-meta b{font-weight:800;color:#6E5B5B}
+.ht-row.done .ht-meta b{color:#DE716D}
+.ht-arrow{flex:0 0 16px;width:16px;height:16px;display:grid;place-items:center;color:#D9B8B8}
+.ht-arrow .ic{width:14px;height:14px}
+.ht-foot{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* ── 홈: 최근 본 말씀 (폰) ── */
+.home-recent{margin:0 0 2px}
+.home-sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 3px 9px}
+.home-sec-h h2{font-family:var(--font-ko);font-size:17px;font-weight:800;letter-spacing:-.4px;color:#2F2727}
+.sec-more{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#A98C8C;white-space:nowrap}
+.sec-more .ic{width:12px;height:12px}
+.rc-row{display:flex;gap:10px;overflow-x:auto;padding:1px 1px 8px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rc-row::-webkit-scrollbar{display:none}
+.rc-card{flex:0 0 auto;width:116px;aspect-ratio:3/4.1;scroll-snap-align:start;border-radius:9px 15px 15px 9px;position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:13px 10px 10px 15px;background:linear-gradient(155deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 46%),var(--bc,#F2C6B8);color:var(--bci,#5A3A32);box-shadow:0 8px 18px -8px rgba(120,70,60,.35), inset -2px 0 0 rgba(120,70,60,.08);border:1px solid rgba(120,70,60,.10)}
+.rc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(120,70,60,.20),rgba(120,70,60,0));pointer-events:none}
+.rc-card::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.35);border-radius:6px 11px 11px 6px;pointer-events:none}
+.rc-ttl{font-family:var(--font-ko);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;position:relative;z-index:1;word-break:keep-all}
+.rc-src{font-size:9.5px;font-weight:700;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1;letter-spacing:-.1px;max-width:100%}
+.rc-lib{background:linear-gradient(160deg,#F6CDB7 0%,#EFA58F 100%);color:#6B3A2E;justify-content:flex-end;padding:12px 10px 0 15px}
+.rc-books{display:flex;align-items:flex-end;gap:3px;height:50px;margin:4px 0 auto 2px;border-bottom:4px solid #C88E72;border-radius:2px}
+.rc-books i{display:block;border-radius:2px 2px 0 0;box-shadow:inset -2px 0 0 rgba(0,0,0,.10)}
+.rc-books i:nth-child(1){width:13px;height:34px;background:#E7B93F}
+.rc-books i:nth-child(2){width:15px;height:44px;background:#4E7A73}
+.rc-books i:nth-child(3){width:12px;height:29px;background:#C9553F}
+.rc-lib-lbl{display:block;margin:8px -10px 0 -15px;padding:8px 10px 9px 15px;background:#EA827E;color:#fff;font-family:var(--font-ko);font-size:12px;font-weight:800;text-align:left}
+
+/* ── 내 서재 (아이패드 홈 오른쪽 · 폰에서는 모달) ── */
+.lib-search-wrap{position:relative;margin:0 0 12px}
+.lib-search-wrap .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#C9847F;pointer-events:none}
+.lib-search{width:100%;height:42px;border-radius:999px;border:1px solid rgba(234,130,126,.16);background:#FBEDEC;padding:0 16px 0 40px;font-family:var(--font-ui);font-size:13.5px;font-weight:600;color:#3A2C2C;outline:none;-webkit-appearance:none;appearance:none}
+.lib-search::placeholder{color:#C39B98;font-weight:500}
+.lib-search:focus{background:#fff;box-shadow:0 0 0 2px rgba(234,130,126,.3);border-color:transparent}
+.lib-count{font-size:11.5px;font-weight:700;color:#B08A8A;margin:0 3px 10px;min-height:16px}
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;padding-bottom:8px}
+.lib-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;aspect-ratio:3/4.15;padding:12px 8px 10px 11px;border-radius:7px 12px 12px 7px;text-align:center;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 44%),var(--bc,#F2C6B8);color:var(--bci,#5A3A32);border:1px solid rgba(110,60,50,.12);box-shadow:0 10px 22px -14px rgba(120,60,50,.45), 0 2px 4px rgba(120,60,50,.08);transition:transform .1s, box-shadow .15s}
+.lib-card:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(120,60,50,.5)}
+.lib-card:active{transform:scale(.98)}
+.lib-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(110,60,50,.22),rgba(110,60,50,.02));pointer-events:none}
+.lib-card::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.34);border-radius:5px 9px 9px 5px;pointer-events:none}
+.lib-card .lc-top{font-family:var(--font-en);font-size:7.5px;font-weight:700;letter-spacing:1.1px;opacity:.62;text-transform:uppercase;position:relative;z-index:1;white-space:nowrap}
+.lib-card .lc-mid{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:1;padding:0 2px;min-width:0}
+.lib-card .lc-ttl{font-family:var(--font-ko);font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lib-card .lc-en{font-family:var(--font-en);font-size:9px;font-weight:600;opacity:.78;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-card .lc-snip{font-family:var(--font-en);font-size:9px;font-weight:500;opacity:.8;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.lib-card .lc-bot{font-family:var(--font-ko);font-size:9px;font-weight:700;opacity:.72;letter-spacing:-.1px;position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lib-empty{grid-column:1/-1;text-align:center;padding:34px 10px;color:#B08A8A;font-size:13px;font-weight:600}
+
+/* ── 하단 탭바: 활성 탭 코랄 채움 ── */
+#tabbar .tabbtn.on{background:#EA827E;color:#fff;font-weight:800;box-shadow:0 6px 14px -6px rgba(234,130,126,.6)}
+
+@media (min-width:900px){
+  main{max-width:none;padding:12px 28px 120px}
+  .top-in{max-width:none;padding:0 4px}
+  #tab-pray,#tab-grammar,#tab-book,#tab-enjoy,#tab-stats{max-width:940px;margin-left:auto;margin-right:auto}
+  #tabbar{max-width:470px}
+  .home-ipad{display:grid;grid-template-columns:minmax(350px,35%) minmax(0,1fr);gap:24px;align-items:start;max-width:1520px;margin:0 auto}
+  .home-side{position:sticky;top:64px;max-height:calc(100vh - 88px);overflow-y:auto;padding:2px 6px 18px 2px;scrollbar-width:thin}
+  .home-side .home-greet .hg-sheep{width:46px;height:46px;flex-basis:46px}
+  .home-side .home-greet b{font-size:18px}
+  .home-side .home-tiles{gap:11px;margin-bottom:16px}
+  .home-side .home-tile{min-height:96px;border-radius:22px}
+  .home-side .home-tile .ic{width:32px;height:32px}
+  .home-side .home-tile-lbl{font-size:14px}
+  .home-main{display:block;min-width:0}
+  .home-only-phone{display:none!important}
+  .lib-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 12px}
+  .lib-title{font-family:var(--font-ko);font-size:25px;font-weight:800;letter-spacing:-.7px;color:#2F2727;line-height:1.15}
+  .lib-sub{font-size:12px;font-weight:600;color:#B08A8A;white-space:nowrap}
+  .lib-search{height:44px}
+  .lib-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}
+  .lib-card{padding:15px 12px 12px 14px;border-radius:8px 13px 13px 8px}
+  .lib-card::before{width:8px}
+  .lib-card::after{inset:6px}
+  .lib-card .lc-top{font-size:8.5px;letter-spacing:1.3px}
+  .lib-card .lc-ttl{font-size:15.5px;line-height:1.25}
+  .lib-card .lc-en{font-size:10.5px}
+  .lib-card .lc-snip{font-size:10.5px}
+  .lib-card .lc-bot{font-size:10px}
+
+  /* ── 성경 탭: 접이식 사이드바 + 영·한 나란히 2단 ── */
+  .bible-ipad{display:grid;grid-template-columns:272px 0 minmax(0,1fr);align-items:start;position:relative;margin-top:2px}
+  .bible-ipad.collapsed{grid-template-columns:0 0 minmax(0,1fr)}
+  .bible-side{grid-column:1;position:sticky;top:64px;align-self:start;max-height:calc(100vh - 88px);overflow-y:auto;padding:2px 12px 16px 2px;scrollbar-width:thin}
+  .bible-ipad.collapsed .bible-side{visibility:hidden;padding:0;overflow:hidden;max-height:0}
+  .bis-group{margin-bottom:16px}
+  .bis-h{font-family:var(--font-ko);font-size:13px;font-weight:800;color:#2F2727;letter-spacing:-.2px;margin:0 2px 8px}
+  .bis-pills{display:flex;flex-wrap:wrap;gap:6px}
+  .bis-pill{height:32px;min-width:44px;padding:0 9px;border-radius:999px;background:#fff;border:1px solid rgba(234,130,126,.18);box-shadow:0 3px 8px -4px rgba(234,130,126,.18);font-family:var(--font-ko);font-size:12.5px;font-weight:700;color:#7A6060;letter-spacing:-.2px;white-space:nowrap}
+  .bis-pill:active{transform:scale(.96)}
+  .bis-pill:disabled{opacity:.38;box-shadow:none;border-color:rgba(234,130,126,.10)}
+  .bis-pill.cur{background:#EA827E;border-color:#EA827E;color:#fff;box-shadow:0 5px 12px -5px rgba(234,130,126,.65)}
+  .bis-togglecol{grid-column:2;position:relative;width:0;align-self:stretch;z-index:6}
+  .bis-toggle{position:sticky;top:calc(50vh - 18px);transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid rgba(234,130,126,.26);box-shadow:0 6px 16px rgba(234,130,126,.28);color:#DE716D;display:grid;place-items:center}
+  .bis-toggle .ic{width:14px;height:14px}
+  .bis-toggle:active{transform:translateX(-50%) scale(.94)}
+  .bible-main{grid-column:3;min-width:0;padding-left:16px}
+  .bible-ipad.collapsed .bible-main{padding-left:20px}
+  .bible-seg{max-width:560px}
+  .bible-main .bs-chgrid{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .bible-main .bsv{padding:12px 14px 11px 12px}
+  .bible-main .bsv-row{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 30px;column-gap:22px;align-items:start}
+  .bible-main .bsv-n{grid-column:1;grid-row:1}
+  .bible-main .bsv-body{display:contents}
+  .bible-main .bsv-body .bsv-en{grid-column:2;grid-row:1;margin:0;padding:0 4px 0 0;font-size:16.5px;line-height:1.55;color:#2F2727}
+  .bible-main .bsv-body .bsv-en.speaking{margin:0;padding:4px 34px 4px 8px}
+  .bible-main .bsv-ko{grid-column:3;grid-row:1;display:block;position:relative;padding-left:32px;margin:0;font-size:14px;line-height:1.62;color:#5A4A4A}
+  .bible-main .bsv-ko::before{content:attr(data-v);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:999px;background:#FCEAEA;color:#DE716D;font-family:var(--font-en);font-size:10.5px;font-weight:800;display:grid;place-items:center}
+  .bible-main .bsv-act{grid-column:4;grid-row:1}
+
+  /* ── 말씀 탭: 영·한 나란히 2단 ── */
+  #passList .pairlist{gap:0}
+  #passList .passage .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start;padding:8px 0 9px}
+  #passList .passage .pair .pko-s{font-size:14.5px;line-height:1.62;padding-top:6px;color:#5A4A4A}
+
+  .bs-book.bs-ot,.bs-book.bs-nt{height:94px}
+}
+@media (min-width:1320px){
+  .lib-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -3424,7 +3589,17 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     notebook: '<rect x="6" y="3.8" width="12" height="16.4" rx="2.6"/><path d="M9.4 8.4h5.2M9.4 12h5.2M9.4 15.6h3.4"/>',
     bookmarkHeart: '<path d="M6.5 4.4A1.4 1.4 0 0 1 7.9 3h8.2a1.4 1.4 0 0 1 1.4 1.4V21l-5.5-3.6L6.5 21z"/><path d="M12 14.6c-1.3-1-2.4-1.9-2.4-3.2a1.4 1.4 0 0 1 2.4-.9 1.4 1.4 0 0 1 2.4.9c0 1.3-1.1 2.2-2.4 3.2z"/>',
     sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/>',
-    sparkle: '<path d="M12 4.4c.5 3.8 2.6 5.9 6.4 6.4-3.8.5-5.9 2.6-6.4 6.4-.5-3.8-2.6-5.9-6.4-6.4 3.8-.5 5.9-2.6 6.4-6.4z"/><path d="M18.4 15.2c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3z"/>'
+    sparkle: '<path d="M12 4.4c.5 3.8 2.6 5.9 6.4 6.4-3.8.5-5.9 2.6-6.4 6.4-.5-3.8-2.6-5.9-6.4-6.4 3.8-.5 5.9-2.6 6.4-6.4z"/><path d="M18.4 15.2c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3z"/>',
+    arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    tileBible: '<path d="M12 6.8C10.4 5.4 8 4.9 4.5 5.2v12.4c3.5-.3 5.9.2 7.5 1.6 1.6-1.4 4-1.9 7.5-1.6V5.2c-3.5-.3-5.9.2-7.5 1.6z"/><path d="M12 6.8v12.4"/>',
+    tileWord: '<path d="M7 3.6h7l4 4V20.4H7z"/><path d="M14 3.6v4h4"/><path d="M9.6 11.6h4.8M9.6 15.2h4.8"/>',
+    tilePray: '<path d="M12 3.4c-1.5 1.7-2.3 3.6-2.3 5.7v6.1c0 1.3.7 2.4 2.3 3 1.6-.6 2.3-1.7 2.3-3V9.1c0-2.1-.8-4-2.3-5.7z"/><path d="M9.7 12.4c-1.5.9-2.4 2.1-2.4 3.7v3.1c0 .9.7 1.4 1.5 1.1.9-.4 1.6-1.1 2-2"/><path d="M14.3 12.4c1.5.9 2.4 2.1 2.4 3.7v3.1c0 .9-.7 1.4-1.5 1.1-.9-.4-1.6-1.1-2-2"/>',
+    tileProphesy: '<circle cx="9.5" cy="8" r="3"/><path d="M4.5 19.5c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2"/><path d="M17 8.2a3.6 3.6 0 0 1 0 4.6M19.6 6a7 7 0 0 1 0 9"/>',
+    tileHymn: '<path d="M9 18V6.5l9-2V16"/><circle cx="6.8" cy="18" r="2.3"/><circle cx="15.8" cy="16" r="2.3"/>',
+    tileConv: '<path d="M4.2 6.6A2.6 2.6 0 0 1 6.8 4h6.4a2.6 2.6 0 0 1 2.6 2.6v3.8a2.6 2.6 0 0 1-2.6 2.6H9.6l-3.5 2.8v-2.8a1.9 1.9 0 0 1-1.9-1.9z"/><path d="M16 10.2h1.2a2.6 2.6 0 0 1 2.6 2.6v3.6a1.9 1.9 0 0 1-1.9 1.9v2.5l-3.2-2.5h-2.9a2.6 2.6 0 0 1-2.6-2.6v-.4"/>',
+    tileVocab: '<rect x="5" y="3.6" width="14" height="16.8" rx="3"/><path d="M9.4 16.2l2.6-7.4 2.6 7.4M10.3 14h3.4"/>',
+    tileGrammar: '<path d="M6.5 3.8h7.2l4 4v12.4H6.5z"/><path d="M13.7 3.8v4h4"/><path d="M9.4 12.3h4.4M9.4 15.3h2.8"/><path d="M14.2 17.9l3.4-3.4 1.4 1.4-3.4 3.4-1.9.5z"/>'
   };
   function ic(name, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; }
 
@@ -3457,7 +3632,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     pr: { open: {}, done: {} }, prRead: {}, shadowDone: {}, shadowOpen: false, enjoyOpen: false, prGuideOpen: false, enjChk: null,
     quiz: { mode: 'choice', q: null, answered: false, picked: -1, score: 0, total: 0, lastId: '', done: false },
     passScope: 'MIN', passGroup: 'all', passSource: 'all', hideKo: false, hideKoCards: {}, passSort: 'new', copyUnonly: false,
-    bibleView: 'shelf', bibleBook: null, bibleCh: null,
+    bibleView: 'shelf', bibleBook: null, bibleCh: null, bibleSideCollapsed: false, libraryQuery: '', _wide: null,
     praySearch: '', prayRank: null,
     enjoyFilter: 'all', enjEditId: null, enjoyMemoDraft: '', focusPassId: null, focusPrayId: null, readCounts: {}, passLimit: 60, prayLimit: 80,
     prayView: 'both', prayFilter: 'all', speakView: 'prayer', blankMode: false, prayShow: {}, blankReveal: {},
@@ -4834,8 +5009,9 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function init() {
     bindEvents();
-    window.addEventListener('resize', function () { try { clearTimeout(fitResizeT); fitResizeT = setTimeout(function () { fitBigWords(); }, 120); } catch (e) {} });
-    window.addEventListener('orientationchange', function () { setTimeout(function () { fitBigWords(); }, 300); });
+    S._wide = isWideView();
+    window.addEventListener('resize', function () { try { clearTimeout(fitResizeT); fitResizeT = setTimeout(function () { fitBigWords(); onWideMaybeChange(); }, 120); } catch (e) {} });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { fitBigWords(); onWideMaybeChange(); }, 300); });
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitBigWords(); }); } catch (e) {}
     refreshVoices();
     loadWordAudioMap();
@@ -6752,6 +6928,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
   }
   function openPassageById(id) {
     var p = passageById(id); if (!p) { toast('말씀을 찾지 못했어요'); return; }
+    try { recentAddPassage(id); } catch (e) {}
     S.passScope = srcGroup(p.source) === 'RV' ? 'RV' : 'MIN';
     if (S.passScope === 'RV') { S.bibleView = 'cards'; S.bibleBook = null; S.bibleCh = null; }   // 홈 미리보기 → 핵심 구절 카드로 바로
     S.passGroup = 'all'; S.passSource = 'all'; S.focusPassId = id; S.passLimit = 60;
@@ -6989,6 +7166,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
           if (j && j.nt && j.nt.length) {
             BIBLE_INDEX = j;
             if (S.tab === 'passages' && S.passScope === 'RV' && S.bibleView === 'shelf') renderPassages();
+            if (S.tab === 'today') { try { renderLibrary(); } catch (e) {} }
           } else BIBLE_INDEX_FAIL = true;
         })
         .catch(function () { BIBLE_INDEX_FAIL = true; });
@@ -7106,6 +7284,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       return;
     }
     var verses = (book.chapters && book.chapters[String(ch)]) || [];
+    try { recentAddBible(num, ch); } catch (e) {}
     var readN = bibleReadCount(num, ch);
     var hideKo = !!S.hideKo;
     var prev = bibleAdjacent(num, ch, -1), next = bibleAdjacent(num, ch, 1);
@@ -7127,7 +7306,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
           '<span class="bsv-n">' + v + '</span>' +
           '<div class="bsv-body">' +
             '<p class="pen-s bsv-en" data-act="bible-verse-speak" data-v="' + v + '" data-s="' + esc(enText) + '">' + esc(enText) + '</p>' +
-            '<p class="bsv-ko">' + esc(x.ko || '') + '</p>' +
+            '<p class="bsv-ko" data-v="' + v + '">' + esc(x.ko || '') + '</p>' +
           '</div>' +
           '<div class="bsv-act">' +
             '<button class="bsv-btn" data-act="bible-verse-speak" data-v="' + v + '" aria-label="' + v + '절 듣기">' + ic('speaker') + '</button>' +
@@ -7147,6 +7326,28 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '</div>';
     box.innerHTML = h;
   }
+  function isWideView() { try { return !!(window.matchMedia && window.matchMedia('(min-width: 900px)').matches); } catch (e) { return false; } }
+  function bibleSideHtml() {
+    var ot = (BIBLE_INDEX && BIBLE_INDEX.ot) || [], nt = (BIBLE_INDEX && BIBLE_INDEX.nt) || [];
+    function pill(b) {
+      var cur = (Number(S.bibleBook) === Number(b.num));
+      return '<button class="bis-pill' + (cur ? ' cur' : '') + '" data-act="bible-pill" data-num="' + b.num + '"' + (b.ready ? '' : ' disabled') + ' aria-label="' + esc(b.name_ko + ' ' + b.chapters + '장' + (b.ready ? '' : ' · 준비 중')) + '"' + (cur ? ' aria-current="true"' : '') + '>' + esc(b.abbr_ko || b.spine || b.name_ko) + '</button>';
+    }
+    return '<aside class="bible-side" aria-label="성경 책 선택">' +
+      '<div class="bis-group"><div class="bis-h">구약</div><div class="bis-pills">' + ot.map(pill).join('') + '</div></div>' +
+      '<div class="bis-group"><div class="bis-h">신약</div><div class="bis-pills">' + nt.map(pill).join('') + '</div></div>' +
+      '</aside>';
+  }
+  function renderBibleSplit(box) {
+    var collapsed = !!S.bibleSideCollapsed;
+    box.innerHTML = '<div class="bible-ipad' + (collapsed ? ' collapsed' : '') + '" id="bibleIpad">' +
+      bibleSideHtml() +
+      '<div class="bis-togglecol"><button class="bis-toggle" data-act="bible-side-toggle" aria-label="' + (collapsed ? '책 선택 펼치기' : '책 선택 접기') + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' + ic(collapsed ? 'chevR' : 'chevL') + '</button></div>' +
+      '<div class="bible-main" id="bibleMain"></div></div>';
+    var main = $('bibleMain');
+    if (!main) return;
+    if (S.bibleCh) renderBibleReader(main); else renderBibleChapters(main);
+  }
   function renderBibleShelf() {
     var box = $('bibleShelf'); if (!box) return;
     if (!BIBLE_INDEX) {
@@ -7155,6 +7356,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       loadBibleIndex();
       return;
     }
+    if (S.bibleBook && isWideView()) { renderBibleSplit(box); return; }
     if (S.bibleBook && S.bibleCh) { renderBibleReader(box); return; }
     if (S.bibleBook) { renderBibleChapters(box); return; }
     renderBibleShelfRoot(box);
@@ -9005,32 +9207,31 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     var cs = dailyCourseState();
     var byKey = {}; cs.items.forEach(function (it) { byKey[it.key] = it; });
     var streakTxt = cs.streak > 0 ? ' · 🔥 ' + cs.streak + '일째' : '';
-    var h = '<section class="home-course' + (cs.allDone ? ' all-done' : '') + '" aria-label="오늘의 정해진 코스">';
-    h += '<div class="hc-top"><h2 class="hc-title">오늘의 정해진 코스</h2>' +
-      '<div class="hc-presets" role="tablist" aria-label="코스 분량 고르기">' + DAILY_PLAN_ORDER.map(function (pk) {
+    var LBL = { bible: '성경 읽기', ministry: '말씀 읽기·듣기', prayer: '기도·신언 따라 말하기', conv: '회화 1문장', words: '오늘의 단어', sentence: '문장 만들기' };
+    var ORDER = ['bible', 'ministry', 'prayer', 'conv', 'words', 'sentence'];
+    var h = '<section class="home-today' + (cs.allDone ? ' all-done' : '') + '" aria-label="오늘의 해야 할 것들">';
+    h += '<div class="ht-head"><h2 class="ht-title">오늘의 해야 할 것들</h2>' +
+      '<div class="ht-presets" role="tablist" aria-label="코스 분량 고르기">' + DAILY_PLAN_ORDER.map(function (pk) {
         var onP = (cs.plan === pk);
-        return '<button class="hc-preset' + (onP ? ' on' : '') + '" data-act="hc-plan" data-p="' + pk + '" role="tab" aria-selected="' + (onP ? 'true' : 'false') + '">' + (DAILY_SHORT[pk] || DAILY_PRESETS[pk].label) + '</button>';
+        return '<button class="ht-preset' + (onP ? ' on' : '') + '" data-act="hc-plan" data-p="' + pk + '" role="tab" aria-selected="' + (onP ? 'true' : 'false') + '">' + (DAILY_SHORT[pk] || DAILY_PRESETS[pk].label) + '</button>';
       }).join('') + '</div></div>';
-    h += '<div class="hc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + cs.pct + '"><i style="width:' + cs.pct + '%"></i></div>';
-    h += '<div class="hc-progrow">' +
-      (cs.allDone ? '<span class="hc-done">오늘 코스 완료! ✨' + streakTxt + '</span>' : '<span class="hc-sum">' + cs.doneTotal + ' / ' + cs.total + ' 완료 · ' + cs.label + streakTxt + '</span>') +
-      '<button class="hc-more" data-act="goto-tab" data-tab="stats">진도 →</button></div>';
-    h += '<div class="hc-groups">';
-    DAILY_GROUPS.forEach(function (gr) {
-      h += '<div class="hc-group"><div class="hc-glabel">' + gr.label + '</div>';
-      gr.keys.forEach(function (k) {
-        var it = byKey[k]; if (!it) return;
-        var nm = DAILY_NAMES[k] || [k, ''];
-        var dn = it.done >= it.target;
-        h += '<button class="hc-row' + (dn ? ' done' : '') + '" data-act="hc-go" data-k="' + k + '">' +
-          '<span class="hc-dot">' + (dn ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.6 2.6 5-5.4"/></svg>' : '') + '</span>' +
-          '<span class="hc-lbl">' + nm[0] + '</span>' +
-          '<span class="hc-num"><b>' + it.done + '</b>/' + it.target + '</span>' +
-          '<span class="hc-chev">' + ic('chevR') + '</span></button>';
-      });
-      h += '</div>';
+    h += '<div class="ht-progrow"><span class="ht-proglbl">오늘 진도 <b>' + cs.pct + '%</b></span>' +
+      (cs.allDone ? '<span class="ht-done">오늘 코스 완료! ✨' + streakTxt + '</span>' : '<span class="ht-sum">' + cs.doneTotal + ' / ' + cs.total + ' 완료' + streakTxt + '</span>') + '</div>';
+    h += '<div class="ht-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + cs.pct + '"><i style="width:' + cs.pct + '%"></i></div>';
+    h += '<div class="ht-rows">';
+    ORDER.forEach(function (k) {
+      var it = byKey[k]; if (!it) return;
+      var nm = DAILY_NAMES[k] || [k, ''];
+      var dn = it.done >= it.target;
+      h += '<button class="ht-row' + (dn ? ' done' : '') + '" data-act="hc-go" data-k="' + k + '">' +
+        '<span class="ht-chk" aria-hidden="true">' + (dn ? ic('check') : '') + '</span>' +
+        '<span class="ht-lbl">' + LBL[k] + '</span>' +
+        '<span class="ht-meta"><b>' + it.done + '</b>/' + it.target + nm[1] + '</span>' +
+        '<span class="ht-arrow" aria-hidden="true">' + ic('arrowR') + '</span></button>';
     });
-    h += '</div></section>';
+    h += '</div>';
+    h += '<div class="ht-foot"><button class="hc-more" data-act="goto-tab" data-tab="stats">진도 →</button></div>';
+    h += '</section>';
     return h;
   }
 
@@ -9039,6 +9240,201 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
       '<span class="hes-ic">' + ic('sun') + '</span>' +
       '<span class="hes-tx"><b>빛비춤</b><small>저장한 말씀·기도 ' + n + '개</small></span>' +
       '<span class="hes-chev">' + ic('chevR') + '</span></button>';
+  }
+
+
+  /* ════════════════════════════════════════════════════════════════
+     2027-01-01 — 코랄·블러쉬 홈(4×2 아이콘 · 오늘의 해야 할 것들 · 최근 본 말씀 · 내 서재) · 최근 본 기록
+     · 최근 본 기록 localStorage 'ebs_recent_v1' = [{k, t:'p'|'b', id|num/ch, ts}] (새 키 — 기존 키는 그대로)
+     · 내 서재: S.passages의 사역 말씀 출처 묶음(그룹)을 파스텔 책 표지로. 검색은 제목·본문·구절 검색.
+     ════════════════════════════════════════════════════════════════ */
+  var RECENT_KEY = 'ebs_recent_v1';
+  var COVER_COLORS = [
+    { bg: '#F2C6B8', ink: '#5A3A32' }, { bg: '#B7CBB9', ink: '#2F4638' }, { bg: '#F1E3C8', ink: '#5A4A2E' },
+    { bg: '#C9B6D9', ink: '#3E2F52' }, { bg: '#F4C7CE', ink: '#5A3138' }, { bg: '#A9BFD6', ink: '#243A4E' },
+    { bg: '#E9C89A', ink: '#553B1C' }, { bg: '#9FC3BC', ink: '#1F3E3A' }, { bg: '#D9A7A0', ink: '#4E2A28' },
+    { bg: '#8E9DB5', ink: '#1E2A3C' }
+  ];
+  var LIB_META = {
+    HWMR: { ttl: '아브라함, 이삭, 야곱의 하나님', en: 'Abraham, Isaac, and Jacob', c: 1 },
+    HWMR25: { ttl: '2025 여름훈련', en: 'Summer Training 2025', c: 2 },
+    HV: { ttl: '하늘에 속한 이상', en: 'The Heavenly Vision', c: 3 },
+    ATWL: { ttl: 'A Time with the Lord', en: '주님과 함께하는 시간', c: 4 },
+    NGB: { ttl: 'The Unique Mind and Walk', en: '유일한 마음과 유일한 걸음', c: 5 },
+    MS: { ttl: 'Ministry', en: '사역의 말씀', c: 6 },
+    TH26: { ttl: '추수감사절 2026', en: 'Thanksgiving Conference', c: 7 },
+    FE26: { ttl: '가을 장로·책임형제 훈련', en: 'Elders & Responsible Brothers Training', c: 8 },
+    FTT: { ttl: 'FTT', en: '전시간 훈련', c: 9 }
+  };
+  function strHash(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  function recentLoad() { try { var a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function recentSave(a) { try { localStorage.setItem(RECENT_KEY, JSON.stringify(a.slice(0, 24))); } catch (e) {} }
+  function recentAdd(entry) {
+    if (!entry || !entry.k) return;
+    var a = recentLoad().filter(function (x) { return x && x.k !== entry.k; });
+    entry.ts = Date.now();
+    a.unshift(entry);
+    recentSave(a);
+  }
+  function recentAddPassage(id) { if (id) recentAdd({ k: 'p:' + id, t: 'p', id: String(id) }); }
+  function recentAddBible(num, ch) { if (num && ch) recentAdd({ k: 'b:' + num + ':' + ch, t: 'b', num: Number(num), ch: Number(ch) }); }
+  function recentList() {
+    var out = [], seen = {};
+    recentLoad().forEach(function (x) {
+      if (!x || !x.k || seen[x.k]) return;
+      if (x.t === 'p') {
+        var p = passageById(x.id); if (!p) return;
+        seen[x.k] = 1; out.push({ k: x.k, t: 'p', id: p.id, ttl: shortCoverTitle(p), full: dispPassTitle(p), src: dispSrc(p.source) });
+      } else if (x.t === 'b') {
+        var m = bibleIndexOf(Number(x.num)); if (!m) return;
+        seen[x.k] = 1; out.push({ k: x.k, t: 'b', num: m.num, ch: Number(x.ch), ttl: m.name_ko + ' ' + x.ch + '장', src: m.name_en + ' ' + x.ch });
+      }
+    });
+    if (!out.length) {
+      var cands = (S.passages || []).filter(function (p) { var g = srcGroup(p.source); return g !== 'RV' && g !== 'YT'; });
+      for (var i = cands.length - 1; i >= 0 && out.length < 6; i--) {
+        var p2 = cands[i], k2 = 'p:' + p2.id; if (seen[k2]) continue; seen[k2] = 1;
+        out.push({ k: k2, t: 'p', id: p2.id, ttl: shortCoverTitle(p2), full: dispPassTitle(p2), src: dispSrc(p2.source) });
+      }
+    }
+    return out.slice(0, 8);
+  }
+  function recentCoverHtml(it, idx) {
+    var col = COVER_COLORS[(strHash(it.k) + (idx || 0)) % COVER_COLORS.length];
+    var attrs = it.t === 'b'
+      ? ' data-act="open-bible-chapter" data-num="' + it.num + '" data-ch="' + it.ch + '"'
+      : ' data-act="open-passage" data-id="' + esc(it.id) + '"';
+    return '<button class="rc-card" style="--bc:' + col.bg + ';--bci:' + col.ink + '"' + attrs + ' aria-label="' + esc(it.ttl) + ' 열기">' +
+      '<span class="rc-ttl">' + esc(it.ttl) + '</span><span class="rc-src">' + esc(it.src || '') + '</span></button>';
+  }
+  function homeRecentHtml() {
+    var items = recentList();
+    var cards = '<button class="rc-card rc-lib" data-act="open-library" aria-label="내 서재 열기"><span class="rc-books" aria-hidden="true"><i></i><i></i><i></i></span><span class="rc-lib-lbl">내 서재 ›</span></button>';
+    items.slice(0, 6).forEach(function (it, i) { cards += recentCoverHtml(it, i); });
+    return '<section class="home-recent home-only-phone" aria-label="최근 본 말씀">' +
+      '<div class="home-sec-h"><h2>최근 본 말씀</h2><button class="sec-more" data-act="open-library">내 서재 ' + ic('chevR') + '</button></div>' +
+      '<div class="rc-row">' + cards + '</div></section>';
+  }
+  function homeGreetCardHtml() {
+    var nm = S.learner ? esc(S.learner) : '';
+    return '<div class="home-greet"><img class="hg-sheep" src="./assets/sheep-mascot.png" alt="" aria-hidden="true">' +
+      '<div class="hg-t"><b>오늘도 가볍게 시작해요</b><small>' + nm + ' 님 · 말씀과 영어로 한 걸음</small></div></div>';
+  }
+  function homeTilesHtml() {
+    var tiles = [
+      ['성경', 'tileBible', 'home-tile-bible'], ['말씀', 'tileWord', 'home-tile-ministry'],
+      ['기도', 'tilePray', 'home-tile-pray'], ['신언', 'tileProphesy', 'home-tile-prophecy'],
+      ['찬송', 'tileHymn', 'home-tile-hymn'], ['회화', 'tileConv', 'home-tile-conv'],
+      ['단어', 'tileVocab', 'home-vocab'], ['문법', 'tileGrammar', 'home-tile-grammar']
+    ];
+    return '<div class="home-tiles" role="group" aria-label="바로 가기">' + tiles.map(function (t) {
+      return '<button class="home-tile" data-act="' + t[2] + '" aria-label="' + t[0] + ' 열기">' + ic(t[1]) + '<span class="home-tile-lbl">' + t[0] + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  /* 내 서재 — 홈(아이패드) 오른쪽 책장, 폰에서는 모달 */
+  function libraryBooks() {
+    var books = [{ kind: 'bible', g: 'RV', ttl: 'The Holy Bible', en: '성경 · 구약·신약', bot: ((BIBLE_INDEX ? (BIBLE_INDEX.ot.length + BIBLE_INDEX.nt.length) : 66) + '권 · 영·한 대조'), c: 0, act: 'lib-bible', key: '성경 구약 신약 성경책 bible' }];
+    var counts = {};
+    (S.passages || []).forEach(function (p) {
+      var g = srcGroup(p.source);
+      if (g === 'RV' || g === 'YT') return;
+      counts[g] = (counts[g] || 0) + 1;
+    });
+    var ord = passGroupsOrdered().map(function (x) { return x[0]; });
+    var order = ord.filter(function (g) { return g !== 'all' && g !== 'RV' && g !== 'YT' && counts[g]; });
+    order.forEach(function (g, i) {
+      var meta = LIB_META[g];
+      var label = GROUP_LABEL[g] || g;
+      var ttl = (meta && meta.ttl) || label;
+      var en = (meta && meta.en) || (label !== ttl ? label : '');
+      books.push({ kind: 'group', g: g, ttl: ttl, en: en, bot: counts[g] + '편', c: (meta && meta.c !== undefined) ? meta.c : ((i + 1) % COVER_COLORS.length), act: 'lib-open', key: label + ' ' + g });
+    });
+    return books;
+  }
+  function shortCoverTitle(p) {
+    var t = dispPassTitle(p || {});
+    var m = /·\s*([^—]+?)\s*(?:—|$)/.exec(t);
+    if (m && m[1] && m[1].trim().length >= 2) t = m[1].trim();
+    t = t.split(/\s+—\s+/)[0].trim();
+    if (t.length > 15) t = t.slice(0, 14) + '…';
+    return t;
+  }
+  function libCardHtml(b) {
+    var col = COVER_COLORS[b.c % COVER_COLORS.length];
+    var attrs = b.act === 'lib-bible' ? ' data-act="lib-bible"' : ' data-act="lib-open" data-g="' + esc(b.g) + '"';
+    return '<button class="lib-card" style="--bc:' + col.bg + ';--bci:' + col.ink + '"' + attrs + ' aria-label="' + esc(b.ttl) + ' 열기">' +
+      '<span class="lc-top">EBS · LIBRARY</span>' +
+      '<span class="lc-mid"><span class="lc-ttl">' + esc(b.ttl) + '</span>' + (b.en ? '<span class="lc-en">' + esc(b.en) + '</span>' : '') + '</span>' +
+      '<span class="lc-bot">' + esc(b.bot) + '</span></button>';
+  }
+  function libHitCardHtml(p) {
+    var col = COVER_COLORS[strHash(p.id) % COVER_COLORS.length];
+    var snip = String(p.text_en || p.text_ko || '').replace(/\s+/g, ' ').trim();
+    if (snip.length > 96) snip = snip.slice(0, 94) + '…';
+    return '<button class="lib-card" style="--bc:' + col.bg + ';--bci:' + col.ink + '" data-act="lib-passage" data-id="' + esc(p.id) + '" aria-label="' + esc(dispPassTitle(p)) + ' 열기">' +
+      '<span class="lc-top">EBS · 말씀</span>' +
+      '<span class="lc-mid"><span class="lc-ttl">' + esc(shortCoverTitle(p)) + '</span><span class="lc-snip">' + esc(snip) + '</span></span>' +
+      '<span class="lc-bot">' + esc(dispSrc(p.source)) + '</span></button>';
+  }
+  function libraryBodyHtml(inModal) {
+    var suf = inModal ? 'M' : '';
+    return '<div class="lib-search-wrap">' + ic('search') +
+      '<input id="libSearch' + suf + '" class="lib-search" type="search" placeholder="책 제목 또는 구절 검색" value="' + esc(S.libraryQuery || '') + '" aria-label="내 서재 검색" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
+      '<div class="lib-count" id="libCount' + suf + '"></div>' +
+      '<div class="lib-grid" id="libGrid' + suf + '"></div>';
+  }
+  function renderLibrary() {
+    var q = String(S.libraryQuery || '').trim(), ql = q.toLowerCase();
+    var books = libraryBooks(), html = '', n = 0;
+    books.forEach(function (b) {
+      if (ql && (b.ttl + ' ' + (b.en || '') + ' ' + (b.bot || '') + ' ' + (b.g || '') + ' ' + (b.key || '')).toLowerCase().indexOf(ql) < 0) return;
+      html += libCardHtml(b); n++;
+    });
+    if (ql) {
+      var terms = ql.split(/\s+/).filter(Boolean), hits = [];
+      (S.passages || []).forEach(function (p) {
+        var g = srcGroup(p.source); if (g === 'RV' || g === 'YT') return;
+        var hay = (dispPassTitle(p) + ' ' + String(p.title || '') + ' ' + String(p.source || '') + ' ' + String(p.text_en || '') + ' ' + String(p.text_ko || '') + ' ' + String(p.key_words || '')).toLowerCase();
+        for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return;
+        hits.push(p);
+      });
+      hits.slice(0, 30).forEach(function (p) { html += libHitCardHtml(p); n++; });
+    }
+    if (!html) html = '<div class="lib-empty">' + (ql ? '검색 결과가 없어요' : '책이 아직 없어요') + '</div>';
+    ['libGrid', 'libGridM'].forEach(function (id) { var el = $(id); if (el) el.innerHTML = html; });
+    var cTxt = ql ? ('검색 결과 ' + n + '개') : ('전체 ' + books.length + '권 · 탭하면 바로 열려요');
+    var c1 = $('libCount'), c2 = $('libCountM');
+    if (c1) c1.textContent = cTxt;
+    if (c2) c2.textContent = cTxt;
+  }
+  function openLibrary() {
+    if (isWideView() && S.tab === 'today') {
+      try {
+        var main0 = document.querySelector('.home-main'); if (main0 && main0.scrollIntoView) main0.scrollIntoView({ block: 'start' });
+        var inp = $('libSearch'); if (inp) inp.focus({ preventScroll: true });
+      } catch (e) {}
+      return;
+    }
+    S.libraryQuery = '';
+    openModal('내 서재', libraryBodyHtml(true));
+    renderLibrary();
+  }
+  function openBibleChapter(num, ch) {
+    if (!num) return;
+    loadBibleIndex();
+    S.passScope = 'RV'; S.bibleView = 'shelf';
+    S.bibleBook = Number(num); S.bibleCh = Number(ch) || 1;
+    switchTab('passages');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function onWideMaybeChange() {
+    var w = isWideView();
+    if (S._wide === w) return;
+    S._wide = w;
+    try {
+      if (S.ready && S.tab === 'passages' && S.passScope === 'RV' && S.bibleView === 'shelf') renderPassages();
+    } catch (e) {}
   }
 
   /* ── 문장 만들기: 조각 맞추기 + 틀 바꿔 끼우기 ── */
@@ -9404,10 +9800,17 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (!S.ready) return;
     updateGreeting();
     var enjoyN = enjoyMine().filter(function (x) { return x.type !== 'memo' || String(x.memo || '').trim(); }).length;
-    /* 2026-12-30 홈 비우기 — 오늘의 정해진 코스 카드 하나 + 빛비춤 슬림 카드 하나만 남긴다 */
-    box.innerHTML = dailyCourseHtml() + homeEnjoySlimHtml(enjoyN);
+    /* 2027-01-01 — 코랄·블러쉬 홈: 폰=1단(양·4×2·오늘의 해야 할 것들·최근 본 말씀) / 아이패드=왼쪽 사이드바 + 오른쪽 내 서재 */
+    box.innerHTML = '<div class="home-ipad">' +
+      '<div class="home-side">' + homeGreetCardHtml() + homeTilesHtml() + dailyCourseHtml() + homeRecentHtml() + homeEnjoySlimHtml(enjoyN) + '</div>' +
+      '<div class="home-main" aria-label="내 서재">' +
+        '<div class="lib-head"><h1 class="lib-title">내 서재</h1><span class="lib-sub">성경 · 사역 말씀 책장</span></div>' +
+        libraryBodyHtml(false) +
+      '</div></div>';
+    renderLibrary();
     updateTopHud();
   }
+
   /* ───────── 복습 모드 ───────── */
   function revSourceOptions() {
     var groups = [];
@@ -10499,6 +10902,7 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     document.addEventListener('input', function (e) {
       var t = e.target;
       if (t && t.id === 'enjoyNewMemo') { S.enjoyMemoDraft = t.value; return; }
+      if (t && (t.id === 'libSearch' || t.id === 'libSearchM')) { S.libraryQuery = t.value || ''; renderLibrary(); return; }
       if (!t || t.id !== 'enjoyInput') return;
       S.enjoyDraft = t.value;
       try { sessionStorage.setItem('ew_enjoy_draft', t.value); } catch (err) {}
@@ -10977,6 +11381,25 @@ body:not(.on-home) .sheep-pill{padding:4px 8px 4px 10px}
     if (act === 'home-tile-pray') { S.speakView = 'prayer'; S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); return; }
     if (act === 'home-tile-grammar') { S.gramSub = 'pattern'; switchTab('grammar'); return; }
     if (act === 'home-tile-enjoy') { switchTab('enjoy'); return; }
+    if (act === 'home-tile-prophecy') { S.speakView = 'prayer'; S.prayFilter = 'prophesy'; S.prayLimit = 80; switchTab('pray'); return; }
+    if (act === 'home-tile-hymn') { speakGo('hymn'); return; }
+    /* 2027-01-01 — 내 서재 · 최근 본 말씀 · 아이패드 성경 사이드바 */
+    if (act === 'open-library') { openLibrary(); return; }
+    if (act === 'lib-open') { var lg0 = t.getAttribute('data-g') || ''; openPassages('MIN'); if (lg0) { S.passGroup = lg0; S.passLimit = 60; renderPassages(); } return; }
+    if (act === 'lib-bible') { openPassages('RV'); return; }
+    if (act === 'lib-passage') { openPassageById(t.getAttribute('data-id')); return; }
+    if (act === 'open-bible-chapter') { openBibleChapter(parseInt(t.getAttribute('data-num'), 10), parseInt(t.getAttribute('data-ch'), 10)); return; }
+    if (act === 'bible-side-toggle') { S.bibleSideCollapsed = !S.bibleSideCollapsed; renderBibleShelf(); return; }
+    if (act === 'bible-pill') {
+      var pnum0 = parseInt(t.getAttribute('data-num'), 10); if (!pnum0) return;
+      var pmeta0 = bibleIndexOf(pnum0); if (!pmeta0) return;
+      if (!pmeta0.ready) { toast('구약은 다음 차례에 채울 예정이야'); return; }
+      try { stopBibleAudio(); } catch (e0) {}
+      S.bibleBook = pnum0; S.bibleCh = null;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      renderPassages();
+      return;
+    }
     if (act === 'open-book') { switchTab('book'); return; }
     if (act === 'open-vocab') { openVocabToday(); return; }
     if (act === 'read-plus') { readPlus(t.getAttribute('data-id')); return; }
