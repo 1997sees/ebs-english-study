@@ -3205,11 +3205,15 @@ body.on-home #homeGreet{display:none}
 .ht-bar{height:8px;border-radius:99px;background:#F8DEDD;overflow:hidden;margin:0 0 11px}
 .ht-bar i{display:block;height:100%;min-width:0;border-radius:99px;background:linear-gradient(90deg,#EA827E,#F39C98);transition:width .3s}
 .ht-rows{display:flex;flex-direction:column;gap:7px}
-.ht-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:15px;background:#FFF8F7;border:1px solid rgba(234,130,126,.13);box-shadow:0 2px 8px -4px rgba(234,130,126,.18);transition:transform .08s}
-.ht-row:active{transform:scale(.99);background:#FDF1F0}
+.ht-row{display:flex;align-items:center;gap:2px;width:100%;text-align:left;padding:6px 9px 6px 7px;border-radius:15px;background:#FFF8F7;border:1px solid rgba(234,130,126,.13);box-shadow:0 2px 8px -4px rgba(234,130,126,.18);transition:background .12s}
+.ht-row:active{background:#FDF1F0}
+.ht-chkbtn{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;transition:transform .08s}
+.ht-chkbtn:active{transform:scale(.9)}
 .ht-chk{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.6px solid rgba(234,130,126,.42);background:#fff;display:grid;place-items:center;color:#fff}
 .ht-chk .ic{width:11px;height:11px;stroke-width:2.6}
 .ht-row.done .ht-chk{background:#EA827E;border-color:#EA827E}
+.ht-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:6px 2px 6px 2px;border-radius:10px}
+.ht-main:active{opacity:.62}
 .ht-lbl{flex:1;min-width:0;font-family:var(--font-ko);font-size:14.5px;font-weight:700;color:#2F2727;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ht-row.done .ht-lbl{color:#B47674}
 .ht-meta{font-family:var(--font-en);font-size:11.5px;font-weight:600;color:#A98C8C;white-space:nowrap;letter-spacing:-.1px}
@@ -3217,7 +3221,83 @@ body.on-home #homeGreet{display:none}
 .ht-row.done .ht-meta b{color:#DE716D}
 .ht-arrow{flex:0 0 16px;width:16px;height:16px;display:grid;place-items:center;color:#D9B8B8}
 .ht-arrow .ic{width:14px;height:14px}
-.ht-foot{display:flex;justify-content:flex-end;margin-top:8px}
+.ht-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+
+/* ── 홈: 오늘의 학습 내용 (오늘의 해야 할 것들 아래 · 6단계 실제 내용) ── */
+.home-learn{margin:0 0 16px;scroll-margin-top:74px}
+.hl-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 3px 10px}
+.hl-title{font-family:var(--font-ko);font-size:17px;font-weight:800;letter-spacing:-.45px;color:#2F2727;white-space:nowrap}
+.hl-sub{font-size:11px;font-weight:700;color:#B08A8A;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-steps{display:flex;flex-direction:column;gap:12px}
+.hl-step{background:#fff;border:1px solid rgba(234,130,126,.13);border-radius:24px;padding:14px 13px 13px;box-shadow:0 8px 24px rgba(234,130,126,.09),0 1px 2px rgba(234,130,126,.05);scroll-margin-top:74px}
+.hl-sh{display:flex;align-items:center;gap:7px;margin:0 1px 10px}
+.hl-num{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#EA827E;color:#fff;font-family:var(--font-en);font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 8px -3px rgba(234,130,126,.6);line-height:1}
+.hl-st{flex:1;min-width:0;font-family:var(--font-ko);font-size:14.5px;font-weight:800;letter-spacing:-.35px;color:#2F2727;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-badge{flex:0 0 auto;font-family:var(--font-en);font-size:10.5px;font-weight:700;color:#B08A8A;background:#FCEDEC;border-radius:999px;padding:3px 8px;white-space:nowrap;letter-spacing:-.1px;line-height:1.35}
+.hl-badge.done{background:#EA827E;color:#fff;font-family:var(--font-ko);font-weight:800}
+.hl-golink{flex:0 0 auto;font-family:var(--font-ko);font-size:10.5px;font-weight:700;color:#B08A8A;white-space:nowrap;padding:5px 0 5px 2px;letter-spacing:-.2px}
+.hl-golink:active{opacity:.55}
+.hl-cards{display:flex;flex-direction:column;gap:10px}
+.hl-card{background:#FFF8F7;border:1px solid rgba(234,130,126,.12);border-radius:18px;padding:12px 12px 11px;min-width:0}
+.hl-card.done{border-color:rgba(234,130,126,.30);background:linear-gradient(180deg,#FFF4F3 0%,#FFFBFB 72%)}
+.hl-ct{display:flex;align-items:center;gap:6px;margin-bottom:7px;min-width:0}
+.hl-chip{flex:0 1 auto;min-width:0;max-width:66%;font-family:var(--font-ko);font-size:10px;font-weight:800;color:#C07774;background:#FCEAEA;border-radius:999px;padding:3px 8px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.hl-src{flex:1;min-width:0;font-size:10.5px;font-weight:600;color:#B08A8A;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-ref{flex:1;min-width:0;font-family:var(--font-ko);font-size:12.5px;font-weight:800;color:#6E4B49;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-chkbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 10px;border-radius:999px;border:1.4px solid rgba(234,130,126,.4);background:#fff;color:#C9847F;font-family:var(--font-ko);font-size:10.5px;font-weight:800;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.hl-chkbtn .ic{width:11px;height:11px;stroke-width:2.6}
+.hl-chkbtn.on{background:#EA827E;border-color:#EA827E;color:#fff;box-shadow:0 4px 10px -5px rgba(234,130,126,.65)}
+.hl-chkbtn:active{transform:scale(.95)}
+.hl-donechip{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:22px;padding:0 8px;border-radius:999px;background:#EA827E;color:#fff;font-family:var(--font-ko);font-size:10px;font-weight:800;white-space:nowrap}
+.hl-donechip .ic{width:10px;height:10px;stroke-width:2.6}
+.hl-title2{font-family:var(--font-ko);font-size:14.5px;font-weight:800;line-height:1.4;color:#2F2727;letter-spacing:-.35px;margin:0 0 6px;word-break:keep-all}
+.hl-vpair{display:flex;flex-direction:column;gap:3px}
+#homeLearn .hl-en{font-family:var(--font-en);font-weight:600;font-size:15.5px;line-height:1.56;color:#352E2A;letter-spacing:-.1px;margin:0;overflow-wrap:anywhere}
+#homeLearn .hl-ko{font-family:var(--font-ko);font-size:13px;line-height:1.58;color:#7A6262;font-weight:500;margin:0;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+#homeLearn .pairlist{gap:1px;margin:0}
+#homeLearn .pair{display:flex;flex-direction:column;gap:1px}
+#homeLearn .pair + .pair{padding-top:8px;border-top:1px dashed rgba(234,130,126,.18)}
+#homeLearn .pen-s{margin:0;padding:4px 0;font-family:var(--font-en);font-weight:600;font-size:15.5px;line-height:1.56;color:#352E2A;letter-spacing:-.1px;border-radius:10px;overflow-wrap:anywhere}
+#homeLearn .pen-s.speaking{margin:0 -6px;padding:4px 36px 4px 8px}
+#homeLearn .pko-s{font-family:var(--font-ko);font-size:13px;line-height:1.58;color:#7A6262;font-weight:500;margin:0;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+.hl-clamp{position:relative;overflow:hidden}
+.hl-clamp.clampable.clamped{max-height:250px}
+.hl-clamp.clampable.clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(180deg,rgba(255,248,247,0),#FFF8F7 88%);pointer-events:none}
+.hl-card.done .hl-clamp.clampable.clamped::after{background:linear-gradient(180deg,rgba(255,250,250,0),#FFFBFB 88%)}
+.hl-morebtn{display:block;width:100%;height:34px;margin-top:5px;border-radius:999px;background:#FCEAEA;color:#DE716D;font-family:var(--font-ko);font-size:12px;font-weight:800;letter-spacing:-.1px}
+.hl-morebtn:active{transform:scale(.985)}
+.hl-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.hl-spk{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;background:#FCEAEA;color:#DE716D;font-family:var(--font-ko);font-size:12px;font-weight:800;letter-spacing:-.1px;white-space:nowrap}
+.hl-spk .ic{width:14px;height:14px}
+.hl-spk:active{transform:scale(.97);background:#F9DEDE}
+.hl-spk.speaking{background:#EA827E;color:#fff}
+.hl-spk.hl-primary{flex:1;background:#EA827E;color:#fff;box-shadow:0 6px 14px -7px rgba(234,130,126,.7)}
+.hl-empty{font-family:var(--font-ko);font-size:12.5px;font-weight:600;color:#B08A8A;background:#FFF8F7;border:1px dashed rgba(234,130,126,.25);border-radius:16px;padding:16px 12px;text-align:center}
+.hl-conv-en{font-family:var(--font-en);font-weight:700;font-size:18px;line-height:1.45;color:#2F2727;letter-spacing:-.2px;margin:0;overflow-wrap:anywhere}
+.hl-conv-ko{font-family:var(--font-ko);font-size:13.5px;font-weight:600;color:#7A6262;margin:4px 0 0;letter-spacing:-.2px;word-break:keep-all}
+.hl-words{display:flex;flex-direction:column;border-top:1px solid rgba(234,130,126,.16)}
+.hl-word{padding:10px 1px 9px;border-bottom:1px solid rgba(234,130,126,.11)}
+.hl-word:last-child{border-bottom:0;padding-bottom:2px}
+.hlw-top{display:flex;align-items:center;gap:6px;min-width:0}
+.hlw-n{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#FCEAEA;color:#DE716D;font-family:var(--font-en);font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+.hlw-w{font-family:var(--font-en);font-size:17px;font-weight:800;color:#2F2727;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.hl-word.done .hlw-w{color:#B47674}
+.hlw-pos{font-family:var(--font-en);font-size:11px;font-weight:600;color:#B08A8A;font-style:italic}
+.hlw-ic,.hlw-chk{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin-left:0}
+.hlw-ic{background:#FCEAEA;color:#DE716D;margin-left:auto}
+.hlw-ic .ic{width:14px;height:14px}
+.hlw-chk{border:1.5px solid rgba(234,130,126,.42);background:#fff;color:#fff}
+.hlw-chk .ic{width:12px;height:12px;stroke-width:2.7}
+.hlw-chk.on{background:#EA827E;border-color:#EA827E}
+.hlw-ic:active,.hlw-chk:active{transform:scale(.92)}
+.hlw-pron{font-family:var(--font-en);font-size:11.5px;font-weight:600;color:#B08A8A;margin:2px 0 0 24px}
+.hlw-mean{font-family:var(--font-ko);font-size:13.5px;font-weight:700;color:#4A3A3A;letter-spacing:-.2px;margin:3px 0 0 24px;word-break:keep-all}
+.hlw-ex{margin:5px 0 0 24px;background:#FFF2F1;border-radius:10px;padding:7px 9px}
+.hlw-ex .en{font-family:var(--font-en);font-weight:500;font-size:12.5px;line-height:1.5;color:#5A4A48;margin:0;letter-spacing:-.1px;overflow-wrap:anywhere}
+.hlw-ex .ko{font-family:var(--font-ko);font-size:11.5px;font-weight:500;line-height:1.5;color:#917B7B;margin:2px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+.hl-sent-ko{font-family:var(--font-ko);font-size:15.5px;font-weight:800;line-height:1.45;color:#2F2727;letter-spacing:-.3px;margin:0;word-break:keep-all}
+.hl-sent-hint{display:flex;align-items:flex-start;gap:5px;font-family:var(--font-ko);font-size:11.5px;font-weight:600;color:#B08A8A;margin:6px 0 0;letter-spacing:-.1px}
+.hl-sent-hint .ic{width:13px;height:13px;margin-top:2px;color:#DE716D}
 
 /* ── 홈: 최근 본 말씀 (폰) ── */
 .home-recent{margin:0 0 2px}
@@ -3327,6 +3407,45 @@ body.on-home #homeGreet{display:none}
   #passList .pairlist{gap:0}
   #passList .passage .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start;padding:8px 0 9px}
   #passList .passage .pair .pko-s{font-size:14.5px;line-height:1.62;padding-top:6px;color:#5A4A4A}
+
+  /* ── 홈: 상단 2단 아래 전체 너비 오늘의 학습 내용 (2열 카드 · 영·한 나란히) ── */
+  #todayBody > #homeLearn{margin:26px auto 8px;max-width:1520px}
+  #homeLearn .hl-head{margin:0 2px 14px;align-items:baseline}
+  #homeLearn .hl-title{font-size:23px;letter-spacing:-.65px}
+  #homeLearn .hl-sub{font-size:12.5px;color:#A98C8C}
+  #homeLearn .hl-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px;align-items:start}
+  #homeLearn .hl-step{padding:18px 20px 17px;border-radius:26px}
+  #homeLearn .hl-sh{gap:9px;margin:0 2px 13px}
+  #homeLearn .hl-num{flex-basis:28px;width:28px;height:28px;font-size:13.5px}
+  #homeLearn .hl-st{font-size:17px;letter-spacing:-.45px}
+  #homeLearn .hl-badge{font-size:11.5px;padding:4px 10px}
+  #homeLearn .hl-golink{font-size:12px}
+  #homeLearn .hl-cards{gap:12px}
+  #homeLearn .hl-card{padding:15px 17px 14px;border-radius:20px}
+  #homeLearn .hl-title2{font-size:16.5px}
+  #homeLearn .hl-chip{font-size:11px;padding:4px 10px}
+  #homeLearn .hl-src{font-size:11.5px}
+  #homeLearn .hl-ref{font-size:14px}
+  #homeLearn .hl-chkbtn{height:29px;padding:0 12px;font-size:11.5px}
+  #homeLearn .hl-vpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+  #homeLearn .hl-en{font-size:17px;line-height:1.58}
+  #homeLearn .pen-s{font-size:17px;line-height:1.58;padding:4px 6px}
+  #homeLearn .pen-s.speaking{margin:0 -8px;padding:5px 38px 5px 10px}
+  #homeLearn .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+  #homeLearn .pair + .pair{padding-top:11px}
+  #homeLearn .hl-ko{padding-top:4px}
+  #homeLearn .pko-s{font-size:14.5px;line-height:1.62;padding-top:4px;color:#5A4A4A}
+  #homeLearn .hl-clamp.clampable.clamped{max-height:300px}
+  #homeLearn .hl-spk{height:36px;padding:0 16px;font-size:12.5px}
+  #homeLearn .hl-conv-en{font-size:21px}
+  #homeLearn .hl-conv-ko{font-size:14.5px}
+  #homeLearn .hl-word{padding:11px 2px 10px}
+  #homeLearn .hlw-w{font-size:18px}
+  #homeLearn .hlw-mean{font-size:14.5px}
+  #homeLearn .hlw-ex{padding:8px 11px}
+  #homeLearn .hlw-ex .en{font-size:13.5px}
+  #homeLearn .hlw-ex .ko{font-size:12.5px}
+  #homeLearn .hl-sent-ko{font-size:17px}
 
   .bs-book.bs-ot,.bs-book.bs-nt{height:94px}
 }
@@ -4256,7 +4375,7 @@ body.on-home #homeGreet{display:none}
   }
   function clearPrayerSentMark() {
     try {
-      var els = document.querySelectorAll('#prayList .pen-s.speaking');
+      var els = document.querySelectorAll('#prayList .pen-s.speaking, #homeLearn .pen-s.speaking');
       for (var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
     } catch (e) {}
   }
@@ -4456,7 +4575,7 @@ body.on-home #homeGreet{display:none}
   }
   function clearPassageSentMark() {
     try {
-      var els = document.querySelectorAll('#passList .pen-s.speaking');
+      var els = document.querySelectorAll('#passList .pen-s.speaking, #homeLearn .pen-s.speaking');
       for (var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
     } catch (e) {}
   }
@@ -9218,21 +9337,306 @@ body.on-home #homeGreet{display:none}
     h += '<div class="ht-progrow"><span class="ht-proglbl">오늘 진도 <b>' + cs.pct + '%</b></span>' +
       (cs.allDone ? '<span class="ht-done">오늘 코스 완료! ✨' + streakTxt + '</span>' : '<span class="ht-sum">' + cs.doneTotal + ' / ' + cs.total + ' 완료' + streakTxt + '</span>') + '</div>';
     h += '<div class="ht-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + cs.pct + '"><i style="width:' + cs.pct + '%"></i></div>';
+    /* 2027-01-01 — 각 행: 원형 체크박스=수동 완료 토글 / 나머지(텍스트·화살표)=홈의 오늘의 학습 내용 해당 카드로 스크롤 */
     h += '<div class="ht-rows">';
     ORDER.forEach(function (k) {
       var it = byKey[k]; if (!it) return;
       var nm = DAILY_NAMES[k] || [k, ''];
       var dn = it.done >= it.target;
-      h += '<button class="ht-row' + (dn ? ' done' : '') + '" data-act="hc-go" data-k="' + k + '">' +
-        '<span class="ht-chk" aria-hidden="true">' + (dn ? ic('check') : '') + '</span>' +
-        '<span class="ht-lbl">' + LBL[k] + '</span>' +
-        '<span class="ht-meta"><b>' + it.done + '</b>/' + it.target + nm[1] + '</span>' +
-        '<span class="ht-arrow" aria-hidden="true">' + ic('arrowR') + '</span></button>';
+      h += '<div class="ht-row' + (dn ? ' done' : '') + '" data-k="' + k + '">' +
+        '<button class="ht-chkbtn" data-act="ht-toggle" data-k="' + k + '" aria-pressed="' + (dn ? 'true' : 'false') + '" aria-label="' + esc(LBL[k]) + (dn ? ' 완료 취소' : ' 완료 표시') + '"><span class="ht-chk" aria-hidden="true">' + (dn ? ic('check') : '') + '</span></button>' +
+        '<button class="ht-main" data-act="hl-jump" data-k="' + k + '">' +
+          '<span class="ht-lbl">' + LBL[k] + '</span>' +
+          '<span class="ht-meta"><b>' + it.done + '</b>/' + it.target + nm[1] + '</span>' +
+          '<span class="ht-arrow" aria-hidden="true">' + ic('arrowR') + '</span></button></div>';
     });
     h += '</div>';
-    h += '<div class="ht-foot"><button class="hc-more" data-act="goto-tab" data-tab="stats">진도 →</button></div>';
+    h += '<div class="ht-foot"><button class="hc-more" data-act="hl-top">오늘의 학습 내용 ▾</button><button class="hc-more" data-act="goto-tab" data-tab="stats">진도 →</button></div>';
     h += '</section>';
     return h;
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+     2027-01-01 — 홈 '오늘의 학습 내용' (오늘의 해야 할 것들 아래 · 6단계 실제 내용)
+     · 오늘 정해진 코스(5분·10분·15~20분 프리셋)의 대상이 그대로 나열된다. 프리셋을 바꾸면 개수·항목이 바로 바뀐다.
+     · 카드의 체크는 ebs_daily_done_v1(오늘·학습자)만 바꾼다 — 구글 시트 쓰기 없음. 위 체크리스트 진행률과 즉시 연동.
+     · 소리는 기존 Sulafat 재생(말씀·문장 타이밍·기도·회화·단어)을 그대로 쓴다.
+     ════════════════════════════════════════════════════════════════ */
+  var HL_ORDER = ['bible', 'ministry', 'prayer', 'conv', 'words', 'sentence'];
+  var HL_NUM = { bible: 1, ministry: 2, prayer: 3, conv: 4, words: 5, sentence: 6 };
+  var HL_LBL = { bible: '성경 읽기', ministry: '말씀 읽기·듣기', prayer: '기도·신언 따라 말하기', conv: '회화 1문장', words: '오늘의 단어', sentence: '문장 만들기' };
+  function hlPick() { return planDayIndex(S.today || koreaTodayStr()) + (S.planSeed || 0); }
+  function hlRotate(list, pick, n) {
+    var out = []; if (!list || !list.length || n <= 0) return out;
+    var len = list.length, start = ((pick % len) + len) % len;
+    for (var i = 0; i < n; i++) out.push(list[(start + i) % len]);
+    return out;
+  }
+  function hlBibleItems(pick, n) {
+    var rv = rvVerses(); if (!rv.length || n <= 0) return [];
+    var len = rv.length, start = ((pick * VERSES_PER_DAY) % len + len) % len, out = [];
+    for (var i = 0; i < n; i++) out.push(rv[(start + i) % len]);
+    return out;
+  }
+  function hlMinistryItems(pick, n) { return hlRotate(ministryList(), pick, n); }
+  function hlPrayerItems(pick, n) { return hlRotate(prayerList(), pick, n); }
+  function hlConvItem(pick) {
+    if (!CONV30.length) return null;
+    return CONV30[((pick % CONV30.length) + CONV30.length) % CONV30.length];
+  }
+  function hlRecArr(key) {
+    var rec = dailyRecOf(dailyStore(), koreaTodayStr());
+    return (rec && Array.isArray(rec[key])) ? rec[key].map(String) : [];
+  }
+  function hlWordItems(doneList, n) {
+    if (n <= 0) return [];
+    var plan = todayPlanWords().filter(function (w) { return w && statusOf(w.id) !== 'known'; });
+    var dset = {}; (doneList || []).forEach(function (id) { dset[String(id)] = 1; });
+    var done = [], rest = [];
+    plan.forEach(function (w) { if (dset[w.id]) done.push(w); else rest.push(w); });
+    return done.concat(rest).slice(0, n);
+  }
+  function hlSentenceItems(n) {
+    var pool = []; if (n <= 0) return pool;
+    try { pool = sbBuildPool() || []; } catch (e) { pool = []; }
+    return pool.slice(0, n);
+  }
+  function hlTargetIds(key, n) {
+    var pick = hlPick(), ids = [];
+    if (key === 'bible') hlBibleItems(pick, n).forEach(function (p) { ids.push(p.id); });
+    else if (key === 'ministry') hlMinistryItems(pick, n).forEach(function (p) { ids.push(p.id); });
+    else if (key === 'prayer') hlPrayerItems(pick, n).forEach(function (p) { ids.push(p.id); });
+    else if (key === 'conv') { var c = hlConvItem(pick); if (c) ids.push('c30-' + c.day); }
+    else if (key === 'words') hlWordItems(hlRecArr('words'), n).forEach(function (w) { ids.push(w.id); });
+    else if (key === 'sentence') { for (var i = 0; i < n; i++) ids.push('sbh_' + koreaTodayStr() + '_' + i); }
+    return ids;
+  }
+  function hlTodayRecEdit() {
+    var date = koreaTodayStr(), st = dailyStore(), d = st.days[date] || (st.days[date] = {});
+    if (!d._plan) d._plan = dailyPlanKey();
+    var lk = S.learner || '', rec = d[lk] || (d[lk] = {});
+    DAILY_KEYS.forEach(function (k) { if (!Array.isArray(rec[k])) rec[k] = []; });
+    return { st: st, rec: rec };
+  }
+  function hlToggleItem(key, id) {
+    if (DAILY_KEYS.indexOf(key) < 0 || id === null || id === undefined) return null;
+    var e = hlTodayRecEdit(), arr = e.rec[key], v = String(id);
+    var at = arr.indexOf(v), on = false;
+    if (at >= 0) arr.splice(at, 1);
+    else { arr.push(v); on = true; }
+    dailyStoreSave(e.st);
+    return on;
+  }
+  function hlToggleStep(key) {
+    if (DAILY_KEYS.indexOf(key) < 0) return null;
+    var date = koreaTodayStr(), e = hlTodayRecEdit(), st = e.st, arr = e.rec[key];
+    var preset = dailyTargetsFor(date, st), target = Number(preset[key]) || 0;
+    if (target <= 0) return null;
+    if (arr.length >= target) { e.rec[key] = []; dailyStoreSave(st); return false; }
+    var ids = hlTargetIds(key, target);
+    for (var i = 0; i < ids.length && arr.length < target; i++) { if (arr.indexOf(String(ids[i])) < 0) arr.push(String(ids[i])); }
+    var g = 0;
+    while (arr.length < target) arr.push('hlt_' + date + '_' + key + '_' + (g++));
+    dailyStoreSave(st);
+    return true;
+  }
+  function hlCheckBtnHtml(key, id, done, label) {
+    return '<button class="hl-chkbtn' + (done ? ' on' : '') + '" data-act="hl-check" data-k="' + esc(key) + '" data-id="' + esc(id) + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + ic('check') + '<span>' + esc(label || '완료') + '</span></button>';
+  }
+  function hlClampOpenHtml(clampable) {
+    return '<div class="hl-clamp' + (clampable ? ' clampable clamped' : '') + '">';
+  }
+  function hlMoreBtnHtml(clampable) {
+    return clampable ? '<button class="hl-morebtn" data-act="hl-more" aria-expanded="false">더 보기 ▾</button>' : '';
+  }
+  function hlEmptyHtml(t) { return '<div class="hl-empty">' + esc(t) + '</div>'; }
+
+  function hlVerseCardHtml(v, done) {
+    var ref = dispPassTitle(v) || dispSrc(v.source || '');
+    var en = String(v.text_en || '').replace(/\s+/g, ' ').trim();
+    var ko = String(v.text_ko || '').replace(/\s+/g, ' ').trim();
+    var h = '<article class="hl-card hl-verse' + (done ? ' done' : '') + '">';
+    h += '<div class="hl-ct"><span class="hl-chip">성경</span><span class="hl-ref">' + esc(ref) + '</span>' + hlCheckBtnHtml('bible', v.id, done, '읽었어요') + '</div>';
+    h += '<div class="hl-vpair"><p class="hl-en">' + esc(en) + '</p>' + (ko ? '<p class="hl-ko">' + esc(ko) + '</p>' : '') + '</div>';
+    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-plain" data-pass="' + esc(v.id) + '" data-t="' + esc(en) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '</article>';
+    return h;
+  }
+  function hlPassagePairsHtml(p) {
+    var penIx = -1;
+    return passPairs(p).map(function (pr) {
+      var enHtml = pr.en ? (function () { penIx++; return '<p class="pen-s hl-en" data-act="pass-en-speak" data-pid="' + esc(p.id) + '" data-i="' + penIx + '" data-s="' + esc(pr.en) + '">' + highlightPassage(pr.en, p.key_words) + '</p>'; })() : '';
+      var koHtml = pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '';
+      return '<div class="pair">' + enHtml + koHtml + '</div>';
+    }).join('');
+  }
+  function hlPassageCardHtml(p, done) {
+    var title = dispPassTitle(p) || dispSrc(p.source || '');
+    var src = dispSrc(p.source || '');
+    var pairs = passPairs(p);
+    var tot = String(p.text_en || '').length + String(p.text_ko || '').length;
+    var clampable = pairs.length > 5 || tot > 560;
+    var h = '<article class="hl-card hl-pass' + (done ? ' done' : '') + '">';
+    h += '<div class="hl-ct"><span class="hl-chip">' + esc(src) + '</span>' + hlCheckBtnHtml('ministry', p.id, done, '읽었어요') + '</div>';
+    h += '<h4 class="hl-title2">' + esc(title) + '</h4>';
+    h += hlClampOpenHtml(clampable) + '<div class="pairlist hl-pairs">' + hlPassagePairsHtml(p) + '</div></div>';
+    h += hlMoreBtnHtml(clampable);
+    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-plain" data-pass="' + esc(p.id) + '" data-t="' + esc(String(p.text_en || '')) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '</article>';
+    return h;
+  }
+  function hlPrayerBodyHtml(p, ppairs) {
+    var enRaw = p.text_en || '', koRaw = p.text_ko || '';
+    if (ppairs && ppairs.length > 1) {
+      var penIx = -1;
+      return ppairs.map(function (pr) {
+        var enHtml = pr.en ? (function () { penIx++; return '<p class="pen-s pray-en hl-en" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-i="' + penIx + '" data-s="' + esc(pr.en) + '">' + esc(pr.en) + '</p>'; })() : '';
+        var koHtml = pr.ko ? '<p class="pko-s">' + esc(pr.ko) + '</p>' : '';
+        return '<div class="pair">' + enHtml + koHtml + '</div>';
+      }).join('');
+    }
+    var en1 = String(enRaw).replace(/\s*\/\s*/g, ' ');
+    return '<div class="pair"><p class="pen-s pray-en hl-en" data-act="pray-en-speak" data-id="' + esc(p.id) + '" data-i="0" data-s="' + esc(en1) + '">' + fmtLines(enRaw) + '</p>' + (koRaw ? '<p class="pko-s">' + esc(koRaw) + '</p>' : '') + '</div>';
+  }
+  function hlPrayerCardHtml(p, done) {
+    var tl = TYPE_LABEL[p.type] || ['기도', ''];
+    var ppairs = null; try { ppairs = prayPairs(p); } catch (e) { ppairs = null; }
+    var nPairs = (ppairs && ppairs.length) ? ppairs.length : 1;
+    var tot = String(p.text_en || '').length + String(p.text_ko || '').length;
+    var clampable = nPairs > 5 || tot > 560;
+    var h = '<article class="hl-card hl-pray' + (done ? ' done' : '') + '">';
+    h += '<div class="hl-ct"><span class="hl-chip">' + esc(tl[0]) + '</span><span class="hl-src">' + esc(dispSrc(p.source || p.set_name || '')) + '</span>' + hlCheckBtnHtml('prayer', p.id, done, '완료') + '</div>';
+    h += '<h4 class="hl-title2">' + esc(p.title || '') + '</h4>';
+    h += hlClampOpenHtml(clampable) + '<div class="pairlist hl-pairs">' + hlPrayerBodyHtml(p, ppairs) + '</div></div>';
+    h += hlMoreBtnHtml(clampable);
+    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-pray" data-id="' + esc(p.id) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '</article>';
+    return h;
+  }
+  function hlConvCardHtml(c, done) {
+    var cid = 'c30-' + c.day;
+    var h = '<article class="hl-card hl-conv' + (done ? ' done' : '') + '">';
+    h += '<div class="hl-ct"><span class="hl-chip">회화</span><span class="hl-src">하루 1문장 30일 · DAY ' + c.day + '</span>' + hlCheckBtnHtml('conv', cid, done, '완료') + '</div>';
+    h += '<p class="hl-conv-en">' + esc(c.en) + '</p><p class="hl-conv-ko">' + esc(c.ko) + '</p>';
+    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-conv" data-cid="' + esc(cid) + '" data-t="' + esc(c.en) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '</article>';
+    return h;
+  }
+  function hlWordsHtml(words, doneList) {
+    var dset = {}; (doneList || []).forEach(function (id) { dset[String(id)] = 1; });
+    var h = '<div class="hl-words">';
+    words.forEach(function (w, i) {
+      var dn = !!dset[w.id];
+      h += '<div class="hl-word' + (dn ? ' done' : '') + '">';
+      h += '<div class="hlw-top"><span class="hlw-n">' + (i + 1) + '</span><span class="hlw-w">' + esc(w.word) + '</span>' + (w.pos ? '<span class="hlw-pos">' + esc(w.pos) + '</span>' : '') +
+        '<button class="hlw-ic" data-act="speak-word" data-id="' + esc(w.id) + '" aria-label="' + esc(w.word) + ' 발음 듣기">' + ic('speaker') + '</button>' +
+        '<button class="hlw-chk' + (dn ? ' on' : '') + '" data-act="hl-check" data-k="words" data-id="' + esc(w.id) + '" aria-pressed="' + (dn ? 'true' : 'false') + '" aria-label="' + esc(w.word) + (dn ? ' 완료 취소' : ' 완료 표시') + '">' + ic('check') + '</button></div>';
+      if (w.pron) h += '<div class="hlw-pron">' + esc(w.pron) + '</div>';
+      h += '<div class="hlw-mean">' + esc(w.meaning_ko || '') + '</div>';
+      if (w.example_en) h += '<div class="hlw-ex"><p class="en">' + highlightExample(w.example_en, w.word) + '</p>' + (w.example_ko ? '<p class="ko">' + esc(w.example_ko) + '</p>' : '') + '</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function hlSentenceCardHtml(it, idx, done) {
+    var grp = it.grp || '';
+    var tag = it.enjoy ? '빛비춤' : (grp === 'RV' ? '성경' : (grp === 'prayer' ? '기도' : '사역의 말씀'));
+    var src = String(it.src || '');
+    if (tag === '성경' && !it.enjoy) src = src.replace(/^성경\s*/, '');
+    if (tag === '기도') src = src.replace(/^기도\s*·?\s*/, '');
+    var chunks = []; try { chunks = sbChunk(it.en); } catch (e) { chunks = []; }
+    var h = '<article class="hl-card hl-sent' + (done ? ' done' : '') + '">';
+    h += '<div class="hl-ct"><span class="hl-chip">' + esc(tag) + '</span><span class="hl-src">' + esc(src) + '</span>' + (done ? '<span class="hl-donechip">' + ic('check') + '완료</span>' : '') + '</div>';
+    h += '<p class="hl-sent-ko">' + esc(it.ko || '') + '</p>';
+    h += '<p class="hl-sent-hint">' + ic('layers') + '<span>흩어진 조각 ' + Math.max(2, chunks.length) + '개를 순서대로 눌러 영어 문장을 완성해요</span></p>';
+    h += '<div class="hl-foot"><button class="hl-spk hl-primary" data-act="hl-go" data-k="sentence">탭에서 풀기 ›</button></div>';
+    h += '</article>';
+    return h;
+  }
+  function homeLearnHtml() {
+    var cs = dailyCourseState(), byKey = {};
+    cs.items.forEach(function (it) { byKey[it.key] = it; });
+    var pick = hlPick();
+    var h = '<section class="home-learn" id="homeLearn" aria-label="오늘의 학습 내용">';
+    h += '<div class="hl-head"><h2 class="hl-title">오늘의 학습 내용</h2><span class="hl-sub">오늘의 정해진 코스 · ' + esc(cs.label) + '</span></div>';
+    h += '<div class="hl-steps">';
+    HL_ORDER.forEach(function (k) {
+      var it = byKey[k]; if (!it || it.target <= 0) return;
+      var dn = it.done >= it.target;
+      var nm = DAILY_NAMES[k] || [k, ''];
+      var badge = dn ? '<span class="hl-badge done">완료 ✓</span>' : '<span class="hl-badge">' + it.done + '/' + it.target + esc(nm[1]) + '</span>';
+      var body = '';
+      if (k === 'bible') {
+        var vs = hlBibleItems(pick, it.target), bset = hlRecArr('bible');
+        vs.forEach(function (v) { body += hlVerseCardHtml(v, bset.indexOf(String(v.id)) >= 0); });
+        if (!vs.length) body = hlEmptyHtml('오늘 읽을 성경 구절을 준비하지 못했어요.');
+      } else if (k === 'ministry') {
+        var ms = hlMinistryItems(pick, it.target), mset = hlRecArr('ministry');
+        ms.forEach(function (p) { body += hlPassageCardHtml(p, mset.indexOf(String(p.id)) >= 0); });
+        if (!ms.length) body = hlEmptyHtml('오늘 읽을 사역의 말씀을 준비하지 못했어요.');
+      } else if (k === 'prayer') {
+        var ps = hlPrayerItems(pick, it.target), pset = hlRecArr('prayer');
+        ps.forEach(function (p) { body += hlPrayerCardHtml(p, pset.indexOf(String(p.id)) >= 0); });
+        if (!ps.length) body = hlEmptyHtml('오늘 따라 말할 기도·신언을 준비하지 못했어요.');
+      } else if (k === 'conv') {
+        var c = hlConvItem(pick);
+        if (c) body += hlConvCardHtml(c, hlRecArr('conv').indexOf('c30-' + c.day) >= 0);
+        else body = hlEmptyHtml('오늘의 회화 문장을 준비하지 못했어요.');
+      } else if (k === 'words') {
+        var ws = hlWordItems(hlRecArr('words'), it.target);
+        body += ws.length ? hlWordsHtml(ws, hlRecArr('words')) : hlEmptyHtml('오늘의 단어를 준비하지 못했어요.');
+      } else if (k === 'sentence') {
+        var ss = hlSentenceItems(it.target);
+        if (ss.length) ss.forEach(function (x, i) { body += hlSentenceCardHtml(x, i, i < it.done); });
+        else body = hlEmptyHtml('오늘의 문장 만들기를 준비하지 못했어요.');
+      }
+      h += '<section class="hl-step" id="hl-step-' + k + '" data-step="' + k + '">';
+      h += '<header class="hl-sh"><span class="hl-num" aria-hidden="true">' + HL_NUM[k] + '</span><h3 class="hl-st">' + esc(HL_LBL[k]) + '</h3>' + badge +
+        '<button class="hl-golink" data-act="hl-go" data-k="' + k + '">탭에서 보기 ›</button></header>';
+      h += '<div class="hl-cards">' + body + '</div></section>';
+    });
+    h += '</div></section>';
+    return h;
+  }
+  /* 폰: 오늘의 해야 할 것들 바로 아래 → 오늘의 학습 내용 → 최근 본 말씀 / 아이패드: 상단 2단 바로 아래 전체 너비 */
+  function placeHomeLearn() {
+    var el = document.getElementById('homeLearn'); if (!el) return;
+    var box = $('todayBody'); if (!box) return;
+    var ipad = box.querySelector('.home-ipad');
+    try {
+      if (isWideView()) {
+        if (ipad && el.previousElementSibling !== ipad) ipad.parentNode.insertBefore(el, ipad.nextSibling);
+      } else {
+        var recent = box.querySelector('.home-side .home-recent');
+        if (recent) { if (el.nextElementSibling !== recent) recent.parentNode.insertBefore(el, recent); }
+        else { var hs = box.querySelector('.home-side'); if (hs && el.parentNode !== hs) hs.appendChild(el); }
+      }
+    } catch (e) {}
+  }
+  function hlGoTab(k) {
+    if (k === 'words') { openVocabToday(); return; }
+    if (k === 'bible') { openPassages('RV'); return; }
+    if (k === 'ministry') { openPassages('MIN'); return; }
+    if (k === 'prayer') { S.speakView = 'prayer'; S.prayFilter = 'prayer'; S.prayLimit = 80; switchTab('pray'); return; }
+    if (k === 'conv') {
+      var c = hlConvItem(hlPick());
+      S.speakView = 'conv'; S.convSet = 'ch30'; S.prayLimit = 80;
+      if (c) S.conv30Filter = String(c.day);
+      switchTab('pray');
+      if (c) setTimeout(function () {
+        var elc = document.getElementById('cv30-' + c.day);
+        if (elc) { try { elc.scrollIntoView({ block: 'start' }); elc.classList.add('focus-flash'); setTimeout(function () { elc.classList.remove('focus-flash'); }, 1600); } catch (e) {} }
+      }, 140);
+      return;
+    }
+    if (k === 'sentence') { S.gramSub = 'sentence'; switchTab('grammar'); return; }
+  }
+  function hlJumpTo(k) {
+    var el = document.getElementById('hl-step-' + k);
+    if (!el) { hlGoTab(k); return; }
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    try { el.classList.add('focus-flash'); setTimeout(function () { el.classList.remove('focus-flash'); }, 1800); } catch (e) {}
   }
 
   function homeEnjoySlimHtml(n) {
@@ -9433,6 +9837,7 @@ body.on-home #homeGreet{display:none}
     if (S._wide === w) return;
     S._wide = w;
     try {
+      if (S.ready && S.tab === 'today') placeHomeLearn();
       if (S.ready && S.tab === 'passages' && S.passScope === 'RV' && S.bibleView === 'shelf') renderPassages();
     } catch (e) {}
   }
@@ -9800,15 +10205,18 @@ body.on-home #homeGreet{display:none}
     if (!S.ready) return;
     updateGreeting();
     var enjoyN = enjoyMine().filter(function (x) { return x.type !== 'memo' || String(x.memo || '').trim(); }).length;
-    /* 2027-01-01 — 코랄·블러쉬 홈: 폰=1단(양·4×2·오늘의 해야 할 것들·최근 본 말씀) / 아이패드=왼쪽 사이드바 + 오른쪽 내 서재 */
+    var keepY = 0; try { keepY = window.pageYOffset || document.documentElement.scrollTop || 0; } catch (e) {}
+    /* 2027-01-01 — 코랄·블러쉬 홈: 폰=1단(양·4×2·오늘의 해야 할 것들·오늘의 학습 내용·최근 본 말씀) / 아이패드=왼쪽 사이드바 + 오른쪽 내 서재, 그 아래 전체 너비 오늘의 학습 내용 */
     box.innerHTML = '<div class="home-ipad">' +
-      '<div class="home-side">' + homeGreetCardHtml() + homeTilesHtml() + dailyCourseHtml() + homeRecentHtml() + homeEnjoySlimHtml(enjoyN) + '</div>' +
+      '<div class="home-side">' + homeGreetCardHtml() + homeTilesHtml() + dailyCourseHtml() + homeLearnHtml() + homeRecentHtml() + homeEnjoySlimHtml(enjoyN) + '</div>' +
       '<div class="home-main" aria-label="내 서재">' +
         '<div class="lib-head"><h1 class="lib-title">내 서재</h1><span class="lib-sub">성경 · 사역 말씀 책장</span></div>' +
         libraryBodyHtml(false) +
       '</div></div>';
+    placeHomeLearn();
     renderLibrary();
     updateTopHud();
+    if (keepY > 0) { try { window.scrollTo(0, keepY); } catch (e) {} }
   }
 
   /* ───────── 복습 모드 ───────── */
@@ -11300,6 +11708,22 @@ body.on-home #homeGreet{display:none}
     /* v2 actions */
     if (act === 'go-review') { S.studyMode = 'review'; var sb = $('studySeg').querySelectorAll('button'); for (var si = 0; si < sb.length; si++) sb[si].classList.toggle('on', sb[si].getAttribute('data-mode') === 'review'); switchTab('study'); renderStudy(); return; }
     if (act === 'goto-tab') { switchTab(t.getAttribute('data-tab')); return; }
+    /* 2027-01-01 오늘의 학습 내용 — 카드 체크 토글 · 단계 행 체크 토글 · 카드로 스크롤 · 탭 이동 · 더 보기 */
+    if (act === 'ht-toggle') { var htOn = hlToggleStep(t.getAttribute('data-k')); renderToday(); if (htOn === true) { try { sfx('sparkle'); } catch (e0) {} } return; }
+    if (act === 'hl-check') { var hlOn = hlToggleItem(t.getAttribute('data-k'), t.getAttribute('data-id')); renderToday(); if (hlOn === true) { try { sfx('pop'); } catch (e1) {} } return; }
+    if (act === 'hl-jump') { hlJumpTo(t.getAttribute('data-k')); return; }
+    if (act === 'hl-go') { hlGoTab(t.getAttribute('data-k')); return; }
+    if (act === 'hl-top') { var hlTop = document.getElementById('homeLearn'); if (hlTop) { try { hlTop.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {} } return; }
+    if (act === 'hl-more') {
+      var hlCard0 = t.closest ? t.closest('.hl-card') : null;
+      var hlCl = (hlCard0 && hlCard0.querySelector('.hl-clamp')) || (t.previousElementSibling && t.previousElementSibling.classList && t.previousElementSibling.classList.contains('hl-clamp') ? t.previousElementSibling : null);
+      if (hlCl) {
+        var nowClamped = hlCl.classList.toggle('clamped');
+        t.textContent = nowClamped ? '더 보기 ▾' : '접기 ▴';
+        t.setAttribute('aria-expanded', nowClamped ? 'false' : 'true');
+      }
+      return;
+    }
     /* 2026-12-29 오늘의 정해진 코스 · 문장 만들기 */
     if (act === 'hc-plan') { dailyPlanSet(t.getAttribute('data-p')); return; }
     if (act === 'hc-go') {
