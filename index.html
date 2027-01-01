@@ -3272,6 +3272,10 @@ body.on-home #homeGreet{display:none}
 .hl-spk:active{transform:scale(.97);background:#F9DEDE}
 .hl-spk.speaking{background:#EA827E;color:#fff}
 .hl-spk.hl-primary{flex:1;background:#EA827E;color:#fff;box-shadow:0 6px 14px -7px rgba(234,130,126,.7)}
+.hl-spk.hl-ic{flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(234,130,126,.16);background:#FCEAEA;color:#DE716D}
+.hl-spk.hl-ic .ic{width:19px;height:19px}
+.hl-spk.hl-ic:active{transform:scale(.94);background:#F9DEDE}
+.hl-spk.hl-ic.speaking{background:#EA827E;border-color:#EA827E;color:#fff}
 .hl-empty{font-family:var(--font-ko);font-size:12.5px;font-weight:600;color:#B08A8A;background:#FFF8F7;border:1px dashed rgba(234,130,126,.25);border-radius:16px;padding:16px 12px;text-align:center}
 .hl-conv-en{font-family:var(--font-en);font-weight:700;font-size:18px;line-height:1.45;color:#2F2727;letter-spacing:-.2px;margin:0;overflow-wrap:anywhere}
 .hl-conv-ko{font-family:var(--font-ko);font-size:13.5px;font-weight:600;color:#7A6262;margin:4px 0 0;letter-spacing:-.2px;word-break:keep-all}
@@ -3437,6 +3441,7 @@ body.on-home #homeGreet{display:none}
   #homeLearn .pko-s{font-size:14.5px;line-height:1.62;padding-top:4px;color:#5A4A4A}
   #homeLearn .hl-clamp.clampable.clamped{max-height:300px}
   #homeLearn .hl-spk{height:36px;padding:0 16px;font-size:12.5px}
+  #homeLearn .hl-spk.hl-ic{width:42px;height:42px;padding:0}
   #homeLearn .hl-conv-en{font-size:21px}
   #homeLearn .hl-conv-ko{font-size:14.5px}
   #homeLearn .hl-word{padding:11px 2px 10px}
@@ -4027,7 +4032,7 @@ body.on-home #homeGreet{display:none}
     if (!voiceList.length) refreshVoices();
     openModal('영어 음성 선택',
       '<div class="vhelp">듣기에 쓸 영어 목소리예요. 기기에 내려받은 <b>프리미엄·고품질</b> 목소리를 자동으로 먼저 골라요. 직접 고르면 이 기기에 기억해요.</div>' +
-      '<div class="vhelp vhelp-note">‘자동 (고품질 우선)’이면 1·2순위 단어는 자연스러운 AI 목소리(Sulafat)로 재생돼요.</div>' +
+      '<div class="vhelp vhelp-note">‘자동 (고품질 우선)’이면 1·2순위 단어는 자연스러운 AI 목소리로 재생돼요.</div>' +
       '<div id="voicePickerBody">' + voicePickerRowsHtml() + '</div>');
     S.voicePickerOpen = true;
   }
@@ -7684,7 +7689,7 @@ body.on-home #homeGreet{display:none}
     if (S.focusPassId) { for (var fi = 0; fi < list.length; fi++) if (list[fi].id === S.focusPassId) { if (fi >= (S.passLimit || 60)) S.passLimit = fi + 10; break; } }
     var totalP = list.length, shownList = list.slice(0, S.passLimit || 60);
     var anyHidden = shownList.some(passKoHidden);
-    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 그 문장만 바로 들려요 (Sulafat 음성)</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
+    $('passList').innerHTML = '<div class="tap-hint" id="tapHint"' + (anyHidden ? ' hidden' : '') + '>' + ic('speaker') + '영어 문장을 누르면 그 문장만 바로 들려요 (고품질 AI 음성)</div>' + '<div class="pairhint" id="pairHint"' + (anyHidden ? '' : ' hidden') + '>' + ic('eyeoff') + '해석을 가렸어요 — 영어 문장을 누르면 소리로 듣고 그 문장의 해석만 볼 수 있어요</div>' + shownList.map(function (p) {
       var g = srcGroup(p.source);
       var badgeCls = (g === 'HWMR' || g === 'HWMR25') ? ' g-blue' : (g === 'MS' || g === 'HV' || g === 'RV' ? ' g-green' : (g === 'YT' ? ' g-rose' : ''));
       var chips = String(p.key_words || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
@@ -9458,7 +9463,7 @@ body.on-home #homeGreet{display:none}
     var h = '<article class="hl-card hl-verse' + (done ? ' done' : '') + '">';
     h += '<div class="hl-ct"><span class="hl-chip">성경</span><span class="hl-ref">' + esc(ref) + '</span>' + hlCheckBtnHtml('bible', v.id, done, '읽었어요') + '</div>';
     h += '<div class="hl-vpair"><p class="hl-en">' + esc(en) + '</p>' + (ko ? '<p class="hl-ko">' + esc(ko) + '</p>' : '') + '</div>';
-    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-plain" data-pass="' + esc(v.id) + '" data-t="' + esc(en) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '<div class="hl-foot"><button class="hl-spk hl-ic" data-act="speak-plain" data-pass="' + esc(v.id) + '" data-t="' + esc(en) + '" aria-label="듣기">' + ic('speaker') + '</button></div>';
     h += '</article>';
     return h;
   }
@@ -9481,7 +9486,7 @@ body.on-home #homeGreet{display:none}
     h += '<h4 class="hl-title2">' + esc(title) + '</h4>';
     h += hlClampOpenHtml(clampable) + '<div class="pairlist hl-pairs">' + hlPassagePairsHtml(p) + '</div></div>';
     h += hlMoreBtnHtml(clampable);
-    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-plain" data-pass="' + esc(p.id) + '" data-t="' + esc(String(p.text_en || '')) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '<div class="hl-foot"><button class="hl-spk hl-ic" data-act="speak-plain" data-pass="' + esc(p.id) + '" data-t="' + esc(String(p.text_en || '')) + '" aria-label="듣기">' + ic('speaker') + '</button></div>';
     h += '</article>';
     return h;
   }
@@ -9509,7 +9514,7 @@ body.on-home #homeGreet{display:none}
     h += '<h4 class="hl-title2">' + esc(p.title || '') + '</h4>';
     h += hlClampOpenHtml(clampable) + '<div class="pairlist hl-pairs">' + hlPrayerBodyHtml(p, ppairs) + '</div></div>';
     h += hlMoreBtnHtml(clampable);
-    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-pray" data-id="' + esc(p.id) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '<div class="hl-foot"><button class="hl-spk hl-ic" data-act="speak-pray" data-id="' + esc(p.id) + '" aria-label="듣기">' + ic('speaker') + '</button></div>';
     h += '</article>';
     return h;
   }
@@ -9518,7 +9523,7 @@ body.on-home #homeGreet{display:none}
     var h = '<article class="hl-card hl-conv' + (done ? ' done' : '') + '">';
     h += '<div class="hl-ct"><span class="hl-chip">회화</span><span class="hl-src">하루 1문장 30일 · DAY ' + c.day + '</span>' + hlCheckBtnHtml('conv', cid, done, '완료') + '</div>';
     h += '<p class="hl-conv-en">' + esc(c.en) + '</p><p class="hl-conv-ko">' + esc(c.ko) + '</p>';
-    h += '<div class="hl-foot"><button class="hl-spk" data-act="speak-conv" data-cid="' + esc(cid) + '" data-t="' + esc(c.en) + '">' + ic('speaker') + 'Sulafat 듣기</button></div>';
+    h += '<div class="hl-foot"><button class="hl-spk hl-ic" data-act="speak-conv" data-cid="' + esc(cid) + '" data-t="' + esc(c.en) + '" aria-label="듣기">' + ic('speaker') + '</button></div>';
     h += '</article>';
     return h;
   }
@@ -11453,7 +11458,16 @@ body.on-home #homeGreet{display:none}
     if (act === 'conv-filter') { var cvf = t.getAttribute('data-f') || 'all'; S.convFilter = cvf; if (/^\d+$/.test(cvf)) dailyAdd('conv', 'd' + cvf); renderSpeak(); return; }
     if (act === 'conv-open') { var cvd = parseInt(t.getAttribute('data-d'), 10); if (cvd) { S.convOpen[cvd] = !S.convOpen[cvd]; if (S.convOpen[cvd]) dailyAdd('conv', 'd' + cvd); renderSpeak(); } return; }
     if (act === 'conv-rev-toggle') { var cvi = parseInt(t.getAttribute('data-i'), 10); if (!isNaN(cvi)) { S.convRev[cvi] = !S.convRev[cvi]; renderSpeak(); } return; }
-    if (act === 'speak-conv') { var scid = t.getAttribute('data-cid') || ''; dailyAdd('conv', sbConvKey(scid)); playConvAudio(scid, t.getAttribute('data-t') || '', { rate: S.listenRate, btn: t }); if (S.tab === 'today') renderToday(); return; }
+    if (act === 'speak-conv') {
+      var scid = t.getAttribute('data-cid') || '';
+      dailyAdd('conv', sbConvKey(scid));
+      if (S.tab === 'today') {
+        renderToday();   // 홈 진행률 갱신 — 다시 그린 카드의 같은 버튼에 재생 표시(.speaking)가 붙도록 새 버튼을 넘긴다
+        try { var ncv = document.querySelector('#homeLearn .hl-spk[data-act="speak-conv"][data-cid="' + scid + '"]'); if (ncv) t = ncv; } catch (e0) {}
+      }
+      playConvAudio(scid, t.getAttribute('data-t') || '', { rate: S.listenRate, btn: t });
+      return;
+    }
     if (act === 'go-phrasal') { S.gramSub = 'phrasal'; switchTab('grammar'); renderGrammar(); return; }
     if (act === 'pv-filter') { S.pvFilter = t.getAttribute('data-f') || 'all'; renderGrammar(); return; }
     if (act === 'pv-rate') {
